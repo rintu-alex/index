@@ -308,7 +308,6 @@ li.cur a.lnk { border-color:color-mix(in srgb, var(--bg) 30%, transparent); back
 li.cur a.lnk:hover, li.cur .d a.lnk:hover { background:color-mix(in srgb, var(--bg) 24%, transparent); border-color:var(--bg); color:var(--bg); }
 .d:empty { display:none; }
 .d.empty-hint { display:none; color:var(--dim); }
-li:hover .d.empty-hint { display:-webkit-box; }
 .d.ed { display:block; -webkit-line-clamp:unset; }
 .d.ed:empty { display:block; }
 .d.ed:empty::before { content:'description'; color:var(--dim); }
@@ -539,8 +538,8 @@ li.row { padding:12px 12px; gap:10px; min-height:52px; }
 @media (max-width: 640px) {
 header { gap:8px; padding:6px 10px; padding-top:max(6px, env(safe-area-inset-top)); }
 .find-box input { width:78px; }
-.find-box .b span, #menuBtn span { display:none; }
-.find-box .b, #menuBtn { padding:6px 8px; }
+.find-box .b span, #menuBtn span, #focusBtn span:not(.fbadge) { display:none; }
+.find-box .b, #menuBtn, #focusBtn { padding:6px 8px; }
 .pane { flex:0 0 32px; width:32px; padding:8px 2px; }
 .pane-title { font-size:10.5px; max-height:48vh; }
 input.add-inp { font-size:16px; padding:11px 10px; }
@@ -615,6 +614,21 @@ font-variant-numeric:tabular-nums; transition:border-color .16s var(--ease-sprin
 .sel-cb { width:18px; height:18px; margin-top:5px; }
 }
 
+body.focus-on #crumbs { display:none !important; }
+body.focus-on #cols { justify-content:center; }
+@media (min-width: 641px) { body.focus-on .col { border-left:1px solid var(--line); border-right:1px solid var(--line); } }
+body.focus-on input.add-inp { border-bottom:1px solid var(--line); }
+.qd { position:fixed; z-index:70; width:min(280px, calc(100vw - 16px)); padding:6px; border-radius:10px; background:var(--bg); border:1px solid var(--hair); box-shadow:var(--shadow); display:flex; flex-direction:column; gap:2px; animation:menuIn .16s var(--ease-spring) both; }
+.qd-item { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; border:0; border-radius:6px; background:transparent; color:var(--ink); padding:9px 10px; font-size:13.5px; cursor:pointer; text-align:left; min-height:38px; }
+.qd-item small { color:var(--dim); font-size:11.5px; font-variant-numeric:tabular-nums; }
+.qd-item:hover, .qd-item.on { background:var(--sel); }
+.qd-item .date-input { width:138px; padding:4px 6px; font-size:12.5px; }
+.fbadge { min-width:16px; height:16px; padding:0 5px; border-radius:999px; background:var(--due-bg); color:var(--due-fg); font-size:10.5px; font-weight:600; font-variant-numeric:tabular-nums; display:inline-flex; align-items:center; justify-content:center; }
+.fbadge[hidden] { display:none; }
+.ctx { font-size:11px; line-height:1.3; color:var(--dim); margin-bottom:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ctx[hidden] { display:none; }
+li.cur .ctx { color:color-mix(in srgb, var(--bg) 62%, transparent); }
+
 /* toast */
 #toast {
 position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:60;
@@ -635,6 +649,64 @@ animation-iteration-count:1 !important;
 transition-duration:.01ms !important;
 }
 }
+
+/* ===== Clean look: space and soft fills instead of lines ===== */
+.b { border-color:transparent; background:transparent; }
+.b:hover { border-color:transparent; background:var(--hover); color:var(--ink); transform:none; }
+.b:active { background:var(--active); }
+.b.on, .b.on:hover { background:var(--ink); border-color:transparent; color:var(--bg); }
+.find-box { border-color:transparent; background:var(--hover); }
+.find-box:focus-within { border-color:transparent; box-shadow:0 0 0 2px color-mix(in srgb, var(--ink) 14%, transparent); }
+.find-box .b:hover { background:transparent; }
+.find-box .b.on, .find-box .b.on:hover { background:transparent; color:var(--ink); }
+
+.peek-close { border-color:transparent; background:transparent; }
+.peek-close:hover { border-color:transparent; background:var(--hover); }
+
+.done-sec { margin-top:14px; }
+.done-clr, .done-clr:hover { border-color:transparent; }
+.done-clr:hover { background:color-mix(in srgb, var(--due-bg) 12%, transparent); }
+
+li.group-hd { border:0; border-bottom:1px solid var(--line); border-radius:0; background:var(--bg); padding:6px 12px; margin:14px 0 2px; }
+li.group-hd:hover, li.group-hd.trace { background:var(--bg); }
+li.group-hd.on { border:0; border-bottom:1px solid var(--line); }
+.col.compact li.group-hd { margin-left:0; margin-right:0; padding:6px 10px; }
+.hd-count { background:transparent; padding:0; }
+li.row.in-box, li.row.in-box.box-last { margin:0; border:0; border-radius:0; }
+.col.compact li.row.in-box { margin:0; }
+
+.start-pill, .rec-chip, a.lnk, .d a.lnk { border-color:transparent; }
+li.cur .rec-chip, li.cur a.lnk, li.cur .start-pill:not(.due) { border-color:transparent; }
+a.lnk:hover, .d a.lnk:hover, li.cur a.lnk:hover, li.cur .d a.lnk:hover { border-color:transparent; }
+.ac.pinned { opacity:.45; }
+
+.menu, .qd { border-color:transparent; background:var(--sel); }
+.menu .b:hover { background:var(--active); }
+.menu .b.on, .menu .b.on:hover { background:transparent; color:var(--sub); }
+.menu .b.on:hover { background:var(--active); color:var(--ink); }
+.tg-state { border-color:transparent; background:var(--active); }
+.menu select.date-input { background:var(--active); }
+.qd-item:hover, .qd-item.on { background:var(--active); }
+
+.modal { border-color:transparent; background:var(--pane-bg); }
+.modal-hd { background:transparent; }
+.modal-ft { background:transparent; }
+.fcard, .fcard:focus-within { border-color:transparent; }
+.fcard { background:var(--hover); }
+.fic, .fcard.on .fic { background:transparent; transform:none; }
+.fcard.on .fic { color:var(--ink); }
+.stepper, .date-input, .chip { border-color:transparent; background:var(--active); }
+.chip:hover { border-color:transparent; background:var(--sel); }
+.stepper input { border-left-color:transparent; border-right-color:transparent; }
+.note-ta, .note-ta:focus { border-color:transparent; background:var(--hover); }
+.note-ta:focus, .date-input:focus { box-shadow:0 0 0 2px color-mix(in srgb, var(--ink) 16%, transparent); }
+.date-input:focus { border-color:transparent; }
+.modal-ft .del:hover { border-color:transparent; }
+.modal-ft .del.armed, .modal-ft .del.armed:hover { border-color:var(--due-bg); }
+
+.col { padding-left:6px; padding-right:6px; }
+li.row, input.add-inp { border-radius:8px; }
+.note-ta:focus, .date-input:focus { box-shadow:0 0 0 2px color-mix(in srgb, var(--ink) 10%, transparent); }
 </style>
 </head>
 <body>
@@ -664,6 +736,7 @@ transition-duration:.01ms !important;
 <input id="q" type="search" autocomplete="off" aria-label="Search">
 <button class="qclear" id="qclear" type="button" title="Clear search" aria-label="Clear search" hidden=""><svg class="ic"><use href="#i-x"/></svg></button>
 </div>
+<button class="b" id="focusBtn" type="button" aria-pressed="false" title="Focus: show only the last-level tasks"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.5"></circle></svg><span>Focus</span><span class="fbadge" id="focusBadge" hidden></span></button>
 <button class="b" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" title="Menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg><span>Menu</span></button>
 <div class="menu" id="menu" role="menu" hidden="">
 <button class="b" id="imp" role="menuitem" title="Load goals from a file" data-l="Import"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Import</span></button>
@@ -674,9 +747,12 @@ transition-duration:.01ms !important;
 <button class="b" id="menuToggleHoverTrace" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Highlight parents and sub-goals of the goal under the pointer"><svg viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg><span>Hover trace</span><span class="tg-state">OFF</span></button>
 <button class="b" id="menuToggleGroupBoxes" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Box each column by parent, with a sticky header"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect></svg><span>Group by parent boxes</span><span class="tg-state">OFF</span></button>
 <button class="b" id="menuToggleDense" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Use tighter rows in every column"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="10" x2="20" y2="10"></line><line x1="4" y1="14" x2="20" y2="14"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg><span>Compact / Dense rows</span><span class="tg-state">OFF</span></button>
-<button class="b" id="menuToggleDim" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Fade goals that are not in the selection"><svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg><span>Dim unselected</span><span class="tg-state">OFF</span></button>
+<button class="b" style="display:none" id="menuToggleDim" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Fade goals that are not in the selection"><svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg><span>Dim unselected</span><span class="tg-state">OFF</span></button>
 <div class="menu-sep" role="separator"></div>
-<button class="b" id="menuClearSel" type="button" role="menuitem"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Clear selection</span></button>
+<div class="menu-lbl">Focus quick-add list</div>
+<div style="padding:2px 6px 6px"><select id="quickList" class="date-input" style="width:100%" aria-label="Focus quick-add list"></select></div>
+<div class="menu-sep" role="separator" style="display:none"></div>
+<button class="b" style="display:none" id="menuClearSel" type="button" role="menuitem"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Clear selection</span></button>
 </div>
 </div>
 </header>
@@ -905,9 +981,7 @@ if (has && r.sd === r.total) return 'all';
 return (has || r.sd > 0) ? 'some' : 'none';
 }
 function selectThread(n) {
-ancestorsOf(n).forEach(a => selectedIds.add(a.id));
-selectedIds.add(n.id);
-eachDesc(n, c => selectedIds.add(c.id));
+// one click opens one item; nothing is added to a selection
 lastPicked = n.id;
 }
 function deselectThread(n) {
@@ -932,7 +1006,7 @@ if (isMobile()) { mobDir = 1; mobPane = S.path.length; }
 function toggleSelect(n) {
 if (!n) return;
 if (selState(n) === 'all') deselectThread(n);
-else { selectThread(n); if (groupFocusMode) focusGroupFor(n); }
+else { selectedIds.clear(); selectThread(n); if (groupFocusMode) focusGroupFor(n); }
 render();
 }
 // header click: select the full thread, root ancestor -> parent -> all its children
@@ -1003,7 +1077,7 @@ txt.appendChild(name);
 const cnt = mk('span', 'hd-count');
 cnt.textContent = String(g.entries.length);
 h.append(txt, cnt);
-h.classList.toggle('on', !isRoot && st === 'all' && S.path[S.path.length - 1] === p.id);
+h.classList.toggle('on', !isRoot && S.path[S.path.length - 1] === p.id);
 h.setAttribute('aria-pressed', String(st === 'all'));
 h.title = isRoot ? 'Show all goals' : 'Focus on ' + name.textContent;
 h.onclick = e => { e.stopPropagation(); selectHeaderThread(g); };
@@ -1050,10 +1124,82 @@ $('selChip').onclick = () => clearSelection();
 $('menuClearSel').onclick = () => { setMenuOpen(false); clearSelection(); };
 syncToggleUI();
 
+/* ===== Focus mode: one pane with only the last-level tasks ===== */
+const FKEY = 'index-focus';
+let focusMode = false;
+try { focusMode = localStorage.getItem(FKEY) === '1'; } catch (e) {}
+const focusBtn = $('focusBtn');
+function syncFocusUI() {
+focusBtn.classList.toggle('on', focusMode);
+focusBtn.setAttribute('aria-pressed', String(focusMode));
+document.body.classList.toggle('focus-on', focusMode);
+}
+// quick-add list: the goal that receives items typed in Focus view
+const QKEY = 'index-quicklist';
+function quickTarget() {
+let id = '';
+try { id = localStorage.getItem(QKEY) || ''; } catch (e) {}
+return (id && byId.get(id)) || S;
+}
+function setQuickList(id) { try { localStorage.setItem(QKEY, id); } catch (e) {} }
+function fillQuickList() {
+const sel = $('quickList');
+if (!sel) return;
+const cur = quickTarget();
+sel.replaceChildren();
+const add = (v, t, on) => { const o = document.createElement('option'); o.value = v; o.textContent = t; if (on) o.selected = true; sel.appendChild(o); };
+add('', 'All goals (top level)', cur === S);
+(function walk(n, d) {
+for (const c of n.children) {
+if (c.children.length || c === cur) add(c.id, '\u00a0\u00a0'.repeat(d) + (c.text || 'Goal'), cur === c);
+if (c.children.length) walk(c, d + 1);
+}
+})(S, 0);
+add('__new__', '+ New list…', false);
+}
+$('quickList').onchange = e => {
+const v = e.target.value;
+if (v === '__new__') {
+const name = (prompt('Name of the new list:', '') || '').trim();
+if (!name) { fillQuickList(); return; }
+pushUndo('new list');
+const nn = { id: uid(), text: name, desc: '', done: false, children: [] };
+S.children.push(nn);
+setQuickList(nn.id);
+} else setQuickList(v);
+setMenuOpen(false);
+render();
+toast('Quick-add list changed');
+};
+function updateFocusBadge() {
+const el = $('focusBadge');
+if (!el) return;
+const qt = quickTarget(), today = todayISO();
+let k = 0;
+(function walk(node) {
+for (const c of node.children) {
+if (c.children.length) walk(c);
+else if (c !== qt && !isDone(c) && c.startDate && c.startDate <= today) k++;
+}
+})(S);
+el.hidden = !k;
+el.textContent = String(k);
+focusBtn.title = k ? 'Focus: ' + k + ' due today or overdue' : 'Focus: show only the last-level tasks';
+}
+focusBtn.onclick = () => {
+focusMode = !focusMode;
+try { localStorage.setItem(FKEY, focusMode ? '1' : '0'); } catch (e) {}
+peekKey = null; peek.hidden = true;
+syncFocusUI();
+render();
+};
+syncFocusUI();
+
  
 function setMenuOpen(open) {
 clearTimeout(menuCloseTimer);
 if (open) {
+fillQuickList();
 menu.classList.remove('closing');
 menu.hidden = false;
 menuBtn.setAttribute('aria-expanded', 'true');
@@ -1355,11 +1501,11 @@ n.recur -= 1;
 if (n.recur <= 0) {
 n.recur = 0;
 setSelf(n, true);
-toast('Completed "' + (n.text || 'task') + '"');
+toastUndo('Completed "' + (n.text || 'task') + '"');
 } else {
 n.done = false;
 n.children.forEach(c => uncheckDescendants(c));
-toast((n.text || 'Task') + ': ' + n.recur + ' left');
+toastUndo((n.text || 'Task') + ': ' + n.recur + ' left');
 }
 return true;
 }
@@ -1546,25 +1692,37 @@ if (sw.target.closest && sw.target.closest('input, textarea, a, [contenteditable
 goPane(mobPane + (dx < 0 ? 1 : -1));
 }, { passive: true });
  
+// Focus mode: one pane with every task that has no sub-tasks
+function focusSpecs() {
+const act = [], dn = [];
+const qt = quickTarget(), today = todayISO();
+(function walk(node, ids) {
+for (const c of node.children) {
+const path = [...ids, c.id];
+if (c.children.length) { walk(c, path); continue; }
+if (c === qt) continue; // an empty quick-add list is a list, not a task
+if (query && !matchesQuery(c)) continue;
+(isDone(c) ? dn : act).push({ n: c, parent: node, ids: path, dividerBefore: false });
+}
+})(S, []);
+// 0 = due today or overdue, 1 = no date, 2 = later
+const bucket = it => { const d = it.n.startDate; return !d ? 1 : (d <= today ? 0 : 2); };
+const sorted = act.map((it, i) => ({ it, i, b: bucket(it) })).sort((x, y) =>
+x.b - y.b ||
+(x.b !== 1 ? (x.it.n.startDate < y.it.n.startDate ? -1 : x.it.n.startDate > y.it.n.startDate ? 1 : 0)
+: (isPinned(y.it.n) - isPinned(x.it.n))) ||
+x.i - y.i);
+const items = sorted.map((x, k) => ({ ...x.it, dividerBefore: k > 0 && x.b !== sorted[k - 1].b }));
+return [{ key: 'focus', label: 'Focus', depth: 0, add: qt, sel: undefined, last: false, priority: 2, items, done: dn,
+placeholder: qt === S ? '+Add' : '+Add to ' + (qt.text || 'Goal') }];
+}
 function specs() {
+if (focusMode) return focusSpecs();
 if (isMobile()) return mobileSpecs();
+// Miller columns: one column per level of the selected path.
+// Each column shows all items of its parent; the selected one is highlighted.
+// After the selected goal, every deeper level opens by itself.
 const out = [];
-if (flat) {
-let cur = [{ n: S, ids: [] }];
-for (let d = 0; ; d++) {
-const next = [], doneNext = [];
-cur.forEach(p => {
-listSpecItems(p.n, p.ids).forEach(it => next.push(it));
-listDoneItems(p.n, p.ids).forEach(it => doneNext.push(it));
-});
-if (!next.length && !doneNext.length) break;
-const orderedNext = orderAcross(next);
-out.push({ key: 'L' + d, label: 'Level ' + (d + 1), items: orderedNext, done: doneNext, add: d === 0 ? S : null, depth: d, priority: d === 0 ? 1 : 0 });
-cur = orderedNext.map(x => ({ n: x.n, ids: x.ids }));
-}
-if (!out.length) out.push({ key: 'L0', label: 'Goals', items: [], done: [], add: S, depth: 0, priority: 2 });
-return out;
-}
 let n = S;
 for (let d = 0; n; d++) {
 const node = n, pick = S.path[d] ? kid(node, S.path[d]) : null;
@@ -1573,19 +1731,17 @@ out.push({
 key: node === S ? 'root' : node.id,
 label: node === S ? 'Goals' : (node.text || 'Goal'),
 depth: d,
-add: pick ? null : node,
+add: node,
 sel: S.path[d],
 last: d === S.path.length - 1,
-priority: d === S.path.length ? 2 : (pick ? 0 : 1),
-items: pick ? [{ n: pick, parent: node, ids: S.path.slice(0, d + 1), dividerBefore: false }]
-: listSpecItems(node, prefix),
-done: pick ? [] : listDoneItems(node, prefix)
+priority: d === S.path.length ? 2 : 0,
+items: listSpecItems(node, prefix),
+done: listDoneItems(node, prefix)
 });
 n = pick || null;
 }
-if (S.path.length) {
-const selectedNode = nodeAt(S.path.length);
-let cur = selectedNode ? listSpecItems(selectedNode, S.path) : [];
+// deeper levels: every sub-item of the selected goal appears, grouped by parent
+let cur = out[out.length - 1].items;
 for (let k = 2; cur.length; k++) {
 const next = [], doneNext = [];
 cur.forEach(p => {
@@ -1594,9 +1750,8 @@ listDoneItems(p.n, p.ids).forEach(it => doneNext.push(it));
 });
 if (!next.length && !doneNext.length) break;
 const orderedNext = orderAcross(next);
-out.push({ key: 'sub' + k, label: 'Depth +' + k, items: orderedNext, done: doneNext, add: null, depth: S.path.length + k - 1, priority: 0 });
+out.push({ key: 'sub' + k, label: 'Level ' + (S.path.length + k), items: orderedNext, done: doneNext, add: null, depth: S.path.length + k - 1, priority: 0 });
 cur = orderedNext;
-}
 }
 return out;
 }
@@ -1671,14 +1826,30 @@ li._start.hidden = true;
 li._n = mk('span', 'n');
 li._ring = mk('span', 'ring');
 li._prog = mk('span', 'prog'); li._prog.append(li._ring, li._n);
-const body = mk('div', 'body'); body.append(titleRow, li._d, li._start);
+li._ctx = mk('div', 'ctx'); li._ctx.hidden = true;
+const body = mk('div', 'body'); body.append(li._ctx, titleRow, li._d, li._start);
 const pin = document.createElement('button'); pin.type = 'button'; pin.className = 'ac'; pin.innerHTML = ICON.pin; pin.setAttribute('aria-label', 'Pin'); pin.title = 'Pin to top';
 const x = document.createElement('button'); x.type = 'button'; x.className = 'ac del-row'; x.innerHTML = ICON.x; x.setAttribute('aria-label', 'Delete'); x.title = 'delete';
 li._pin = pin;
+const go = document.createElement('button'); go.type = 'button'; go.className = 'ac go'; go.hidden = true;
+go.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+go.setAttribute('aria-label', 'Leave Focus and show the full line'); go.title = 'Leave Focus and show the full line';
+li._go = go;
+go.onclick = e => {
+e.stopPropagation();
+const it = li._it;
+focusMode = false;
+try { localStorage.setItem(FKEY, '0'); } catch (err) {}
+syncFocusUI();
+flat = false; S.path = it.ids; peekKey = null; peek.hidden = true;
+selectedIds.clear(); selectThread(it.n);
+if (isMobile()) { mobDir = 1; mobPane = S.path.length; }
+render();
+};
 const editBtn = document.createElement('button'); editBtn.type = 'button'; editBtn.className = 'ac edit';
 editBtn.innerHTML = ICON.edit; editBtn.setAttribute('aria-label', 'Details'); editBtn.title = 'Details';
 editBtn.onclick = e => { e.stopPropagation(); openNoteModal(li._it.n); };
-li.append(li._dot, body, li._prog, editBtn, pin, x);
+li.append(li._dot, body, li._prog, go, editBtn, pin, x);
  
 li._dot.onclick = e => {
 e.stopPropagation();
@@ -1689,9 +1860,11 @@ if (!RM) li._dot.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1.16)
 render();
 return;
 }
-setSelf(n, !isDone(n));
+const wasDone = isDone(n);
+setSelf(n, !wasDone);
 if (!RM) li._dot.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 280, easing: EASE });
 render();
+if (!wasDone) toastUndo('Done: "' + (n.text || 'task') + '"');
 };
 li.addEventListener('mouseenter', () => traceFrom(li._it && li._it.n));
 li.addEventListener('mouseleave', () => { if (traceId) clearTrace(); });
@@ -1705,6 +1878,10 @@ render();
 li._t.ondblclick = e => { e.stopPropagation(); edit(li, li._it.n, false); };
 li._d.ondblclick = e => { e.stopPropagation(); openNoteModal(li._it.n); };
 li._start.ondblclick = e => { e.stopPropagation(); openNoteModal(li._it.n); };
+li.addEventListener('dblclick', e => {
+if (e.target.closest('.t, .dot, .sel-cb, .ac, a, [contenteditable="plaintext-only"], [contenteditable="true"]')) return;
+openNoteModal(li._it.n);
+});
 x.onclick = e => {
 e.stopPropagation();
 const it = li._it;
@@ -1791,6 +1968,11 @@ li.classList.toggle('cur', role === 'cur');
 li.classList.toggle('sel', role === 'sel');
 li.classList.toggle('done', r.done);
 li.dataset.id = n.id;
+li._go.hidden = !focusMode;
+if (focusMode && it.parent && it.parent !== S) {
+li._ctx.textContent = ancestorsOf(it.parent).reverse().map(a => a.text || 'Goal').concat(it.parent.text || 'Goal').join(' › ');
+li._ctx.hidden = false;
+} else li._ctx.hidden = true;
 li.classList.toggle('in-sel', selectedIds.has(n.id));
 li._pin.classList.toggle('pinned', !!n.pinned);
 li._pin.title = n.pinned ? 'Unpin' : 'Pin to top';
@@ -1981,14 +2163,150 @@ peekBody.appendChild(ul);
 }
 peekClose.onclick = () => { closePeek(true); };
  
+// Add boxes: a word like @tomorrow sets the start date
+function parseQuickDate(tok) {
+const t = tok.toLowerCase();
+if (t === 'today') return isoPlusDays(0);
+if (t === 'tomorrow' || t === 'tmrw' || t === 'tom') return isoPlusDays(1);
+if (t === 'nextweek') return isoPlusDays(7);
+if (/^\+\d{1,3}$/.test(t)) return isoPlusDays(Number(t.slice(1)));
+if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+const names = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const i = names.indexOf(t.slice(0, 3));
+if (i >= 0 && /^(sun|mon|tue|wed|thu|fri|sat)(day|sday|nesday|rsday|urday)?s?$/.test(t)) {
+return isoPlusDays((i - new Date().getDay() + 7) % 7 || 7);
+}
+return null;
+}
+/* date menu in add boxes: type @ */
+let qd = null; // { inp, el, items, idx, picking, dateInp }
+function qdClose() { if (qd) { qd.el.remove(); qd = null; } }
+function qdToken(inp) {
+const caret = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
+const before = inp.value.slice(0, caret);
+const m = before.match(/(?:^|\s)@(\S*)$/);
+return m ? { filter: m[1].toLowerCase(), start: before.length - m[1].length - 1, end: before.length } : null;
+}
+function qdInsert(inp, word) {
+const t = qdToken(inp);
+if (!t) return;
+const v = inp.value;
+inp.value = v.slice(0, t.start) + '@' + word + ' ' + v.slice(t.end).replace(/^\s+/, '');
+const pos = t.start + word.length + 2;
+inp.setSelectionRange(pos, pos);
+}
+function qdHint(iso) {
+const [y, m, d] = iso.split('-').map(Number);
+return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+}
+function qdPick(item) {
+if (!qd || !item) return;
+const inp = qd.inp;
+if (item.k === 'date') {
+const di = qd.dateInp;
+if (typeof di.showPicker === 'function') { try { di.showPicker(); return; } catch (e) {} }
+di.focus();
+return;
+}
+qdInsert(inp, item.k);
+qdClose();
+inp.focus();
+}
+function qdPaint() {
+qd.el.querySelectorAll('.qd-item').forEach((b, i) => b.classList.toggle('on', i === qd.idx));
+}
+function qdPlace() {
+if (!qd) return;
+const r = qd.inp.getBoundingClientRect(), el = qd.el;
+const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+const h = el.offsetHeight, w = el.offsetWidth;
+el.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + 'px';
+const below = r.bottom + 4;
+el.style.top = ((below + h > vh - 8 && r.top - h - 4 > 8) ? r.top - h - 4 : below) + 'px';
+}
+function qdUpdate(inp) {
+const t = qdToken(inp), f = t ? t.filter : null;
+const show = t && (f === '' || 'today'.startsWith(f) || 'tomorrow'.startsWith(f)) && !(f && parseQuickDate(f));
+if (!show) { qdClose(); return; }
+const items = [];
+if ('today'.startsWith(f)) items.push({ k: 'today', label: 'Today', hint: qdHint(isoPlusDays(0)) });
+if ('tomorrow'.startsWith(f)) items.push({ k: 'tomorrow', label: 'Tomorrow', hint: qdHint(isoPlusDays(1)) });
+items.push({ k: 'date', label: 'Select date…' });
+if (!qd || qd.inp !== inp) {
+qdClose();
+const el = document.createElement('div');
+el.className = 'qd'; el.setAttribute('role', 'listbox');
+document.body.appendChild(el);
+qd = { inp, el, items, idx: 0, picking: false, dateInp: null };
+} else {
+qd.items = items;
+qd.idx = Math.min(qd.idx, items.length - 1);
+}
+const el = qd.el;
+el.replaceChildren();
+items.forEach((it, i) => {
+const row = document.createElement(it.k === 'date' ? 'div' : 'button');
+row.className = 'qd-item'; row.setAttribute('role', 'option');
+if (it.k !== 'date') row.type = 'button';
+const lab = document.createElement('span'); lab.textContent = it.label; row.appendChild(lab);
+if (it.k === 'date') {
+const di = document.createElement('input');
+di.type = 'date'; di.className = 'date-input'; di.setAttribute('aria-label', 'Select date');
+di.onfocus = () => { qd.picking = true; };
+di.onblur = () => { setTimeout(() => { if (qd) { qd.picking = false; if (document.activeElement !== qd.inp) qdClose(); } }, 200); };
+di.onchange = () => {
+if (!/^\d{4}-\d{2}-\d{2}$/.test(di.value) || !qd) return;
+const inp2 = qd.inp;
+qdInsert(inp2, di.value);
+qdClose();
+inp2.focus();
+};
+row.appendChild(di);
+qd.dateInp = di;
+row.onclick = e => { if (e.target !== di) qdPick(it); };
+} else {
+const sm = document.createElement('small'); sm.textContent = it.hint; row.appendChild(sm);
+row.onclick = () => qdPick(it);
+}
+// keep the typing focus in the add box when you press on a row (the date field needs its own focus)
+row.addEventListener('pointerdown', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
+row.onmouseenter = () => { if (qd) { qd.idx = i; qdPaint(); } };
+el.appendChild(row);
+});
+qdPaint();
+qdPlace();
+}
+window.addEventListener('resize', () => qdClose());
+document.addEventListener('scroll', () => { if (qd && !qd.picking) qdClose(); }, true);
 function makeInput(c) {
 const inp = document.createElement('input');
 inp.className = 'add-inp';
+inp.addEventListener('input', () => qdUpdate(inp));
+inp.addEventListener('blur', () => setTimeout(() => { if (qd && qd.inp === inp && !qd.picking) qdClose(); }, 150));
 inp.addEventListener('keydown', e => {
 e.stopPropagation();
+if (qd && qd.inp === inp) {
+if (e.key === 'ArrowDown') { e.preventDefault(); qd.idx = (qd.idx + 1) % qd.items.length; qdPaint(); return; }
+if (e.key === 'ArrowUp') { e.preventDefault(); qd.idx = (qd.idx + qd.items.length - 1) % qd.items.length; qdPaint(); return; }
+if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); qdPick(qd.items[qd.idx]); return; }
+if (e.key === 'Escape') { e.preventDefault(); qdClose(); return; }
+}
 if (e.key === 'Enter' && inp.value.trim()) {
 pushUndo('add');
-c.add.children.push({ id: uid(), text: inp.value.trim(), desc: '', done: false, children: [] });
+let text = inp.value.trim(), start = '';
+{
+const re = /(^|\s)@(\S+)/g;
+let m, hit = null;
+while ((m = re.exec(text))) { const d = parseQuickDate(m[2]); if (d) hit = { d, idx: m.index, len: m[0].length }; }
+if (hit) {
+const rest = (text.slice(0, hit.idx) + ' ' + text.slice(hit.idx + hit.len)).replace(/\s+/g, ' ').trim();
+if (rest) { start = hit.d; text = rest; }
+}
+}
+qdClose();
+const node = { id: uid(), text, desc: '', done: false, children: [] };
+if (start) node.startDate = start;
+c.add.children.push(node);
 inp.value = '';
 render();
 } else if (e.key === 'Escape' || (e.key === 'ArrowLeft' && !inp.value)) {
@@ -2034,11 +2352,11 @@ c.el.style.flex = `0 0 ${width}px`;
 c.el.style.width = `${width}px`;
 c.el.classList.toggle('compact', compact || denseRows);
  
-if (spec.add && !c.inp) { c.inp = makeInput(c); c.inner.insertBefore(c.inp, c.doneSec); }
+if (spec.add && !c.inp) { c.inp = makeInput(c); c.inner.insertBefore(c.inp, focusMode ? c.ul : c.doneSec); }
 if (!spec.add && c.inp) { c.inp.remove(); c.inp = null; }
-if (c.inp) c.inp.placeholder = '+Add';
+if (c.inp) c.inp.placeholder = spec.placeholder || '+Add';
  
-appendItemsWithDivider(c.ul, spec.items, spec, animate, c.rows, groupBoxes);
+appendItemsWithDivider(c.ul, spec.items, spec, animate, c.rows, groupBoxes && !focusMode);
  
 const dn = spec.done || [];
 const open = openDone.has(c.key);
@@ -2056,6 +2374,7 @@ syncDueStartDates(S);
 indexTree();
 info = new WeakMap(); compute(S);
 cleanPath();
+if (!focusMode && !isMobile() && !S.path.length) { const f0 = vis(S)[0]; if (f0) S.path = [f0.id]; }
 const mob = isMobile();
 if (mob) {
 if (!wasMobile || S.path.length !== lastMobLen) {
@@ -2070,7 +2389,10 @@ const animate = !first;
 const sp = specs();
 spCache = sp;
  
-const { collapsed, colWidth, compact, paneW } = planLayout(sp);
+const plan = planLayout(sp);
+const { collapsed, compact, paneW } = plan;
+let colWidth = plan.colWidth;
+if (focusMode) colWidth = Math.min(600, Math.max(220, cols.clientWidth || window.innerWidth));
  
 const keepCols = new Set();
 sp.forEach((s, idx) => { if (!collapsed.has(idx)) keepCols.add(s.key); });
@@ -2110,7 +2432,7 @@ order.push(c);
  
 if (peekKey) renderPeek(sp, peekAnchor ?? paneW);
 else peek.hidden = true;
-if (mob) renderCrumbs();
+if (mob && !focusMode) renderCrumbs();
  
 const dimOn = dimUnselected && selectedIds.size > 0;
 cols.classList.toggle('dim-on', dimOn);
@@ -2119,6 +2441,7 @@ $('selChip').hidden = !selectedIds.size;
 $('selNum').textContent = String(selectedIds.size);
 if (traceId && hoverTrace && byId.has(traceId)) applyTrace(byId.get(traceId));
 first = false;
+updateFocusBadge();
 schedule();
 }
  
@@ -2325,6 +2648,7 @@ if (selectedIds.size) { clearSelection(); return; }
 S.path = []; render(); return;
 }
 if (e.target.tagName === 'INPUT') return;
+if (focusMode) { if (e.key === 'n') { e.preventDefault(); focusAdd(0); } return; }
 const d = Math.max(0, S.path.length - 1);
 const par = nodeAt(d); if (!par) return;
 const list = vis(par);
@@ -2371,8 +2695,6 @@ document.addEventListener('click', e => {
 if (isMobile()) return;
 if (e.target.closest('li, input, button, header, #toast, #peek, .pane, #noteModal, [contenteditable="plaintext-only"], [contenteditable="true"]')) return;
 if (peekKey) { closePeek(true); return; }
-if (!S.path.length) return;
-S.path = []; render();
 });
  
 /* ===== Cloud sync (Cloudflare function + D1 database) =====
@@ -2385,12 +2707,12 @@ const ICON_OK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle
 const ICON_SYNC = '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"></path><polyline points="21 3 21 9 15 9"></polyline></svg>';
 const ICON_WARN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
 const CHIP = {
-ok: { state: 'ok', icon: ICON_OK, text: 'Synced', tip: 'All changes are saved to the cloud' },
-saving: { state: 'saving', icon: ICON_SYNC, text: 'Syncing…', tip: 'Sending changes to the cloud' },
-nokey: { state: 'attn', icon: ICON_WARN, text: 'Connect sync', tip: 'Click to enter your sync key' },
-auth: { state: 'attn', icon: ICON_WARN, text: 'Wrong key', tip: 'The sync key is not correct. Click to enter it again' },
-offline: { state: 'attn', icon: ICON_WARN, text: 'Offline', tip: 'Changes are saved on this device. They sync when you are online. Click to try now' },
-error: { state: 'attn', icon: ICON_WARN, text: 'Not synced', tip: 'Could not reach the server. Click to try again' }
+ok: { state: 'ok', icon: ICON_OK, text: 'All saved', tip: 'All changes are saved to the cloud' },
+saving: { state: 'saving', icon: ICON_SYNC, text: 'Saving…', tip: 'Sending changes to the cloud' },
+nokey: { state: 'attn', icon: ICON_WARN, text: 'Link your devices', tip: 'Click to enter your sync key' },
+auth: { state: 'attn', icon: ICON_WARN, text: 'Hmm, that key did not match', tip: 'The sync key is not correct. Click to enter it again' },
+offline: { state: 'attn', icon: ICON_WARN, text: 'Saved on this device', tip: 'Changes are saved on this device. They sync when you are online. Click to try now' },
+error: { state: 'attn', icon: ICON_WARN, text: 'Could not reach the cloud', tip: 'Could not reach the server. Click to try again' }
 };
 const ls = {
 get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -2525,7 +2847,7 @@ ft = setTimeout(push, SY.delayMs);
 }
  
 function askKey() {
-const k = prompt('Enter your sync key (the SYNC_KEY you set in Cloudflare):', '');
+const k = prompt("Let's link this device! Paste your sync key and your tasks will follow you everywhere.", '');
 if (k === null) return;
 syncKey = k.trim();
 ls.set(SY.keyStore, syncKey || null);
