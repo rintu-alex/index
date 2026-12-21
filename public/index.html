@@ -729,24 +729,32 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'cubic-bezier(.22,1,.36,1)';
  
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+ 
 function todayISO() {
-const now = new Date();
-const y = now.getFullYear();
-const m = String(now.getMonth() + 1).padStart(2, '0');
-const d = String(now.getDate()).padStart(2, '0');
-return `y-{m}-${d}`;
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
+
 function formatStartDate(iso) {
-if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
-const [y, m, d] = iso.split('-').map(Number);
-const mon = MONTHS[m - 1];
-if (!mon) return '';
-return `${String(d).padStart(2, '0')} ${mon}, ${y}`;
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  const mon = MONTHS[m - 1];
+  if (!mon) return '';
+  return `${String(d).padStart(2, '0')} ${mon}, ${y}`;
 }
+
 function isStartDueOrOverdue(iso) {
-if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
-return iso <= todayISO();
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  return iso <= todayISO();
 }
+
+
+
+
  
 function applyTheme(t) {
 const dark = t !== 'light';
@@ -888,16 +896,21 @@ if (Array.isArray(n.children)) {
 n.children.forEach(c => setPinnedRecursive(c, v));
 }
 }
+
+
  
 function syncDueStartDates(node) {
-if (!node || !Array.isArray(node.children)) return;
-for (const c of node.children) {
-if (c.startDate && isStartDueOrOverdue(c.startDate)) {
-setPinnedRecursive(c, true);
+  if (!node || !Array.isArray(node.children)) return;
+  for (const c of node.children) {
+    if (c.startDate && isStartDueOrOverdue(c.startDate)) {
+      setPinnedRecursive(c, true);
+    }
+    syncDueStartDates(c);
+  }
 }
-syncDueStartDates(c);
-}
-}
+
+
+ 
  
 function closeNoteModal(saveChanges = false) {
 disarmDelete();
@@ -920,13 +933,21 @@ editingNode.done = false;
 } else {
 delete editingNode.recur;
 }
+
+
+ 
 if (nextStart) {
-editingNode.startDate = nextStart;
-if (isStartDueOrOverdue(nextStart)) {
-setPinnedRecursive(editingNode, true);
-}
+  editingNode.startDate = nextStart;
+  if (isStartDueOrOverdue(nextStart)) {
+    setPinnedRecursive(editingNode, true);
+  } else if (oldStart && isStartDueOrOverdue(oldStart)) {
+    setPinnedRecursive(editingNode, false);
+  }
 } else {
-delete editingNode.startDate;
+  delete editingNode.startDate;
+  if (oldStart && isStartDueOrOverdue(oldStart)) {
+    setPinnedRecursive(editingNode, false);
+  }
 }
 render();
 }
@@ -937,8 +958,8 @@ if (noteModal.hidden) return;
 if (RM) { noteModal.hidden = true; return; }
 noteModal.classList.add('closing');
 modalCloseTimer = setTimeout(() => {
-noteModal.hidden = true;
-noteModal.classList.remove('closing');
+  noteModal.hidden = true;
+  noteModal.classList.remove('closing');
 }, 140);
 }
  
