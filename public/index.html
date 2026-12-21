@@ -139,6 +139,8 @@ background-color .3s var(--ease-spring), border-color .3s var(--ease-spring);
 .col.compact .ac { display:none; }
 .col.compact input.add-inp { padding:9px 8px; font-size:13.5px; }
 .in { width:100%; }
+.focus-more { padding:8px 12px; font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums; }
+.focus-more[hidden] { display:none; }
  
 /* completed section at the bottom of each column */
 .done-sec { margin-top:10px; border-top:1px solid var(--line); }
@@ -428,7 +430,7 @@ transition:transform .26s var(--ease-spring), background-color .22s var(--ease-s
 .switch input:checked ~ .knob { transform:translateX(16px); background:var(--bg); }
 .switch input:focus-visible + .track { outline:2px solid var(--ring-fill); outline-offset:2px; }
  
-.rec-more { display:none; align-items:center; gap:10px; padding-left:40px; }
+.rec-more { display:none; align-items:center; flex-wrap:wrap; gap:10px; padding-left:40px; }
 .fcard.on .rec-more { display:flex; animation:riseIn .24s var(--ease-spring) both; }
 .stepper { display:inline-flex; align-items:center; border:1px solid var(--hair); border-radius:9px; overflow:hidden; background:var(--bg); }
 .stepper button {
@@ -713,7 +715,7 @@ li.row, input.add-inp { border-radius:8px; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
 <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.790l-1.78.9A2 2 0 0 0 5 15.24Z"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
 <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
@@ -742,11 +744,6 @@ li.row, input.add-inp { border-radius:8px; }
 <button class="b" id="imp" role="menuitem" title="Load goals from a file" data-l="Import"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Import</span></button>
 <button class="b" id="bak" role="menuitem" title="Save a backup file (Ctrl + S)"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Back up</span></button>
 <button class="b" id="theme" role="menuitem" title="Toggle light/dark theme"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Theme</span></button>
-<div class="menu-sep" role="separator"></div>
-<div class="menu-lbl">View</div>
-<button class="b" id="menuToggleHoverTrace" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Highlight parents and sub-goals of the goal under the pointer"><svg viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg><span>Hover trace</span><span class="tg-state">OFF</span></button>
-<button class="b" id="menuToggleGroupBoxes" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Box each column by parent, with a sticky header"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect></svg><span>Group by parent boxes</span><span class="tg-state">OFF</span></button>
-<button class="b" id="menuToggleDense" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Use tighter rows in every column"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="10" x2="20" y2="10"></line><line x1="4" y1="14" x2="20" y2="14"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg><span>Compact / Dense rows</span><span class="tg-state">OFF</span></button>
 <button class="b" style="display:none" id="menuToggleDim" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Fade goals that are not in the selection"><svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg><span>Dim unselected</span><span class="tg-state">OFF</span></button>
 <div class="menu-sep" role="separator"></div>
 <div class="menu-lbl">Focus quick-add list</div>
@@ -791,16 +788,23 @@ li.row, input.add-inp { border-radius:8px; }
       <div class="fcard" id="recCard">
         <div class="frow">
           <span class="fic"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></span>
-          <span class="ftxt"><b>Repeats</b><small>Tick it many times before it counts as done</small></span>
+          <span class="ftxt"><b>Repeats</b><small id="recHint">Comes back on a schedule</small></span>
           <label class="switch"><input type="checkbox" id="recToggle" aria-label="Repeats"><span class="track"></span><span class="knob"></span></label>
         </div>
         <div class="rec-more">
-          <div class="stepper">
+          <span class="rec-times">Every</span>
+          <div class="stepper" id="recStepper">
             <button type="button" id="recMinus" aria-label="Fewer"><svg class="ic"><use href="#i-minus"/></svg></button>
-            <input type="number" id="recCount" min="0" step="1" aria-label="Repeats count">
+            <input type="number" id="recCount" min="1" step="1" aria-label="Repeat interval">
             <button type="button" id="recPlus" aria-label="More"><svg class="ic"><use href="#i-plus"/></svg></button>
           </div>
-          <span class="rec-times">times</span>
+          <select id="recFreq" class="date-input" aria-label="Repeat unit">
+            <option value="daily">day</option>
+            <option value="weekdays">weekday (Mon–Fri)</option>
+            <option value="weekly">week</option>
+            <option value="monthly">month</option>
+            <option value="yearly">year</option>
+          </select>
         </div>
       </div>
       <div class="fcard" id="dateCard">
@@ -860,7 +864,6 @@ delayMs: 600,
 pollMs: 45000
 },
 linkLabelMax: 34,
-defaultRepeat: 3,
 weekDays: 7,
 deleteArmMs: 4000
 };
@@ -870,12 +873,16 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (!S || !Array.isArray(S.children)) S = { children: [], path: [] };
 S.path = Array.isArray(S.path) ? S.path : [];
+// the old count-based repeat is replaced by date-based repeats
+(function dropOldRepeats(n) { for (const c of (n.children || [])) { delete c.recur; dropOldRepeats(c); } })(S);
  
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const isMobile = () => window.innerWidth <= 640;
 const getMinColWidth = () => isMobile() ? 132 : 165;
 const getCompactColWidth = () => isMobile() ? 240 : 225;
 const getPaneWidth = () => isMobile() ? 32 : 44;
+const FIXED_COL_WIDTH = 280; // lane width on desktop, in pixels
+const FOCUS_LIMIT = 7;       // tasks shown at a time in Focus mode
  
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'cubic-bezier(.22,1,.36,1)';
@@ -883,12 +890,12 @@ const EASE = 'cubic-bezier(.22,1,.36,1)';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
  
+function toISO(dt) {
+  return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+}
+
 function todayISO() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
+  return toISO(new Date());
 }
 
 function formatStartDate(iso) {
@@ -896,12 +903,58 @@ function formatStartDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   const mon = MONTHS[m - 1];
   if (!mon) return '';
-  return `${String(d).padStart(2, '0')} ${mon}, ${y}`;
+  return String(d).padStart(2, '0') + ' ' + mon + ', ' + y;
 }
 
 function isStartDueOrOverdue(iso) {
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
   return iso <= todayISO();
+}
+
+/* ===== Repeat by date ===== */
+const REPEAT_KINDS = ['daily', 'weekdays', 'weekly', 'monthly', 'yearly'];
+const REPEAT_WORDS = {
+daily: ['day', 'days'],
+weekdays: ['weekday (Mon–Fri)', 'weekday (Mon–Fri)'],
+weekly: ['week', 'weeks'],
+monthly: ['month', 'months'],
+yearly: ['year', 'years']
+};
+// one step forward from a date; monthly and yearly keep the original day where the month allows it
+function addRepeatStep(iso, freq, every, day) {
+const [y, m, d] = iso.split('-').map(Number);
+const n = Math.max(1, every || 1);
+let dt;
+if (freq === 'weekdays') {
+dt = new Date(y, m - 1, d + 1);
+while (dt.getDay() === 0 || dt.getDay() === 6) dt.setDate(dt.getDate() + 1);
+} else if (freq === 'weekly') {
+dt = new Date(y, m - 1, d + 7 * n);
+} else if (freq === 'monthly' || freq === 'yearly') {
+const tm = (m - 1) + (freq === 'monthly' ? n : 12 * n);
+const want = day || d;
+const last = new Date(y, tm + 1, 0).getDate();
+dt = new Date(y, tm, Math.min(want, last));
+} else {
+dt = new Date(y, m - 1, d + n);
+}
+return toISO(dt);
+}
+// the next date after today
+function nextRepeatDate(n, fromIso) {
+const today = todayISO();
+let next = addRepeatStep(fromIso, n.repeat, n.every, n.repeatDay);
+for (let i = 0; next <= today && i < 4000; i++) next = addRepeatStep(next, n.repeat, n.every, n.repeatDay);
+return next;
+}
+function repeatLabel(n) {
+if (!n.repeat) return '';
+const e = n.every || 1;
+if (n.repeat === 'weekdays') return 'Weekdays';
+const names = { daily: ['Daily', 'd'], weekly: ['Weekly', 'wk'], monthly: ['Monthly', 'mo'], yearly: ['Yearly', 'yr'] };
+const w = names[n.repeat];
+if (!w) return '';
+return e === 1 ? w[0] : 'Every ' + e + ' ' + w[1];
 }
 
 
@@ -924,7 +977,7 @@ impBtn = $('imp'), themeBtn = $('theme'), bakBtn = $('bak'),
 menuBtn = $('menuBtn'), menu = $('menu'), findBtn = $('findBtn'), qInp = $('q'),
 qClear = $('qclear'), fileIn = $('file'),
 noteModal = $('noteModal'), noteModalTitle = $('noteModalTitle'),
-recToggle = $('recToggle'), recCount = $('recCount'),
+recToggle = $('recToggle'), recCount = $('recCount'), recFreq = $('recFreq'),
 startDateInput = $('startDateInput'), startDateClear = $('startDateClear'),
 noteArea = $('noteArea'), noteDelete = $('noteDelete'),
 noteClose = $('noteClose'), noteCancel = $('noteCancel'), noteSave = $('noteSave');
@@ -958,9 +1011,9 @@ try { return Object.assign({}, VIEW_DEFAULTS, JSON.parse(localStorage.getItem(VK
 catch (e) { return Object.assign({}, VIEW_DEFAULTS); }
 })();
 let groupFocusMode = false;
-let hoverTrace = !!viewPrefs.hoverTrace;
-let groupBoxes = !!viewPrefs.groupBoxes;
-let denseRows = !!viewPrefs.dense;
+let hoverTrace = true;   // always on
+let groupBoxes = false;  // always off
+let denseRows = true;    // always on
 let dimUnselected = !!viewPrefs.dimUnselected;
 Object.defineProperty(window, 'selectedPath', { get: () => S.path.slice(), configurable: true });
 
@@ -1088,9 +1141,6 @@ return h;
 }
 
 const TOGGLES = {
-hoverTrace: { btn: 'menuToggleHoverTrace', get: () => hoverTrace, set: v => { hoverTrace = v; if (!v) clearTrace(); } },
-groupBoxes: { btn: 'menuToggleGroupBoxes', get: () => groupBoxes, set: v => { groupBoxes = v; } },
-dense: { btn: 'menuToggleDense', get: () => denseRows, set: v => { denseRows = v; } },
 dimUnselected: { btn: 'menuToggleDim', get: () => dimUnselected, set: v => { dimUnselected = v; } }
 };
 function syncToggleUI() {
@@ -1236,13 +1286,13 @@ if (rerender) render();
 }
  
 const recCard = $('recCard'), dateCard = $('dateCard'), dateHint = $('dateHint'), noteCount = $('noteCount'),
-recMinus = $('recMinus'), recPlus = $('recPlus');
+recMinus = $('recMinus'), recPlus = $('recPlus'), recHint = $('recHint'), recStepper = $('recStepper');
 $('chipWeek').dataset.days = String(CONFIG.weekDays);
  
 function isoPlusDays(n) {
 const d = new Date();
 d.setDate(d.getDate() + n);
-return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+return toISO(d);
 }
 function describeDate(iso) {
 const [y, m, d] = iso.split('-').map(Number);
@@ -1262,8 +1312,17 @@ refreshModal();
 function refreshModal() {
 const on = recToggle.checked;
 recCard.classList.toggle('on', on);
-recCount.disabled = recMinus.disabled = recPlus.disabled = !on;
+recCount.disabled = recMinus.disabled = recPlus.disabled = recFreq.disabled = !on;
+const every = Math.max(1, Math.floor(Number(recCount.value) || 1));
+const plural = every > 1;
+[...recFreq.options].forEach(o => { const w = REPEAT_WORDS[o.value]; if (w) o.textContent = plural ? w[1] : w[0]; });
+recStepper.style.display = recFreq.value === 'weekdays' ? 'none' : '';
 const iso = /^\d{4}-\d{2}-\d{2}$/.test(startDateInput.value) ? startDateInput.value : '';
+if (on) {
+const base = iso || todayISO();
+const nx = nextRepeatDate({ repeat: recFreq.value, every, repeatDay: Number(base.slice(8)) }, base);
+recHint.textContent = 'A tick moves it to ' + formatStartDate(nx);
+} else recHint.textContent = 'Comes back on a schedule';
 dateCard.classList.toggle('on', !!iso);
 dateHint.textContent = iso ? describeDate(iso) : 'Optional';
 dateHint.classList.toggle('due', !!iso && isStartDueOrOverdue(iso));
@@ -1283,9 +1342,9 @@ disarmDelete();
 noteModal.classList.remove('closing');
 noteModalTitle.value = node.text || '';
 modalOpenedAt = Date.now();
-const hasRec = typeof node.recur === 'number' && node.recur > 0;
-recToggle.checked = hasRec;
-recCount.value = hasRec ? String(node.recur) : '';
+recToggle.checked = !!node.repeat;
+recCount.value = String(node.every || 1);
+recFreq.value = REPEAT_KINDS.includes(node.repeat) ? node.repeat : 'daily';
 startDateInput.value = node.startDate || '';
 noteArea.value = node.desc || '';
 refreshModal();
@@ -1321,20 +1380,27 @@ if (editingNode && saveChanges) {
 const nextDesc = noteArea.value.trim();
 const nextText = noteModalTitle.value.trim() || editingNode.text;
 const wantRec = recToggle.checked;
-const parsedRec = Math.max(0, Math.floor(Number(recCount.value) || 0));
-const nextRec = wantRec && parsedRec > 0 ? parsedRec : null;
-const oldRec = typeof editingNode.recur === 'number' && editingNode.recur > 0 ? editingNode.recur : null;
-const nextStart = /^\d{4}-\d{2}-\d{2}$/.test(startDateInput.value) ? startDateInput.value : '';
+const freq = REPEAT_KINDS.includes(recFreq.value) ? recFreq.value : 'daily';
+const nextRep = wantRec ? freq : '';
+const nextEvery = wantRec && freq !== 'weekdays' ? Math.max(1, Math.floor(Number(recCount.value) || 1)) : 1;
+const oldRep = editingNode.repeat || '';
+const oldEvery = editingNode.every || 1;
+let nextStart = /^\d{4}-\d{2}-\d{2}$/.test(startDateInput.value) ? startDateInput.value : '';
+if (wantRec && !nextStart) nextStart = todayISO(); // a repeat needs a start date
 const oldStart = editingNode.startDate || '';
-if (nextText !== editingNode.text || nextDesc !== (editingNode.desc || '') || nextRec !== oldRec || nextStart !== oldStart) {
+if (nextText !== editingNode.text || nextDesc !== (editingNode.desc || '') || nextRep !== oldRep || nextEvery !== oldEvery || nextStart !== oldStart) {
 pushUndo('update task');
 editingNode.text = nextText;
 editingNode.desc = nextDesc;
-if (nextRec) {
-editingNode.recur = nextRec;
+if (nextRep) {
+if (!oldRep || nextStart !== oldStart) editingNode.repeatDay = Number(nextStart.slice(8));
+editingNode.repeat = nextRep;
+editingNode.every = nextEvery;
 editingNode.done = false;
 } else {
-delete editingNode.recur;
+delete editingNode.repeat;
+delete editingNode.every;
+delete editingNode.repeatDay;
 }
 
 
@@ -1399,11 +1465,12 @@ toastUndo('Deleted "' + (node.text || 'goal') + '"');
 };
  
 recToggle.onchange = () => {
-if (recToggle.checked && !(Number(recCount.value) > 0)) recCount.value = String(CONFIG.defaultRepeat);
+if (recToggle.checked && !/^\d{4}-\d{2}-\d{2}$/.test(startDateInput.value)) startDateInput.value = isoPlusDays(0);
+if (recToggle.checked && !(Number(recCount.value) > 0)) recCount.value = '1';
 refreshModal();
-if (recToggle.checked) recCount.focus();
 };
 recCount.oninput = refreshModal;
+recFreq.onchange = refreshModal;
 recMinus.onclick = () => stepRepeat(-1);
 recPlus.onclick = () => stepRepeat(1);
 startDateInput.oninput = startDateInput.onchange = refreshModal;
@@ -1486,30 +1553,22 @@ return r;
 const isDone = n => (info.get(n) || compute(n)).done;
 const kid = (n, id) => n.children.find(c => c.id === id);
 const nodeAt = d => { let n = S; for (let i = 0; i < d; i++) { n = kid(n, S.path[i]); if (!n) return null; } return n; };
-const setSelf = (n, v) => {
-n.done = v;
-if (!v && typeof n.recur === 'number' && n.recur <= 0) delete n.recur;
-};
+const setSelf = (n, v) => { n.done = v; };
 function uncheckDescendants(n) {
 n.done = false;
-if (typeof n.recur === 'number' && n.recur <= 0) delete n.recur;
 n.children.forEach(c => uncheckDescendants(c));
 }
+// a tick on a repeating task moves its start date to the next date
 function tickRecurring(n) {
-if (typeof n.recur === 'number' && n.recur > 0) {
-n.recur -= 1;
-if (n.recur <= 0) {
-n.recur = 0;
-setSelf(n, true);
-toastUndo('Completed "' + (n.text || 'task') + '"');
-} else {
+if (!n.repeat) return false;
+const oldStart = n.startDate || todayISO();
+const wasDue = isStartDueOrOverdue(oldStart);
+n.startDate = nextRepeatDate(n, oldStart);
 n.done = false;
 n.children.forEach(c => uncheckDescendants(c));
-toastUndo((n.text || 'Task') + ': ' + n.recur + ' left');
-}
+if (wasDue && !isStartDueOrOverdue(n.startDate)) setPinnedRecursive(n, false);
+toastUndo((n.text || 'Task') + ': next on ' + formatStartDate(n.startDate));
 return true;
-}
-return false;
 }
 function matchesQuery(n) {
 if (!query) return true;
@@ -1692,7 +1751,7 @@ if (sw.target.closest && sw.target.closest('input, textarea, a, [contenteditable
 goPane(mobPane + (dx < 0 ? 1 : -1));
 }, { passive: true });
  
-// Focus mode: one pane with every task that has no sub-tasks
+// Focus mode: one pane with every task that has no sub-tasks (7 at a time)
 function focusSpecs() {
 const act = [], dn = [];
 const qt = quickTarget(), today = todayISO();
@@ -1712,8 +1771,10 @@ x.b - y.b ||
 (x.b !== 1 ? (x.it.n.startDate < y.it.n.startDate ? -1 : x.it.n.startDate > y.it.n.startDate ? 1 : 0)
 : (isPinned(y.it.n) - isPinned(x.it.n))) ||
 x.i - y.i);
-const items = sorted.map((x, k) => ({ ...x.it, dividerBefore: k > 0 && x.b !== sorted[k - 1].b }));
+const all = sorted.map((x, k) => ({ ...x.it, dividerBefore: k > 0 && x.b !== sorted[k - 1].b }));
+const items = all.slice(0, FOCUS_LIMIT);
 return [{ key: 'focus', label: 'Focus', depth: 0, add: qt, sel: undefined, last: false, priority: 2, items, done: dn,
+more: all.length - items.length,
 placeholder: qt === S ? '+Add' : '+Add to ' + (qt.text || 'Goal') }];
 }
 function specs() {
@@ -1769,6 +1830,8 @@ const candidates = sp
 .filter(x => x.idx < n - 1)
 .sort((a, b) => a.prio - b.prio || a.idx - b.idx);
  
+// phone: one pane fills the screen (same as before)
+if (isMobile()) {
 for (const c of candidates) {
 const openCount = n - collapsed.size - 1;
 const paneWidth = (collapsed.size + 1) * paneW;
@@ -1776,10 +1839,20 @@ if (openCount <= 0) break;
 if ((avail - paneWidth) / openCount >= minW) break;
 collapsed.add(c.idx);
 }
- 
 const openCount = Math.max(1, n - collapsed.size);
 const paneWidth = collapsed.size * paneW;
 const colWidth = Math.floor((avail - paneWidth) / openCount);
+const compact = colWidth < compactW;
+return { collapsed, colWidth, compact, paneW };
+}
+ 
+// desktop: every lane keeps the same width; lanes that do not fit fold into panes
+for (const c of candidates) {
+const openCount = n - collapsed.size;
+if (openCount * FIXED_COL_WIDTH + collapsed.size * paneW <= avail) break;
+collapsed.add(c.idx);
+}
+const colWidth = FIXED_COL_WIDTH;
 const compact = colWidth < compactW;
 return { collapsed, colWidth, compact, paneW };
 }
@@ -1976,9 +2049,9 @@ li._ctx.hidden = false;
 li.classList.toggle('in-sel', selectedIds.has(n.id));
 li._pin.classList.toggle('pinned', !!n.pinned);
 li._pin.title = n.pinned ? 'Unpin' : 'Pin to top';
-const hasRepeats = typeof n.recur === 'number' && n.recur > 0;
-li._rec.hidden = !hasRepeats;
-if (hasRepeats) li._recNum.textContent = String(n.recur);
+const rep = repeatLabel(n);
+li._rec.hidden = !rep;
+if (rep) li._recNum.textContent = rep;
  
 const formattedStart = formatStartDate(n.startDate);
 if (formattedStart) {
@@ -1993,7 +2066,7 @@ li._start.classList.remove('due');
  
 li._dot.setAttribute('aria-pressed', String(!!r.done));
 li._dot.setAttribute('aria-label', r.done ? 'Mark “' + (n.text || 'goal') + '” incomplete' : 'Mark “' + (n.text || 'goal') + '” complete');
-li._dot.title = r.done ? 'Mark incomplete' : (hasRepeats ? n.recur + ' left — click to tick down' : 'Mark complete');
+li._dot.title = r.done ? 'Mark incomplete' : (rep ? 'Done for now: moves to the next date' : 'Mark complete');
 if (!li._t.isContentEditable && li._t.textContent !== n.text) li._t.textContent = n.text;
 if (!li._d.isContentEditable && (li._d.dataset.raw !== dd || li._d.classList.contains('empty-hint') !== !dd)) {
 li._d.dataset.raw = dd;
@@ -2016,8 +2089,8 @@ function makePane(spec, index, leftPx, paneW) {
 const pane = document.createElement('div');
 pane.className = 'pane';
 pane.dataset.key = spec.key;
-pane.style.flex = `0 0 ${paneW}px`;
-pane.style.width = `${paneW}px`;
+pane.style.flex = '0 0 ' + paneW + 'px';
+pane.style.width = paneW + 'px';
 pane.style.animationDelay = Math.min(index * 30, 140) + 'ms';
  
 const doneList = spec.done || [];
@@ -2051,7 +2124,7 @@ meta.className = 'pane-meta';
 meta.appendChild(badge);
  
 pane.append(top, meta);
-pane.title = `${spec.label} · ${spec.items.length} open · ${doneList.length} done · Click to expand`;
+pane.title = spec.label + ' · ' + spec.items.length + ' open · ' + doneList.length + ' done · Click to expand';
 pane.onclick = e => {
 e.stopPropagation();
 peekKey = peekKey === spec.key ? null : spec.key;
@@ -2150,7 +2223,7 @@ clearTimeout(peekCloseTimer);
 peek.classList.remove('closing');
 const doneCount = (spec.done || []).length;
 peekTitle.textContent = spec.label;
-peekMeta.textContent = `${spec.items.length} open · ${doneCount} done`;
+peekMeta.textContent = spec.items.length + ' open · ' + doneCount + ' done';
 const peekW = Math.min(360, Math.round(window.innerWidth * 0.84));
 peek.style.top = headerHeight() + 'px';
 peek.style.left = Math.max(0, Math.min(anchorLeft ?? 32, window.innerWidth - peekW)) + 'px';
@@ -2320,6 +2393,8 @@ function makeCol(key) {
 const el = document.createElement('div'); el.className = 'col';
 const inner = document.createElement('div'); inner.className = 'in';
 const ul = document.createElement('ul');
+// Focus mode: how many tasks wait behind the visible ones
+const more = mk('div', 'focus-more'); more.hidden = true;
  
 // Completed section: a chevron row, a count, and a Remove all button
 const doneSec = mk('div', 'done-sec'); doneSec.hidden = true;
@@ -2334,8 +2409,8 @@ hd.append(tg, clr);
 const doneUl = document.createElement('ul'); doneUl.className = 'done-ul'; doneUl.hidden = true;
 doneSec.append(hd, doneUl);
  
-inner.append(ul, doneSec); el.appendChild(inner);
-const c = { key, el, inner, ul, rows: new Map(), add: null, inp: null,
+inner.append(ul, more, doneSec); el.appendChild(inner);
+const c = { key, el, inner, ul, more, rows: new Map(), add: null, inp: null,
 doneSec, doneTg: tg, doneLbl: lbl, doneUl, doneRows: new Map(), doneItems: [] };
 tg.onclick = e => {
 e.stopPropagation();
@@ -2348,8 +2423,8 @@ return c;
  
 function updateCol(c, spec, animate, width, compact) {
 c.add = spec.add;
-c.el.style.flex = `0 0 ${width}px`;
-c.el.style.width = `${width}px`;
+c.el.style.flex = '0 0 ' + width + 'px';
+c.el.style.width = width + 'px';
 c.el.classList.toggle('compact', compact || denseRows);
  
 if (spec.add && !c.inp) { c.inp = makeInput(c); c.inner.insertBefore(c.inp, focusMode ? c.ul : c.doneSec); }
@@ -2357,6 +2432,9 @@ if (!spec.add && c.inp) { c.inp.remove(); c.inp = null; }
 if (c.inp) c.inp.placeholder = spec.placeholder || '+Add';
  
 appendItemsWithDivider(c.ul, spec.items, spec, animate, c.rows, groupBoxes && !focusMode);
+ 
+c.more.hidden = !spec.more;
+if (spec.more) c.more.textContent = '+' + spec.more + ' more waiting';
  
 const dn = spec.done || [];
 const open = openDone.has(c.key);
@@ -2506,7 +2584,11 @@ done: !!n.done,
 pinned: !!n.pinned,
 children: (Array.isArray(n.children) ? n.children : []).map(clean)
 };
-if (typeof n.recur === 'number' && n.recur > 0) out.recur = Math.floor(n.recur);
+if (REPEAT_KINDS.includes(n.repeat)) {
+out.repeat = n.repeat;
+out.every = Math.max(1, Math.floor(Number(n.every) || 1));
+if (Number(n.repeatDay) > 0) out.repeatDay = Math.floor(Number(n.repeatDay));
+}
 if (typeof n.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(n.startDate)) out.startDate = n.startDate;
 return out;
 };
@@ -2647,7 +2729,7 @@ if (query) { clearSearch(); return; }
 if (selectedIds.size) { clearSelection(); return; }
 S.path = []; render(); return;
 }
-if (e.target.tagName === 'INPUT') return;
+if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
 if (focusMode) { if (e.key === 'n') { e.preventDefault(); focusAdd(0); } return; }
 const d = Math.max(0, S.path.length - 1);
 const par = nodeAt(d); if (!par) return;
