@@ -540,8 +540,8 @@ li.row { padding:12px 12px; gap:10px; min-height:52px; }
 @media (max-width: 640px) {
 header { gap:8px; padding:6px 10px; padding-top:max(6px, env(safe-area-inset-top)); }
 .find-box input { width:78px; }
-.find-box .b span, #menuBtn span, #focusBtn span:not(.fbadge) { display:none; }
-.find-box .b, #menuBtn, #focusBtn { padding:6px 8px; }
+.find-box .b span, #menuBtn span, #focusBtn span:not(.fbadge), #planBtn span { display:none; }
+.find-box .b, #menuBtn, #focusBtn, #planBtn { padding:6px 8px; }
 .pane { flex:0 0 32px; width:32px; padding:8px 2px; }
 .pane-title { font-size:10.5px; max-height:48vh; }
 input.add-inp { font-size:16px; padding:11px 10px; }
@@ -709,6 +709,52 @@ a.lnk:hover, .d a.lnk:hover, li.cur a.lnk:hover, li.cur .d a.lnk:hover { border-
 .col { padding-left:6px; padding-right:6px; }
 li.row, input.add-inp { border-radius:8px; }
 .note-ta:focus, .date-input:focus { box-shadow:0 0 0 2px color-mix(in srgb, var(--ink) 10%, transparent); }
+
+/* ===== Plan your Day ===== */
+#planModal:focus { outline:none; }
+.modal.plan { width:min(500px, 100%); min-height:min(440px, 86dvh); }
+.plan { --c-today:var(--ring-fill); --c-later:var(--warn); --c-done:#1c9ad6; --c-del:var(--due-bg); }
+.plan-hello { font-size:23px; font-weight:500; letter-spacing:-.02em; color:var(--dim); line-height:1.2; }
+.plan-sub { font-size:12.5px; color:var(--sub); margin-top:3px; }
+.plan-prog { flex:none; height:3px; margin:0 16px; border-radius:3px; background:var(--ring-track); overflow:hidden; }
+.plan-bar { height:100%; width:0; background:var(--ring-fill); border-radius:3px; transition:width .42s var(--ease-spring); }
+.plan-stage { flex:1; min-height:200px; display:flex; flex-direction:column; justify-content:flex-end; gap:22px; padding:24px 20px 22px; overflow:hidden; }
+.plan-next { display:flex; align-items:center; gap:12px; color:var(--dim); font-size:13px; opacity:.7; min-height:18px; }
+.plan-next[hidden] { display:none; }
+.plan-next .pb { width:14px; height:14px; border-radius:50%; background:var(--hair); flex:none; }
+.plan-next span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.plan-card { display:flex; align-items:flex-start; gap:14px; }
+.plan-card .pb { flex:none; width:16px; height:16px; margin-top:8px; border-radius:50%; background:var(--c-done); }
+.plan-card.fin .pb { display:none; }
+.plan-body { flex:1; min-width:0; }
+.plan-ctx { font-size:11.5px; color:var(--dim); margin-bottom:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.plan-ctx:empty { display:none; }
+.plan-title { font-size:22px; font-weight:500; letter-spacing:-.01em; line-height:1.28; overflow-wrap:anywhere; }
+.plan-meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; font-size:12px; color:var(--dim); }
+.plan-meta .due { color:var(--due-bg); font-weight:600; }
+.plan-fin-ic { width:56px; height:56px; border-radius:50%; display:grid; place-items:center; margin-bottom:14px; background:color-mix(in srgb, var(--ring-fill) 16%, transparent); color:var(--ring-fill); }
+.plan-fin-ic svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.plan-ft { flex:none; border-top:1px solid var(--line); padding:10px 12px calc(14px + env(safe-area-inset-bottom)); }
+.plan-step { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px; margin-bottom:8px; padding:0 4px; font-size:11.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+.plan-link { border:0; background:transparent; color:var(--sub); font-size:12px; font-weight:500; padding:5px 8px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
+.plan-link:hover { background:var(--hover); color:var(--ink); }
+.plan-link[hidden] { display:none; }
+.plan-link .ic { width:13px; height:13px; }
+.plan-acts { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; }
+.pa { display:flex; flex-direction:column; align-items:center; gap:7px; border:0; background:transparent; color:var(--sub); font-size:12.5px; font-weight:500; padding:4px 0; cursor:pointer; border-radius:10px; }
+.pa:focus-visible { outline:2px solid var(--c); outline-offset:2px; }
+.pa .pr { width:54px; height:54px; border-radius:50%; border:2px solid var(--c); color:var(--c); display:grid; place-items:center;
+transition:background-color .18s var(--ease-spring), transform .2s var(--ease-spring); }
+.pa:hover .pr { background:color-mix(in srgb, var(--c) 14%, transparent); transform:scale(1.06); }
+.pa:active .pr { transform:scale(.9); }
+.pa:hover { color:var(--ink); }
+.pa svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.pa small { font-size:10.5px; color:var(--dim); font-weight:400; margin-top:-4px; font-variant-numeric:tabular-nums; }
+.plan-go { grid-column:1 / -1; justify-content:center; min-height:44px; font-size:14px; }
+@media (max-width: 640px) {
+.plan-title { font-size:20px; }
+.pa .pr { width:50px; height:50px; }
+}
 </style>
 </head>
 <body>
@@ -739,15 +785,13 @@ li.row, input.add-inp { border-radius:8px; }
 <button class="qclear" id="qclear" type="button" title="Clear search" aria-label="Clear search" hidden=""><svg class="ic"><use href="#i-x"/></svg></button>
 </div>
 <button class="b" id="focusBtn" type="button" aria-pressed="false" title="Focus: show only the last-level tasks"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.5"></circle></svg><span>Focus</span><span class="fbadge" id="focusBadge" hidden></span></button>
+<button class="b" id="planBtn" type="button" title="Plan your Day: sort each Focus task one at a time"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="9 16 11 18 15 14"></polyline></svg><span>Plan your Day</span></button>
 <button class="b" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" title="Menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg><span>Menu</span></button>
 <div class="menu" id="menu" role="menu" hidden="">
 <button class="b" id="imp" role="menuitem" title="Load goals from a file" data-l="Import"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Import</span></button>
 <button class="b" id="bak" role="menuitem" title="Save a backup file (Ctrl + S)"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Back up</span></button>
 <button class="b" id="theme" role="menuitem" title="Toggle light/dark theme"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Theme</span></button>
 <button class="b" style="display:none" id="menuToggleDim" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Fade goals that are not in the selection"><svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg><span>Dim unselected</span><span class="tg-state">OFF</span></button>
-<div class="menu-sep" role="separator"></div>
-<div class="menu-lbl">Focus quick-add list</div>
-<div style="padding:2px 6px 6px"><select id="quickList" class="date-input" style="width:100%" aria-label="Focus quick-add list"></select></div>
 <div class="menu-sep" role="separator" style="display:none"></div>
 <button class="b" style="display:none" id="menuClearSel" type="button" role="menuitem"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Clear selection</span></button>
 </div>
@@ -831,6 +875,38 @@ li.row, input.add-inp { border-radius:8px; }
 </div>
 </div>
  
+<!-- Plan your Day pop-up -->
+<div class="modal-backdrop" id="planModal" hidden="" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="planHello">
+<div class="modal plan">
+<div class="modal-hd">
+<div class="hd-main">
+<div class="plan-hello" id="planHello">Good morning</div>
+<div class="plan-sub" id="planSub">Take a moment to plan your day</div>
+</div>
+<button class="peek-close" id="planClose" type="button" title="Close (Esc)" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+</div>
+<div class="plan-prog"><div class="plan-bar" id="planBar"></div></div>
+<div class="plan-stage">
+<div class="plan-next" id="planNext" hidden><span class="pb"></span><span id="planNextTxt"></span></div>
+<div class="plan-card" id="planCard" aria-live="polite">
+<span class="pb"></span>
+<div class="plan-body">
+<div class="plan-ctx" id="planCtx"></div>
+<div class="plan-title" id="planTitle"></div>
+<div class="plan-meta" id="planMeta"></div>
+</div>
+</div>
+</div>
+<div class="plan-ft">
+<div class="plan-step">
+<button class="plan-link" id="planBack" type="button" title="Undo the last choice (Ctrl + Z)"><svg class="ic" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg><span>Undo</span></button>
+<span id="planStep"></span>
+</div>
+<div class="plan-acts" id="planActs"></div>
+</div>
+</div>
+</div>
+
 <div id="toast" hidden=""></div>
 <input type="file" id="file" accept=".json,application/json" style="display:none">
  
@@ -1184,43 +1260,9 @@ focusBtn.classList.toggle('on', focusMode);
 focusBtn.setAttribute('aria-pressed', String(focusMode));
 document.body.classList.toggle('focus-on', focusMode);
 }
-// quick-add list: the goal that receives items typed in Focus view
-const QKEY = 'index-quicklist';
-function quickTarget() {
-let id = '';
-try { id = localStorage.getItem(QKEY) || ''; } catch (e) {}
-return (id && byId.get(id)) || S;
-}
-function setQuickList(id) { try { localStorage.setItem(QKEY, id); } catch (e) {} }
-function fillQuickList() {
-const sel = $('quickList');
-if (!sel) return;
-const cur = quickTarget();
-sel.replaceChildren();
-const add = (v, t, on) => { const o = document.createElement('option'); o.value = v; o.textContent = t; if (on) o.selected = true; sel.appendChild(o); };
-add('', 'All goals (top level)', cur === S);
-(function walk(n, d) {
-for (const c of n.children) {
-if (c.children.length || c === cur) add(c.id, '\u00a0\u00a0'.repeat(d) + (c.text || 'Goal'), cur === c);
-if (c.children.length) walk(c, d + 1);
-}
-})(S, 0);
-add('__new__', '+ New list…', false);
-}
-$('quickList').onchange = e => {
-const v = e.target.value;
-if (v === '__new__') {
-const name = (prompt('Name of the new list:', '') || '').trim();
-if (!name) { fillQuickList(); return; }
-pushUndo('new list');
-const nn = { id: uid(), text: name, desc: '', done: false, children: [] };
-S.children.push(nn);
-setQuickList(nn.id);
-} else setQuickList(v);
-setMenuOpen(false);
-render();
-toast('Quick-add list changed');
-};
+// tasks typed in Focus view always go to the top level
+function quickTarget() { return S; }
+try { localStorage.removeItem('index-quicklist'); } catch (e) {}
 function updateFocusBadge() {
 const el = $('focusBadge');
 if (!el) return;
@@ -1245,11 +1287,245 @@ render();
 };
 syncFocusUI();
 
+/* ===== Plan your Day: triage each Focus task, one at a time ===== */
+const planModal = $('planModal'), planCard = $('planCard'), planActs = $('planActs'),
+planBar = $('planBar'), planStepEl = $('planStep'), planBack = $('planBack'),
+planNext = $('planNext'), planNextTxt = $('planNextTxt');
+let plan = null;          // { queue: [ids], i, mode, busy, finished, counts, hist }
+let planCloseTimer = null, planOpenedAt = 0;
+const PSVG = {
+today: '<polyline points="12 5 12 19"></polyline><polyline points="19 12 12 19 5 12"></polyline>',
+later: '<line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>',
+done: '<polyline points="20 6 9 17 4 12"></polyline>',
+del: '<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>',
+d1: '<polyline points="10 8 14 12 10 16"></polyline>',
+d2: '<polyline points="9 6 15 12 9 18"></polyline>',
+w1: '<polyline points="6 7 11 12 6 17"></polyline><polyline points="13 7 18 12 13 17"></polyline>',
+w2: '<polyline points="5 7 10 12 5 17"></polyline><polyline points="11 7 16 12 11 17"></polyline><line x1="19" y1="7" x2="19" y2="17"></line>',
+fin: '<polyline points="20 6 9 17 4 12"></polyline>'
+};
+const PLAN_MAIN = [
+{ a: 'today', label: 'Today', c: 'var(--c-today)', icon: 'today', key: 't' },
+{ a: 'later', label: 'Later', c: 'var(--c-later)', icon: 'later', key: 'l' },
+{ a: 'done', label: 'Done', c: 'var(--c-done)', icon: 'done', key: 'd' },
+{ a: 'del', label: 'Delete', c: 'var(--c-del)', icon: 'del', key: 'x' }
+];
+const PLAN_LATER = [
+{ a: 'later', days: 1, label: 'Tomorrow', c: 'var(--c-later)', icon: 'd1' },
+{ a: 'later', days: 2, label: 'In 2 days', c: 'var(--c-later)', icon: 'd2' },
+{ a: 'later', days: 7, label: 'Next week', c: 'var(--c-later)', icon: 'w1' },
+{ a: 'later', days: 14, label: 'In 2 weeks', c: 'var(--c-later)', icon: 'w2' }
+];
+
+function planNodeAt(i) {
+const id = plan && plan.queue[i];
+const n = id && byId.get(id);
+return n && !isDone(n) && !n.children.length ? n : null;
+}
+// skip tasks that were removed or finished elsewhere
+function planCurrent() {
+while (plan.i < plan.queue.length && !planNodeAt(plan.i)) plan.i++;
+return planNodeAt(plan.i);
+}
+function planUpcoming() {
+for (let k = plan.i + 1; k < plan.queue.length; k++) { const n = planNodeAt(k); if (n) return n; }
+return null;
+}
+function planButtons(list, mode) {
+planActs.replaceChildren();
+list.forEach((b, k) => {
+const btn = document.createElement('button');
+btn.type = 'button'; btn.className = 'pa';
+btn.style.setProperty('--c', b.c);
+btn.innerHTML = '<span class="pr"><svg viewBox="0 0 24 24">' + PSVG[b.icon] + '</svg></span>';
+const lab = document.createElement('span'); lab.textContent = b.label; btn.appendChild(lab);
+if (b.days) { const sm = document.createElement('small'); sm.textContent = qdHint(isoPlusDays(b.days)); btn.appendChild(sm); }
+btn.title = b.label + ' (' + (k + 1) + ')';
+btn.onclick = () => {
+if (!plan || plan.busy) return;
+if (mode === 'main' && b.a === 'later') { planSetMode('later'); return; }
+planApply(b.a, b.days);
+};
+planActs.appendChild(btn);
+if (!RM) btn.animate([{ opacity: 0, transform: 'translateY(10px) scale(.92)' }, { opacity: 1, transform: 'none' }],
+{ duration: 260, delay: k * 40, easing: EASE, fill: 'both' });
+});
+}
+function planSetMode(mode) {
+plan.mode = mode;
+planButtons(mode === 'later' ? PLAN_LATER : PLAN_MAIN, mode);
+planPaintStep();
+}
+function planPaintStep() {
+const total = plan.queue.length;
+const pos = Math.min(plan.i + 1, total);
+planBar.style.width = (total ? Math.round(plan.i / total * 100) : 100) + '%';
+planBack.hidden = !plan.hist.length;
+if (plan.finished) planStepEl.textContent = total ? total + ' of ' + total + ' planned' : '';
+else planStepEl.textContent = plan.mode === 'later' ? 'When? · Esc to go back' : pos + ' of ' + total;
+}
+function planPaint() {
+const n = planCurrent();
+const title = $('planTitle'), meta = $('planMeta'), ctx = $('planCtx');
+meta.replaceChildren(); ctx.textContent = '';
+if (!n) { // all done: time to work
+plan.finished = true;
+planCard.classList.add('fin');
+const c = plan.counts, parts = [];
+if (c.today) parts.push(c.today + ' for today');
+if (c.later) parts.push(c.later + ' later');
+if (c.done) parts.push(c.done + ' done');
+if (c.del) parts.push(c.del + ' deleted');
+const body = planCard.querySelector('.plan-body');
+if (!body.querySelector('.plan-fin-ic')) {
+const ic = mk('div', 'plan-fin-ic'); ic.innerHTML = '<svg viewBox="0 0 24 24">' + PSVG.fin + '</svg>';
+body.insertBefore(ic, body.firstChild);
+}
+title.textContent = plan.queue.length ? 'Your day is planned' : 'Nothing to plan';
+const s = document.createElement('span');
+s.textContent = plan.queue.length ? (parts.join(' · ') || 'All sorted') : 'Your Focus list is clear.';
+meta.appendChild(s);
+planNext.hidden = true;
+planActs.replaceChildren();
+const go = document.createElement('button');
+go.type = 'button'; go.className = 'b on plan-go'; go.textContent = 'Start working';
+go.onclick = () => closePlan(true);
+planActs.appendChild(go);
+setTimeout(() => go.focus({ preventScroll: true }), 40);
+planPaintStep();
+return;
+}
+plan.finished = false;
+planCard.classList.remove('fin');
+const oldIc = planCard.querySelector('.plan-fin-ic'); if (oldIc) oldIc.remove();
+const par = parentOf.get(n.id);
+if (par && par !== S) ctx.textContent = ancestorsOf(par).reverse().map(a => a.text || 'Goal').concat(par.text || 'Goal').join(' › ');
+title.textContent = n.text || 'Task';
+const today = todayISO();
+const when = document.createElement('span');
+if (!n.startDate) when.textContent = 'No date';
+else if (n.startDate < today) { when.textContent = 'Overdue · ' + formatStartDate(n.startDate); when.className = 'due'; }
+else when.textContent = 'Today';
+meta.appendChild(when);
+const rep = repeatLabel(n);
+if (rep) { const r = document.createElement('span'); r.textContent = '· ' + rep; meta.appendChild(r); }
+const up = planUpcoming();
+planNext.hidden = !up;
+planNextTxt.textContent = up ? (up.text || 'Task') : '';
+planSetMode('main');
+}
+// slide the card out, change it, slide the next one in
+function planSwap(dx, dy, change) {
+if (RM) { change(); return; }
+plan.busy = true;
+const out = planCard.animate(
+[{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.96)' }],
+{ duration: 170, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+out.onfinish = () => {
+if (!plan) return;
+change();
+out.cancel();
+const inn = planCard.animate(
+[{ opacity: 0, transform: 'translateY(22px) scale(.98)' }, { opacity: 1, transform: 'none' }],
+{ duration: 320, easing: EASE });
+inn.onfinish = () => { if (plan) plan.busy = false; };
+};
+}
+function planApply(action, days) {
+const n = planCurrent();
+if (!n) return;
+pushUndo('plan');
+const oldStart = n.startDate || '';
+const today = todayISO();
+if (action === 'today') {
+n.startDate = today; // a due date pins the task to the top
+} else if (action === 'later') {
+n.startDate = isoPlusDays(days || 1);
+if (!oldStart || isStartDueOrOverdue(oldStart)) setPinnedRecursive(n, false);
+} else if (action === 'done') {
+if (n.repeat) { // a repeating task moves to its next date
+n.startDate = nextRepeatDate(n, oldStart || today);
+n.done = false;
+if (isStartDueOrOverdue(oldStart || today) && !isStartDueOrOverdue(n.startDate)) setPinnedRecursive(n, false);
+} else n.done = true;
+} else if (action === 'del') {
+const p = parentOf.get(n.id) || findParent(S, n);
+if (p) p.children = p.children.filter(c => c !== n);
+}
+plan.counts[action]++;
+plan.hist.push({ i: plan.i, action });
+const dir = { today: [0, 40], later: [70, 0], done: [0, -30], del: [-70, 0] }[action] || [0, 30];
+planSwap(dir[0], dir[1], () => {
+plan.i++;
+render();
+planPaint();
+});
+}
+function planUndo() {
+if (!plan || plan.busy || !plan.hist.length) return;
+const h = plan.hist.pop();
+undo();
+hideToastNow();
+plan.counts[h.action] = Math.max(0, plan.counts[h.action] - 1);
+planSwap(0, 30, () => { plan.i = h.i; planPaint(); });
+}
+function openPlan() {
+setMenuOpen(false);
+if (!noteModal.hidden) return;
+closePeek(false);
+indexTree(); info = new WeakMap(); compute(S);
+const { all } = focusCollect(false);
+plan = { queue: all.map(it => it.n.id), i: 0, mode: 'main', busy: false, finished: false,
+counts: { today: 0, later: 0, done: 0, del: 0 }, hist: [] };
+const h = new Date().getHours();
+$('planHello').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+$('planSub').textContent = all.length
+? 'Take a moment to plan your day · ' + all.length + ' task' + (all.length > 1 ? 's' : '')
+: 'Take a moment to plan your day';
+clearTimeout(planCloseTimer);
+planModal.classList.remove('closing');
+planOpenedAt = Date.now();
+planModal.hidden = false;
+planPaint();
+setTimeout(() => planModal.focus({ preventScroll: true }), 30);
+}
+function closePlan(work) {
+if (planModal.hidden) return;
+plan = null;
+if (work && !focusMode) {
+focusMode = true;
+try { localStorage.setItem(FKEY, '1'); } catch (e) {}
+syncFocusUI();
+}
+render();
+clearTimeout(planCloseTimer);
+if (RM) planModal.hidden = true;
+else {
+planModal.classList.add('closing');
+planCloseTimer = setTimeout(() => { planModal.hidden = true; planModal.classList.remove('closing'); }, 140);
+}
+if (work) toast('Time to get to work');
+}
+$('planBtn').onclick = () => openPlan();
+$('planClose').onclick = () => closePlan(false);
+planBack.onclick = () => planUndo();
+planModal.onclick = e => { if (e.target === planModal && Date.now() - planOpenedAt > 450) closePlan(false); };
+planModal.addEventListener('keydown', e => {
+e.stopPropagation();
+if (!plan) return;
+if (e.key === 'Escape') { e.preventDefault(); if (plan.mode === 'later' && !plan.finished) planSetMode('main'); else closePlan(false); return; }
+if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); planUndo(); return; }
+if (plan.busy || plan.finished || e.metaKey || e.ctrlKey || e.altKey) return;
+const list = plan.mode === 'later' ? PLAN_LATER : PLAN_MAIN;
+let k = ['1', '2', '3', '4'].indexOf(e.key);
+if (k < 0 && plan.mode === 'main') k = list.findIndex(b => b.key === e.key.toLowerCase());
+if (k >= 0 && planActs.children[k]) { e.preventDefault(); planActs.children[k].click(); }
+});
+
  
 function setMenuOpen(open) {
 clearTimeout(menuCloseTimer);
 if (open) {
-fillQuickList();
 menu.classList.remove('closing');
 menu.hidden = false;
 menuBtn.setAttribute('aria-expanded', 'true');
@@ -1751,20 +2027,21 @@ if (sw.target.closest && sw.target.closest('input, textarea, a, [contenteditable
 goPane(mobPane + (dx < 0 ? 1 : -1));
 }, { passive: true });
  
-// Focus mode: one pane with every task that has no sub-tasks (7 at a time)
-function focusSpecs() {
+// every last-level task for today: due, overdue or without a date (postponed tasks stay hidden)
+function focusCollect(useQuery = true) {
 const act = [], dn = [];
-const qt = quickTarget(), today = todayISO();
+const today = todayISO();
 (function walk(node, ids) {
 for (const c of node.children) {
 const path = [...ids, c.id];
 if (c.children.length) { walk(c, path); continue; }
-if (c === qt) continue; // an empty quick-add list is a list, not a task
-if (query && !matchesQuery(c)) continue;
-(isDone(c) ? dn : act).push({ n: c, parent: node, ids: path, dividerBefore: false });
+if (useQuery && query && !matchesQuery(c)) continue;
+if (isDone(c)) { dn.push({ n: c, parent: node, ids: path, dividerBefore: false }); continue; }
+if (c.startDate && c.startDate > today) continue; // postponed: comes back on its start date
+act.push({ n: c, parent: node, ids: path, dividerBefore: false });
 }
 })(S, []);
-// 0 = due today or overdue, 1 = no date, 2 = later
+// 0 = due today or overdue, 1 = no date
 const bucket = it => { const d = it.n.startDate; return !d ? 1 : (d <= today ? 0 : 2); };
 const sorted = act.map((it, i) => ({ it, i, b: bucket(it) })).sort((x, y) =>
 x.b - y.b ||
@@ -1772,10 +2049,14 @@ x.b - y.b ||
 : (isPinned(y.it.n) - isPinned(x.it.n))) ||
 x.i - y.i);
 const all = sorted.map((x, k) => ({ ...x.it, dividerBefore: k > 0 && x.b !== sorted[k - 1].b }));
+return { all, dn };
+}
+// Focus mode: one pane with every task for today (7 at a time)
+function focusSpecs() {
+const { all, dn } = focusCollect(true);
 const items = all.slice(0, FOCUS_LIMIT);
-return [{ key: 'focus', label: 'Focus', depth: 0, add: qt, sel: undefined, last: false, priority: 2, items, done: dn,
-more: all.length - items.length,
-placeholder: qt === S ? '+Add' : '+Add to ' + (qt.text || 'Goal') }];
+return [{ key: 'focus', label: 'Focus', depth: 0, add: S, sel: undefined, last: false, priority: 2, items, done: dn,
+more: all.length - items.length, placeholder: '+Add' }];
 }
 function specs() {
 if (focusMode) return focusSpecs();
@@ -2708,7 +2989,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 addEventListener('beforeunload', save);
  
 document.addEventListener('keydown', e => {
-if (!noteModal.hidden) return;
+if (!noteModal.hidden || !planModal.hidden) return;
 if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 's') { e.preventDefault(); backup(); return; }
 if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'z') {
 const tag = (e.target && e.target.tagName) || '';
@@ -2718,7 +2999,7 @@ if (undoStack.length) { e.preventDefault(); undo(); }
 }, true);
  
 document.addEventListener('keydown', e => {
-if (!noteModal.hidden) return;
+if (!noteModal.hidden || !planModal.hidden) return;
 if (!menu.hidden && e.key === 'Escape') { e.preventDefault(); setMenuOpen(false); return; }
 if (e.metaKey || e.ctrlKey || e.altKey) return;
 if (e.target.closest && e.target.closest('button')) return;
