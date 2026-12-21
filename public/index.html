@@ -70,7 +70,7 @@ transition:color .2s var(--ease-spring), background-color .2s var(--ease-spring)
 .brand { font-weight:600; letter-spacing:-.01em; }
 .tools { position:relative; display:flex; align-items:center; gap:6px; min-width:0; }
 .menu {
-position:absolute; right:0; top:calc(100% + 6px); z-index:40; min-width:176px;
+position:absolute; right:0; top:calc(100% + 6px); z-index:40; min-width:224px;
 padding:6px; border-radius:10px; background:var(--bg); border:1px solid var(--hair);
 box-shadow:var(--shadow); display:flex; flex-direction:column; gap:2px;
 transform-origin:top right; animation:menuIn .2s var(--ease-spring) both;
@@ -132,7 +132,7 @@ transition:flex-basis .34s var(--ease-spring), width .34s var(--ease-spring),
 background-color .3s var(--ease-spring), border-color .3s var(--ease-spring);
 }
 .col:last-child { border-right:0; }
-.col.compact li:not(.pin-divider) { padding:8px; gap:7px; }
+.col.compact li.row { padding:8px; gap:7px; }
 .col.compact .dot { width:22px; height:22px; }
 .col.compact .t { font-size:13.5px; }
 .col.compact .d { font-size:11.5px; }
@@ -224,16 +224,16 @@ transition:border-color .16s var(--ease-spring), transform .16s var(--ease-sprin
 .peek-body { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:8px 0 calc(28px + env(safe-area-inset-bottom)); }
  
 ul { list-style:none; }
-li:not(.pin-divider) {
+li.row {
 position:relative; display:flex; align-items:flex-start; gap:10px; padding:8px 12px; cursor:pointer; user-select:none;
 transition:background-color .16s var(--ease-spring), color .18s var(--ease-spring), opacity .22s var(--ease-spring), transform .24s var(--ease-spring);
 }
-li:not(.pin-divider):hover { background:var(--hover); }
-li:not(.pin-divider):hover:not(.cur) { transform:translateX(2px); }
+li.row:hover { background:var(--hover); }
+li.row:hover:not(.cur) { transform:translateX(2px); }
 li.sel { background:var(--sel); }
 li.cur { background:var(--ink); color:var(--bg); }
 li.cur:hover { background:color-mix(in srgb, var(--ink) 92%, var(--bg)); color:var(--bg); }
-li:not(.pin-divider):active { transform:scale(.99); }
+li.row:active { transform:scale(.99); }
 li.drag-over-top::before { content:''; position:absolute; left:10px; right:10px; top:0; height:2px; background:var(--ink); border-radius:2px; animation:barPop .16s var(--ease-spring) both; }
 li.drag-over-bot::after { content:''; position:absolute; left:10px; right:10px; bottom:0; height:2px; background:var(--ink); border-radius:2px; animation:barPop .16s var(--ease-spring) both; }
 @keyframes barPop { from { transform:scaleX(.4); opacity:0; } to { transform:scaleX(1); opacity:1; } }
@@ -511,7 +511,7 @@ transition:background-color .14s var(--ease-spring), color .14s var(--ease-sprin
 .crumb.on { background:var(--ink); color:var(--bg); }
 .crumb:active:not(.on) { background:var(--active); }
 .col { border-right:0; padding-bottom:calc(28px + env(safe-area-inset-bottom)); overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
-li:not(.pin-divider) { padding:12px 12px; gap:10px; min-height:52px; }
+li.row { padding:12px 12px; gap:10px; min-height:52px; }
 .dot { width:28px; height:28px; }
 .t { font-size:15.5px; }
 .d { font-size:13px; }
@@ -548,6 +548,73 @@ input.add-inp { font-size:16px; padding:11px 10px; }
 #toast { bottom:calc(16px + env(safe-area-inset-bottom)); width:calc(100% - 24px); max-width:420px; justify-content:space-between; }
 }
  
+/* ===== selection, parent boxes, hover trace, dim ===== */
+.sel-cb {
+flex:none; appearance:none; -webkit-appearance:none; display:grid; place-items:center;
+width:16px; height:16px; margin:4px 0 0; border:1.5px solid var(--dim); border-radius:4px;
+background:transparent; cursor:pointer;
+transition:background-color .16s var(--ease-spring), border-color .16s var(--ease-spring), transform .16s var(--ease-spring);
+}
+.sel-cb:hover { border-color:var(--ink); transform:scale(1.08); }
+.sel-cb:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.sel-cb::after { content:''; display:block; }
+.sel-cb:checked { background:var(--ink); border-color:var(--ink); }
+.sel-cb:checked::after { width:4px; height:8px; margin-top:-2px; border:solid var(--bg); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.sel-cb:indeterminate { border-color:var(--ink); }
+.sel-cb:indeterminate::after { width:8px; height:2px; border-radius:1px; background:var(--ink); }
+li.cur .sel-cb { border-color:color-mix(in srgb, var(--bg) 60%, transparent); }
+li.cur .sel-cb:checked { background:var(--bg); border-color:var(--bg); }
+li.cur .sel-cb:checked::after { border-color:var(--ink); }
+li.cur .sel-cb:indeterminate { border-color:var(--bg); }
+li.cur .sel-cb:indeterminate::after { background:var(--bg); }
+.col.compact .sel-cb { width:14px; height:14px; margin-top:4px; }
+
+li.group-hd {
+list-style:none; position:sticky; top:0; z-index:3;
+display:flex; align-items:center; gap:8px; margin:12px 8px 0; padding:7px 10px;
+border:1px solid var(--hair); border-radius:9px 9px 0 0; background:var(--pane-bg);
+font-size:11.5px; font-weight:600; color:var(--sub); cursor:pointer; user-select:none;
+transition:color .16s var(--ease-spring), background-color .16s var(--ease-spring);
+}
+ul > li.group-hd:first-child { margin-top:0; }
+li.group-hd:hover { color:var(--ink); background:var(--hover); }
+li.group-hd:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; }
+li.group-hd.on { color:var(--ink); border-color:var(--ink); }
+li.group-hd.trace { background:var(--sel); color:var(--ink); }
+.hd-txt { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hd-path { color:var(--dim); font-weight:500; }
+.hd-count { flex:none; font-size:10.5px; font-variant-numeric:tabular-nums; color:var(--dim); padding:0 6px; border-radius:999px; background:var(--active); }
+li.row.in-box { margin:0 8px; border-left:1px solid var(--hair); border-right:1px solid var(--hair); }
+li.row.in-box.box-last { border-bottom:1px solid var(--hair); border-radius:0 0 9px 9px; }
+li.row.in-box:hover:not(.cur) { transform:none; }
+.col.compact li.group-hd { margin-left:6px; margin-right:6px; padding:6px 8px; }
+.col.compact li.row.in-box { margin:0 6px; }
+
+li.row.trace:not(.cur) { background:color-mix(in srgb, var(--ink) 6%, transparent); }
+li.row.trace-src:not(.cur) { background:color-mix(in srgb, var(--ink) 11%, transparent); }
+#cols.dim-on li.row:not(.in-sel):not(.trace), #peek.dim-on li.row:not(.in-sel):not(.trace) { opacity:.34; }
+#cols.dim-on li.row:not(.in-sel):hover, #peek.dim-on li.row:not(.in-sel):hover { opacity:.8; }
+
+.menu-sep { height:1px; background:var(--line); margin:4px 2px; }
+.menu-lbl { font-size:10.5px; font-weight:600; color:var(--dim); padding:4px 10px 2px; }
+.tg-state {
+margin-left:auto; flex:none; font-size:9.5px; font-weight:700; letter-spacing:.04em; padding:1px 5px;
+border-radius:4px; border:1px solid var(--hair); color:var(--dim); font-variant-numeric:tabular-nums;
+}
+.tg-on .tg-state { background:var(--ink); border-color:var(--ink); color:var(--bg); }
+.sel-chip {
+display:inline-flex; align-items:center; gap:6px; border:1px solid var(--hair); background:var(--active); color:var(--ink);
+font-size:12px; font-weight:500; padding:3px 7px 3px 10px; border-radius:999px; cursor:pointer; min-height:28px; white-space:nowrap;
+font-variant-numeric:tabular-nums; transition:border-color .16s var(--ease-spring);
+}
+.sel-chip[hidden] { display:none; }
+.sel-chip .ic { width:12px; height:12px; }
+.sel-chip:hover { border-color:var(--ink); }
+@media (max-width: 640px) {
+.sel-chip .sel-word { display:none; }
+.sel-cb { width:18px; height:18px; margin-top:5px; }
+}
+
 /* toast */
 #toast {
 position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:60;
@@ -589,6 +656,7 @@ transition-duration:.01ms !important;
 <div class="left">
 <span class="brand">index</span>
 <button class="save-chip" id="saveChip" type="button" data-state="ok" hidden><span class="ico" id="saveIco"></span><span id="saveTxt"></span></button>
+<button class="sel-chip" id="selChip" type="button" title="Clear selection (Esc)" hidden><span><span id="selNum">0</span><span class="sel-word"> selected</span></span><svg class="ic"><use href="#i-x"/></svg></button>
 </div>
 <div class="tools">
 <div class="find-box" id="findBox">
@@ -601,6 +669,14 @@ transition-duration:.01ms !important;
 <button class="b" id="imp" role="menuitem" title="Load goals from a file" data-l="Import"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Import</span></button>
 <button class="b" id="bak" role="menuitem" title="Save a backup file (Ctrl + S)"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Back up</span></button>
 <button class="b" id="theme" role="menuitem" title="Toggle light/dark theme"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Theme</span></button>
+<div class="menu-sep" role="separator"></div>
+<div class="menu-lbl">View</div>
+<button class="b" id="menuToggleHoverTrace" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Highlight parents and sub-goals of the goal under the pointer"><svg viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg><span>Hover trace</span><span class="tg-state">OFF</span></button>
+<button class="b" id="menuToggleGroupBoxes" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Box each column by parent, with a sticky header"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect></svg><span>Group by parent boxes</span><span class="tg-state">OFF</span></button>
+<button class="b" id="menuToggleDense" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Use tighter rows in every column"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="10" x2="20" y2="10"></line><line x1="4" y1="14" x2="20" y2="14"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg><span>Compact / Dense rows</span><span class="tg-state">OFF</span></button>
+<button class="b" id="menuToggleDim" type="button" role="menuitemcheckbox" aria-checked="false" aria-pressed="false" title="Fade goals that are not in the selection"><svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg><span>Dim unselected</span><span class="tg-state">OFF</span></button>
+<div class="menu-sep" role="separator"></div>
+<button class="b" id="menuClearSel" type="button" role="menuitem"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Clear selection</span></button>
 </div>
 </div>
 </header>
@@ -793,6 +869,187 @@ let modalCloseTimer = null;
 let modalOpenedAt = 0;
 let editingNode = null;
 let delArmTimer = null;
+
+/* ===== Selection, group focus and view options ===== */
+const VKEY = 'index-view';
+let selectedIds = new Set();   // ids in the selection (each pick adds its ancestors and descendants)
+let lastPicked = null;
+let traceId = null;
+const byId = new Map(), parentOf = new Map();
+const VIEW_DEFAULTS = { groupFocus: false, hoverTrace: true, groupBoxes: true, dense: false, dimUnselected: true };
+const viewPrefs = (() => {
+try { return Object.assign({}, VIEW_DEFAULTS, JSON.parse(localStorage.getItem(VKEY)) || {}); }
+catch (e) { return Object.assign({}, VIEW_DEFAULTS); }
+})();
+let groupFocusMode = false;
+let hoverTrace = !!viewPrefs.hoverTrace;
+let groupBoxes = !!viewPrefs.groupBoxes;
+let denseRows = !!viewPrefs.dense;
+let dimUnselected = !!viewPrefs.dimUnselected;
+Object.defineProperty(window, 'selectedPath', { get: () => S.path.slice(), configurable: true });
+
+function indexTree() {
+byId.clear(); parentOf.clear();
+(function walk(n) { for (const c of n.children) { byId.set(c.id, c); parentOf.set(c.id, n); walk(c); } })(S);
+for (const id of [...selectedIds]) if (!byId.has(id)) selectedIds.delete(id);
+if (lastPicked && !byId.has(lastPicked)) lastPicked = null;
+}
+function ancestorsOf(n) { const out = []; let p = parentOf.get(n.id); while (p && p !== S) { out.push(p); p = parentOf.get(p.id); } return out; }
+function eachDesc(n, f) { n.children.forEach(c => { f(c); eachDesc(c, f); }); }
+function resolvePath(n) { return ancestorsOf(n).reverse().map(a => a.id).concat(n.id); }
+// 'all' = node and every descendant selected; 'some' = partly; 'none'
+function selState(n) {
+const r = info.get(n) || compute(n);
+const has = selectedIds.has(n.id);
+if (has && r.sd === r.total) return 'all';
+return (has || r.sd > 0) ? 'some' : 'none';
+}
+function selectThread(n) {
+ancestorsOf(n).forEach(a => selectedIds.add(a.id));
+selectedIds.add(n.id);
+eachDesc(n, c => selectedIds.add(c.id));
+lastPicked = n.id;
+}
+function deselectThread(n) {
+selectedIds.delete(n.id);
+eachDesc(n, c => selectedIds.delete(c.id));
+// drop ancestors that no longer lead to anything selected
+for (const a of ancestorsOf(n)) {
+let any = false;
+eachDesc(a, c => { if (selectedIds.has(c.id)) any = true; });
+if (any) break;
+selectedIds.delete(a.id);
+}
+}
+// Group focus: a subtask group focuses on itself, a leaf task on its enclosing group
+function focusGroupFor(n) {
+if (!n) return;
+const resolvedPath = resolvePath(n);
+S.path = n.children.length ? resolvedPath : resolvedPath.slice(0, -1);
+flat = false; peekKey = null; peek.hidden = true;
+if (isMobile()) { mobDir = 1; mobPane = S.path.length; }
+}
+function toggleSelect(n) {
+if (!n) return;
+if (selState(n) === 'all') deselectThread(n);
+else { selectThread(n); if (groupFocusMode) focusGroupFor(n); }
+render();
+}
+// header click: select the full thread, root ancestor -> parent -> all its children
+function selectHeaderThread(group) {
+if (!group || !Array.isArray(group.entries) || !group.entries.length) return false;
+const parents = [...new Set(group.entries.map(e => e.parent || S))];
+const real = parents.filter(p => p !== S);
+selectedIds.clear(); lastPicked = null;
+if (!real.length) { // "All goals" box: back to the overview
+S.path = []; flat = true; peekKey = null; peek.hidden = true;
+if (isMobile()) { mobDir = -1; mobPane = 0; }
+render();
+return true;
+}
+real.forEach(p => selectThread(p));
+// same view as clicking the parent goal itself: columns narrow to that parent and its sub-goals
+if (real.length === 1) focusGroupFor(real[0]);
+render();
+return true;
+}
+function clearSelection() {
+if (!selectedIds.size) return false;
+selectedIds.clear(); lastPicked = null;
+render();
+return true;
+}
+
+function applyTrace(n) {
+const ids = new Set([n.id]);
+ancestorsOf(n).forEach(a => ids.add(a.id));
+eachDesc(n, c => ids.add(c.id));
+document.querySelectorAll('li.row[data-id]').forEach(el => {
+el.classList.toggle('trace', ids.has(el.dataset.id));
+el.classList.toggle('trace-src', el.dataset.id === n.id);
+});
+document.querySelectorAll('li.group-hd[data-pid]').forEach(el => el.classList.toggle('trace', ids.has(el.dataset.pid)));
+}
+function clearTrace() {
+traceId = null;
+document.querySelectorAll('li.trace, li.trace-src').forEach(el => el.classList.remove('trace', 'trace-src'));
+}
+function traceFrom(n) {
+if (!n || !hoverTrace || isMobile() || dragState) return;
+traceId = n.id;
+applyTrace(n);
+}
+
+function makeGroupHeader(g) {
+const h = document.createElement('li');
+h.className = 'group-hd';
+const p = g.parent || S, isRoot = p === S;
+h.dataset.pid = isRoot ? 'root' : p.id;
+h.setAttribute('role', 'button');
+h.tabIndex = 0;
+let st;
+if (isRoot) {
+const ss = g.entries.map(e => selState(e.n));
+st = ss.every(x => x === 'all') ? 'all' : ss.some(x => x !== 'none') ? 'some' : 'none';
+} else st = selState(p);
+const txt = mk('span', 'hd-txt');
+if (!isRoot) {
+const anc = ancestorsOf(p).reverse().map(a => a.text || 'Goal');
+if (anc.length) { const path = mk('span', 'hd-path'); path.textContent = anc.join(' › ') + ' › '; txt.appendChild(path); }
+}
+const name = mk('span', 'hd-name');
+name.textContent = isRoot ? 'All goals' : (p.text || 'Goal');
+txt.appendChild(name);
+const cnt = mk('span', 'hd-count');
+cnt.textContent = String(g.entries.length);
+h.append(txt, cnt);
+h.classList.toggle('on', !isRoot && st === 'all' && S.path[S.path.length - 1] === p.id);
+h.setAttribute('aria-pressed', String(st === 'all'));
+h.title = isRoot ? 'Show all goals' : 'Focus on ' + name.textContent;
+h.onclick = e => { e.stopPropagation(); selectHeaderThread(g); };
+h.onkeydown = e => {
+if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); selectHeaderThread(g); }
+};
+return h;
+}
+
+const TOGGLES = {
+hoverTrace: { btn: 'menuToggleHoverTrace', get: () => hoverTrace, set: v => { hoverTrace = v; if (!v) clearTrace(); } },
+groupBoxes: { btn: 'menuToggleGroupBoxes', get: () => groupBoxes, set: v => { groupBoxes = v; } },
+dense: { btn: 'menuToggleDense', get: () => denseRows, set: v => { denseRows = v; } },
+dimUnselected: { btn: 'menuToggleDim', get: () => dimUnselected, set: v => { dimUnselected = v; } }
+};
+function syncToggleUI() {
+for (const [k, t] of Object.entries(TOGGLES)) {
+const on = !!t.get();
+const els = [$(t.btn)];
+els.forEach(el => {
+if (!el) return;
+el.setAttribute('aria-pressed', String(on));
+if (el.getAttribute('role') === 'menuitemcheckbox') el.setAttribute('aria-checked', String(on));
+const st = el.querySelector('.tg-state');
+if (st) st.textContent = on ? 'ON' : 'OFF';
+el.classList.toggle('tg-on', on);
+});
+}
+}
+function setToggle(k, v) {
+const t = TOGGLES[k];
+if (!t) return;
+t.set(!!v);
+viewPrefs[k] = !!v;
+try { localStorage.setItem(VKEY, JSON.stringify(viewPrefs)); } catch (e) {}
+syncToggleUI();
+render();
+}
+Object.entries(TOGGLES).forEach(([k, t]) => {
+const b = $(t.btn);
+if (b) b.onclick = e => { e.stopPropagation(); setToggle(k, !t.get()); };
+});
+$('selChip').onclick = () => clearSelection();
+$('menuClearSel').onclick = () => { setMenuOpen(false); clearSelection(); };
+syncToggleUI();
+
  
 function setMenuOpen(open) {
 clearTimeout(menuCloseTimer);
@@ -1069,13 +1326,14 @@ return true;
  
 let info = new WeakMap();
 function compute(n) {
-let total = 0, dn = 0;
+let total = 0, dn = 0, sd = 0;
 for (const c of n.children) {
 const r = compute(c);
 total += 1 + r.total;
 dn += (r.done ? 1 : 0) + r.dn;
+sd += (selectedIds.has(c.id) ? 1 : 0) + r.sd;
 }
-const r = { total, dn, done: !!n.done };
+const r = { total, dn, sd, done: !!n.done };
 info.set(n, r);
 return r;
 }
@@ -1398,6 +1656,7 @@ li.draggable = !isMobile();
 li._dot = document.createElement('button');
 li._dot.type = 'button';
 li._dot.className = 'dot';
+li.className = 'row';
 li._t = mk('div', 't');
 li._rec = mk('span', 'rec-chip');
 li._rec.hidden = true;
@@ -1434,6 +1693,8 @@ setSelf(n, !isDone(n));
 if (!RM) li._dot.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 280, easing: EASE });
 render();
 };
+li.addEventListener('mouseenter', () => traceFrom(li._it && li._it.n));
+li.addEventListener('mouseleave', () => { if (traceId) clearTrace(); });
 pin.onclick = e => {
 e.stopPropagation();
 const n = li._it.n;
@@ -1456,6 +1717,7 @@ li.onclick = () => {
 if (li._lp) { li._lp = false; return; } // a long press already opened the details
 if (isDone(li._it.n)) { openNoteModal(li._it.n); return; } // completed goals open their details
 flat = false; S.path = li._it.ids; peekKey = null; peek.hidden = true;
+selectedIds.clear(); selectThread(li._it.n); // same look as its header
 if (isMobile()) { mobDir = 1; mobPane = S.path.length; } // go one pane deeper
 render();
 };
@@ -1463,7 +1725,7 @@ render();
 // phone: press and hold a goal to open its details
 let lpT = null, lpX = 0, lpY = 0;
 li.addEventListener('touchstart', e => {
-if (!isMobile() || e.touches.length !== 1 || e.target.closest('.dot, .ac, a, [contenteditable="plaintext-only"], [contenteditable="true"]')) return;
+if (!isMobile() || e.touches.length !== 1 || e.target.closest('.dot, .sel-cb, .ac, a, [contenteditable="plaintext-only"], [contenteditable="true"]')) return;
 lpX = e.touches[0].clientX; lpY = e.touches[0].clientY;
 clearTimeout(lpT);
 lpT = setTimeout(() => {
@@ -1528,6 +1790,8 @@ li.draggable = !isMobile();
 li.classList.toggle('cur', role === 'cur');
 li.classList.toggle('sel', role === 'sel');
 li.classList.toggle('done', r.done);
+li.dataset.id = n.id;
+li.classList.toggle('in-sel', selectedIds.has(n.id));
 li._pin.classList.toggle('pinned', !!n.pinned);
 li._pin.title = n.pinned ? 'Unpin' : 'Pin to top';
 const hasRepeats = typeof n.recur === 'number' && n.recur > 0;
@@ -1617,17 +1881,35 @@ return pane;
  
 function headerHeight() { return document.querySelector('header')?.offsetHeight || 48; }
  
-function appendItemsWithDivider(ul, items, spec, animate, rowMap) {
+function appendItemsWithDivider(ul, items, spec, animate, rowMap, grouped) {
 const seen = new Set();
 let prev = null;
 let rowIndex = 0;
- 
-ul.querySelectorAll('.pin-divider').forEach(el => el.remove());
- 
+
+ul.querySelectorAll(':scope > .pin-divider, :scope > .group-hd').forEach(el => el.remove());
+
+// grouped: one box per parent, in order of first appearance; pinned goals stay first inside each box
+let seq;
+if (grouped && items.length) {
+const gm = new Map();
 for (const it of items) {
+const p = it.parent || S;
+if (!gm.has(p)) gm.set(p, { parent: p, entries: [] });
+gm.get(p).entries.push(it);
+}
+seq = [];
+for (const g of gm.values()) g.entries.forEach((it, i) => seq.push({ it, g, first: i === 0, last: i === g.entries.length - 1 }));
+} else seq = items.map(it => ({ it }));
+
+for (const sq of seq) {
+const it = sq.it;
 const id = it.n.id;
 seen.add(id);
-if (it.dividerBefore) {
+if (sq.g && sq.first) {
+const h = makeGroupHeader(sq.g);
+ul.insertBefore(h, prev ? prev.nextElementSibling : ul.firstElementChild);
+prev = h;
+} else if (!sq.g && it.dividerBefore) {
 const div = document.createElement('li');
 div.className = 'pin-divider';
 div.setAttribute('aria-hidden', 'true');
@@ -1641,6 +1923,8 @@ li = makeRow();
 if (rowMap) rowMap.set(id, li);
 }
 li._it = it;
+li.classList.toggle('in-box', !!sq.g);
+li.classList.toggle('box-last', !!(sq.g && sq.last));
 paintRow(li, it, spec.sel === id ? (spec.last ? 'cur' : 'sel') : '');
 if (!li.isConnected || li.parentElement !== ul || li.previousElementSibling !== prev) {
 ul.insertBefore(li, prev ? prev.nextElementSibling : ul.firstElementChild);
@@ -1654,7 +1938,7 @@ li.animate(
 prev = li;
 rowIndex++;
 }
- 
+
 if (rowMap) {
 for (const [id, li] of rowMap) {
 if (seen.has(id)) continue;
@@ -1692,7 +1976,7 @@ peek.hidden = false;
  
 peekBody.innerHTML = '';
 const ul = document.createElement('ul');
-appendItemsWithDivider(ul, spec.items, spec, !RM, null);
+appendItemsWithDivider(ul, spec.items, spec, !RM, null, groupBoxes);
 peekBody.appendChild(ul);
 }
 peekClose.onclick = () => { closePeek(true); };
@@ -1748,13 +2032,13 @@ function updateCol(c, spec, animate, width, compact) {
 c.add = spec.add;
 c.el.style.flex = `0 0 ${width}px`;
 c.el.style.width = `${width}px`;
-c.el.classList.toggle('compact', compact);
+c.el.classList.toggle('compact', compact || denseRows);
  
 if (spec.add && !c.inp) { c.inp = makeInput(c); c.inner.insertBefore(c.inp, c.doneSec); }
 if (!spec.add && c.inp) { c.inp.remove(); c.inp = null; }
 if (c.inp) c.inp.placeholder = '+Add';
  
-appendItemsWithDivider(c.ul, spec.items, spec, animate, c.rows);
+appendItemsWithDivider(c.ul, spec.items, spec, animate, c.rows, groupBoxes);
  
 const dn = spec.done || [];
 const open = openDone.has(c.key);
@@ -1764,11 +2048,12 @@ c.doneSec.classList.toggle('open', open);
 c.doneLbl.textContent = 'Completed (' + dn.length + ')';
 c.doneTg.setAttribute('aria-expanded', String(open));
 c.doneUl.hidden = !open;
-appendItemsWithDivider(c.doneUl, dn, spec, false, c.doneRows);
+appendItemsWithDivider(c.doneUl, dn, spec, false, c.doneRows, false);
 }
  
 function render() {
 syncDueStartDates(S);
+indexTree();
 info = new WeakMap(); compute(S);
 cleanPath();
 const mob = isMobile();
@@ -1827,6 +2112,12 @@ if (peekKey) renderPeek(sp, peekAnchor ?? paneW);
 else peek.hidden = true;
 if (mob) renderCrumbs();
  
+const dimOn = dimUnselected && selectedIds.size > 0;
+cols.classList.toggle('dim-on', dimOn);
+peek.classList.toggle('dim-on', dimOn);
+$('selChip').hidden = !selectedIds.size;
+$('selNum').textContent = String(selectedIds.size);
+if (traceId && hoverTrace && byId.has(traceId)) applyTrace(byId.get(traceId));
 first = false;
 schedule();
 }
@@ -2030,6 +2321,7 @@ if (e.key === '/' && !e.target.isContentEditable && e.target.tagName !== 'INPUT'
 if (e.key === 'Escape') {
 if (peekKey) { closePeek(true); return; }
 if (query) { clearSearch(); return; }
+if (selectedIds.size) { clearSelection(); return; }
 S.path = []; render(); return;
 }
 if (e.target.tagName === 'INPUT') return;
@@ -2071,6 +2363,7 @@ if (li) edit(li, cur, false);
 }
 break;
 case 'n': e.preventDefault(); focusAdd(S.path.length); break;
+case 'x': if (cur) { e.preventDefault(); toggleSelect(cur); } break;
 }
 });
  
