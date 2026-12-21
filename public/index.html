@@ -740,7 +740,7 @@ li.row, input.add-inp { border-radius:8px; }
 .plan-link:hover { background:var(--hover); color:var(--ink); }
 .plan-link[hidden] { display:none; }
 .plan-link .ic { width:13px; height:13px; }
-.plan-acts { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; }
+.plan-acts { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; min-height:108px; }
 .pa { display:flex; flex-direction:column; align-items:center; gap:7px; border:0; background:transparent; color:var(--sub); font-size:12.5px; font-weight:500; padding:4px 0; cursor:pointer; border-radius:10px; }
 .pa:focus-visible { outline:2px solid var(--c); outline-offset:2px; }
 .pa .pr { width:54px; height:54px; border-radius:50%; border:2px solid var(--c); color:var(--c); display:grid; place-items:center;
@@ -1330,6 +1330,11 @@ return planNodeAt(plan.i);
 function planUpcoming() {
 for (let k = plan.i + 1; k < plan.queue.length; k++) { const n = planNodeAt(k); if (n) return n; }
 return null;
+
+
+
+
+
 }
 function planButtons(list, mode) {
 planActs.replaceChildren();
@@ -1346,6 +1351,10 @@ if (!plan || plan.busy) return;
 if (mode === 'main' && b.a === 'later') { planSetMode('later'); return; }
 planApply(b.a, b.days);
 };
+
+
+
+ 
 planActs.appendChild(btn);
 if (!RM) btn.animate([{ opacity: 0, transform: 'translateY(10px) scale(.92)' }, { opacity: 1, transform: 'none' }],
 { duration: 260, delay: k * 40, easing: EASE, fill: 'both' });
