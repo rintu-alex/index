@@ -146,7 +146,7 @@ transition:background-color .16s var(--ease-spring), color .16s var(--ease-sprin
 /* ===== Outline ===== */
 #cols[hidden], #outline[hidden], #olBar[hidden] { display:none !important; }
 #outline { flex:1; min-height:0; overflow-y:auto; padding:12px 12px 40vh; }
-.ol-in { max-width:860px; margin:0 auto; }
+.ol-in, .cal-hd, .cal-strip { max-width:1000px; margin-left:auto; margin-right:auto; }
 .ol-top { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-bottom:8px; }
 .ol-top button, .ol-add { border:0; background:transparent; color:var(--sub); font-size:12.5px; font-weight:500; min-height:34px; padding:0 10px; border-radius:8px; cursor:pointer; }
 .ol-top button:hover, .ol-add:hover { background:var(--hover); color:var(--ink); }
@@ -617,6 +617,24 @@ input, select, textarea { font-size:16px !important; }
 .ol-t { font-size:16px; }
 .qd-item .date-input { width:160px; }
 }
+/* Plan button: on the Today page only */
+#planRow { display:none; flex:none; width:100%; max-width:1000px; margin:0 auto; padding:14px 14px 0; }
+body.focus-on #planRow { display:flex; }
+#planBtn {
+display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:0 18px;
+border:0; border-radius:999px; cursor:pointer; font-size:14px; font-weight:500;
+background:color-mix(in srgb, var(--ring-fill) 16%, transparent);
+color:color-mix(in srgb, var(--ring-fill) 70%, var(--ink));
+transition:transform .16s var(--ease-spring), filter .16s var(--ease-spring);
+}
+#planBtn svg { width:19px; height:19px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+#planBtn:hover { filter:brightness(1.12); }
+#planBtn:active { transform:scale(.97); }
+#planBtn:focus-visible { outline:2px solid var(--ring-fill); outline-offset:2px; }
+@media (max-width: 640px) {
+#planBtn { width:100%; min-height:48px; font-size:15px; }
+}
+  
 </style>
 </head>
 <body>
@@ -638,7 +656,6 @@ input, select, textarea { font-size:16px !important; }
 </div>
 <nav id="tabs" aria-label="Views">
 <button class="tab" id="tabAll" type="button" title="All goals"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line></svg><span>All</span></button>
-<button class="tab" id="planBtn" type="button" title="Plan: sort each task one at a time"><svg viewBox="0 0 24 24"><polyline points="3 6 5 8 9 4"></polyline><polyline points="3 16 5 18 9 14"></polyline><line x1="13" y1="6" x2="21" y2="6"></line><line x1="13" y1="16" x2="21" y2="16"></line></svg><span>Plan</span></button>
 <button class="tab" id="focusBtn" type="button" title="Today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.5"></circle></svg><span>Today</span><span class="fbadge" id="focusBadge" hidden></span></button>
 <button class="tab" id="tabSearch" type="button" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search</span></button>
 <button class="tab" id="tabCal" type="button" title="Calendar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span>Calendar</span></button>
@@ -667,6 +684,11 @@ input, select, textarea { font-size:16px !important; }
 </div>
 <div class="cal-strip" id="calStrip"></div>
 </div>
+<div id="planRow">
+<button id="planBtn" type="button" title="Plan: sort each task one at a time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><polyline points="8 6 12 2 16 6"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="1" y1="22" x2="23" y2="22"/></svg><span>Plan my day</span></button>
+</div>
+
+  
 <div id="cols" hidden></div>
 <div id="outline" hidden>
 <div class="ol-in">
@@ -2710,8 +2732,11 @@ function drawColumns() {
 const animate = !first;
 const sp = calMode ? calSpecs() : focusSpecs();
 const avail = Math.max(220, cols.clientWidth || window.innerWidth);
-const width = calMode && calWide() ? Math.floor(avail / sp.length) : Math.min(600, avail);
-const keep = new Set(sp.map(s => s.key));
+
+  
+const width = calMode ? Math.floor(avail / sp.length) : Math.min(1000, avail); // 1000 = same width as .ol-in in the CSS
+  
+  const keep = new Set(sp.map(s => s.key));
 for (const [k, c] of colEls) if (!keep.has(k)) { colEls.delete(k); c.el.remove(); }
 let prevEl = null;
 order = [];
