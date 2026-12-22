@@ -103,16 +103,24 @@
     .find-box .b { border:0; border-radius:0; padding:6px 8px; min-height:0; transform:none; }
     .find-box .b:hover { background:transparent; }
     .find-box .b.on, .find-box .b.on:hover { background:transparent; color:var(--ink); }
-    .find-box input {
-      width:136px; border:0; outline:0; background:transparent; color:var(--ink);
-      font-size:13px; line-height:1.2; padding:6px 6px 6px 0; transition:width .26s var(--ease-spring);
-    }
-    .find-box:focus-within input { width:176px; }
-    .find-box input::placeholder { color:var(--dim); }
-    .find-box input::-webkit-search-cancel-button { display:none; }
-    .find-box .qclear { border:0; background:transparent; color:var(--dim); font-size:14px; padding:0 8px 0 2px; cursor:pointer; }
-    .find-box .qclear:hover { color:var(--ink); }
-    .find-box .qclear[hidden] { display:none; }
+
+
+    
+  .find-box input {
+        width:92px; border:0; outline:0; background:transparent; color:var(--ink);
+        font-size:13px; line-height:1.2; padding:6px 6px 6px 0; transition:width .26s var(--ease-spring);
+      }
+      .find-box:focus-within input { width:128px; }
+      .find-box input::placeholder { color:var(--dim); }
+      .find-box input::-webkit-search-cancel-button { display:none; }
+      .find-box .qclear { border:0; background:transparent; color:var(--dim); font-size:14px; padding:0 8px 0 2px; cursor:pointer; }
+      .find-box .qclear:hover { color:var(--ink); }
+      .find-box .qclear[hidden] { display:none; }
+
+
+
+
+    
 
     .ic {
       width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;
@@ -143,19 +151,28 @@
     }
     .fbadge[hidden] { display:none; }
 
-    #planRow { display:none; flex:none; width:100%; max-width:850px; margin:0 auto; padding:14px 14px 0; }
-    body.focus-on #planRow { display:flex; }
-    #planBtn {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:42px; padding:0 18px;
-      border:0; border-radius:999px; cursor:pointer; font-size:14px; font-weight:500;
-      background:color-mix(in srgb, var(--ring-fill) 16%, transparent);
-      color:color-mix(in srgb, var(--ring-fill) 70%, var(--ink));
-      transition:transform .16s var(--ease-spring), filter .16s var(--ease-spring);
-    }
-    #planBtn svg { width:19px; height:19px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-    #planBtn:hover { filter:brightness(1.12); }
-    #planBtn:active { transform:scale(.97); }
-    #planBtn:focus-visible { outline:2px solid var(--ring-fill); outline-offset:2px; }
+
+    
+      #planRow { display:none; }
+    
+
+      
+      #planBtn {
+        display:inline-flex; align-items:center; justify-content:center; gap:6px;
+        min-height:34px; padding:0 12px; border:0; border-radius:999px; cursor:pointer;
+        font-size:12.5px; font-weight:500; white-space:nowrap; flex:none;
+        background:color-mix(in srgb, var(--ring-fill) 16%, transparent);
+        color:color-mix(in srgb, var(--ring-fill) 70%, var(--ink));
+        transition:transform .16s var(--ease-spring), filter .16s var(--ease-spring);
+      }
+      #planBtn svg { width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+      #planBtn:hover { filter:brightness(1.12); }
+      #planBtn:active { transform:scale(.95); }
+      #planBtn:focus-visible { outline:2px solid var(--ring-fill); outline-offset:2px; }
+
+
+
+    
 
     /* ===== Outline ===== */
     #cols[hidden], #outline[hidden], #olBar[hidden] { display:none !important; }
@@ -214,7 +231,26 @@
     .ol-row.done .ol-t textarea { color:var(--done-text); text-decoration:line-through; }
     .ol-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
     .ol-meta:empty { display:none; }
+
+    
     .ol-n { flex:none; font-size:11.5px; line-height:24px; color:var(--dim); font-variant-numeric:tabular-nums; }
+    .ol-prog { display:inline-flex; align-items:center; gap:6px; flex:none; }
+    .ring-progress {
+      --pct:0; --radius:7; --circumference:calc(2 * 3.14159 * var(--radius));
+      --ring-color:#dc2626; /* red */
+      width:16px; height:16px; flex:0 0 16px; transform:rotate(-90deg);
+    }
+    .ring-progress[data-tier="amber"] { --ring-color:#d97706; }
+    .ring-progress[data-tier="green"] { --ring-color:#16a34a; }
+    .ring-progress circle { fill:none; stroke-width:2.2; }
+    .ring-progress .ring-track { stroke:color-mix(in srgb, currentColor 18%, transparent); }
+    .ring-progress .ring-fill {
+      stroke:var(--ring-color); stroke-linecap:round;
+      stroke-dasharray:var(--circumference);
+      stroke-dashoffset:calc(var(--circumference) * (1 - var(--pct) / 100));
+      transition:stroke-dashoffset .28s var(--ease-spring), stroke .2s var(--ease-spring);
+    }
+    
     .ol-more, .ol-zoom { opacity:0; }
     .ol-row:hover .ol-more, .ol-row.sel .ol-more,
     .ol-row:hover .ol-zoom, .ol-row.sel .ol-zoom,
@@ -583,12 +619,18 @@
         animation-iteration-count:1 !important;
         transition-duration:.01ms !important;
       }
-    }
-    @media (max-width: 960px) {
-      #menuBtn span, #findBtn span { display:none; }
-      .find-box input, .find-box:focus-within input { width:96px; }
+
+      
     }
 
+    
+@media (max-width: 960px) {
+  #menuBtn span, #findBtn span { display:none; }
+  .find-box input, .find-box:focus-within input { width:72px; }
+}
+
+
+    
     /* ===== Computer ===== */
     @media (min-width: 641px) {
       body { padding-bottom:44px; }
@@ -607,7 +649,9 @@
       .col .pin-divider { margin:12px 8px; }
     }
 
-    /* ===== Phone ===== */
+
+    
+/* ===== Phone ===== */
     @media (max-width: 640px) {
       html, body { overscroll-behavior:none; }
       body { padding-bottom:calc(61px + env(safe-area-inset-bottom)); }
@@ -616,6 +660,11 @@
         padding:4px 4px calc(4px + env(safe-area-inset-bottom));
         background:var(--pane-bg); border-top:1px solid var(--line);
       }
+      #planBtn { min-height:36px; padding:0 10px; font-size:12px; }
+      #planBtn svg { width:16px; height:16px; }
+      header:has(.find-box.open) #planBtn { display:none; }
+
+      
       .tab { flex:1 1 0; min-width:0; min-height:52px; flex-direction:column; justify-content:center; gap:2px; padding:0; border-radius:16px; font-size:11px; }
       .tab svg { width:54px; height:28px; padding:3px 16px; border-radius:999px; }
       .tab:hover { background:transparent; }
@@ -634,19 +683,52 @@
       .menu .b { min-height:48px; font-size:15px; }
       .menu .b svg { width:18px; height:18px; }
 
-      /* Inline header search bar on mobile */
-      .find-box { background:transparent; min-height:44px; }
+      
+/* Inline header search bar on mobile */
+      .find-box { background:transparent; min-height:44px; overflow:visible; }
       .find-box:not(.open) input, .find-box:not(.open) .qclear { display:none; }
       .find-box.open {
-        position:absolute; inset:calc(12px + env(safe-area-inset-top)) 8px 6px;
-        z-index:42; display:flex; align-items:center;
-        background:var(--pane-bg); border:1px solid var(--hair); border-radius:999px;
+        position:fixed;
+        left:10px;
+        right:10px;
+        top:calc(12px + env(safe-area-inset-top));
+        height:46px;
+        z-index:42;
+        display:flex;
+        align-items:center;
+        overflow:hidden;
+        background:var(--pane-bg);
+        border:1px solid var(--hair);
+        border-radius:999px;
         box-shadow:var(--shadow);
       }
-      .find-box.open .b { width:42px; height:42px; justify-content:center; padding:0; }
-      .find-box.open input, .find-box.open:focus-within input { flex:1; width:auto; min-width:0; padding:8px 6px; }
-      .find-box.open .qclear { display:inline-flex; align-items:center; justify-content:center; width:40px; height:42px; padding:0; }
+      .find-box.open .b {
+        flex:0 0 42px;
+        width:42px;
+        height:44px;
+        justify-content:center;
+        padding:0;
+      }
+      .find-box.open input,
+      .find-box.open:focus-within input {
+        display:block;
+        flex:1 1 auto;
+        width:auto !important;
+        min-width:0;
+        height:100%;
+        padding:8px 6px;
+      }
+      .find-box.open .qclear {
+        display:inline-flex;
+        flex:0 0 40px;
+        align-items:center;
+        justify-content:center;
+        width:40px;
+        height:44px;
+        padding:0;
+      }
 
+      
       #planBtn { width:100%; min-height:48px; font-size:15px; }
 
       #outline { --indent:16px; padding:8px 6px 45vh; }
@@ -775,6 +857,43 @@
         </svg><span>Calendar</span></button>
     </nav>
     <div class="tools">
+
+<div class="tools">
+  <button id="planBtn" type="button" title="Plan: sort each task one at a time">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17 18a5 5 0 0 0-10 0" />
+      <line x1="12" y1="2" x2="12" y2="9" />
+      <polyline points="8 6 12 2 16 6" />
+      <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
+      <line x1="1" y1="18" x2="3" y2="18" />
+      <line x1="21" y1="18" x2="23" y2="18" />
+      <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
+      <line x1="1" y1="22" x2="23" y2="22" />
+    </svg><span>Plan my day</span></button>
+  <div class="find-box" id="findBox">
+    ...
+  </div>
+  <button class="b" id="menuBtn" ...>...</button>
+  <div class="menu" id="menu" ...>...</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
       <div class="find-box" id="findBox">
         <button class="b" id="findBtn" type="button" title="Search (/)" aria-label="Search">
           <svg viewBox="0 0 24 24">
@@ -1454,12 +1573,26 @@
       const main = mk('div', 'ol-main'), wrap = mk('div', 'ol-t'), meta = mk('div', 'ol-meta');
       const ta = document.createElement('textarea');
       ta.rows = 1; ta.spellcheck = false; ta.setAttribute('aria-label', 'Task');
-      const num = mk('span', 'ol-n'),
-        zoom = mkBtn('ol-zoom', ICON.zoom, 'Focus on task'),
+
+
+      
+      const prog = mk('span', 'ol-prog');
+      prog.innerHTML =
+        '<svg class="ring-progress" viewBox="0 0 18 18" aria-hidden="true">' +
+          '<circle class="ring-track" cx="9" cy="9" r="7"></circle>' +
+          '<circle class="ring-fill" cx="9" cy="9" r="7"></circle>' +
+        '</svg>';
+      const num = mk('span', 'ol-n');
+      prog.append(num);
+      const ring = prog.querySelector('.ring-progress');
+      const zoom = mkBtn('ol-zoom', ICON.zoom, 'Focus on task'),
         more = mkBtn('ol-more', ICON.edit, 'Details (Shift + Enter)');
       wrap.append(ta); main.append(wrap, meta);
-      row.append(grip, ar, dot, main, num, zoom, more);
-      Object.assign(row, { _ar: ar, _dot: dot, _wrap: wrap, _ta: ta, _meta: meta, _num: num, _zoom: zoom, _ed: false });
+      row.append(grip, ar, dot, main, prog, zoom, more);
+      Object.assign(row, { _ar: ar, _dot: dot, _wrap: wrap, _ta: ta, _meta: meta, _prog: prog, _ring: ring, _num: num, _zoom: zoom, _ed: false });
+
+
+      
       ta._row = row;
       const me = () => olFlat[olAt(row.dataset.id)];
 
@@ -1567,7 +1700,21 @@
       row._dot.setAttribute('aria-pressed', String(r.done));
       if (row._ta.value !== n.text) row._ta.value = n.text;
       row._wrap.dataset.v = n.text;
-      row._num.textContent = r.total ? r.dn + '/' + r.total : '';
+
+      
+     row._prog.style.display = r.total ? '' : 'none';
+      if (r.total) {
+        const ratio = r.dn / r.total;
+        const tier = ratio >= 0.8 ? 'green' : ratio >= 0.4 ? 'amber' : 'red';
+        row._ring.style.setProperty('--pct', String(Math.round(ratio * 100)));
+        row._ring.dataset.tier = tier;
+        row._num.textContent = r.dn + '/' + r.total;
+      } else {
+        row._num.textContent = '';
+      }
+
+
+      
       const due = isStartDueOrOverdue(n.startDate), isToday = n.startDate === todayISO(), rep = repeatLabel(n);
       const sig = [n.startDate, due, isToday, rep, n.desc].join('|');
       if (row._sig === sig) return;
@@ -2785,6 +2932,8 @@
       if (r.total) {
         li._n.textContent = r.dn + '/' + r.total;
         li._ring.style.setProperty('--p', Math.round(r.dn / r.total * 100));
+        const ratio = r.dn / r.total;
+        li._ring.style.setProperty('--ring-fill', ratio >= 0.8 ? '#16a34a' : ratio >= 0.4 ? '#d97706' : '#dc2626');
       }
     }
     function makeDayHeader(it) {
