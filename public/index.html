@@ -173,6 +173,8 @@
     .ol-row { display:flex; align-items:flex-start; gap:8px; padding:7px 6px 7px calc(var(--d, 0) * var(--indent)); border-radius:8px; }
     .ol-row:hover { background:var(--hover); }
     .ol-row.sel { background:var(--sel); }
+    .ol-row.sel { background:var(--sel); }
+    .ol-row { border-bottom:1px solid var(--line); border-radius:0; }
     .ol-grip {
       flex:none; width:20px; height:28px; margin-right:-6px; display:grid; place-items:center; border:0; border-radius:6px;
       background:transparent; color:var(--dim); cursor:grab; opacity:0;
@@ -248,8 +250,7 @@
     .done-sec.open .done-ul { animation:riseIn .24s var(--ease-spring) both; }
 
     .pin-divider {
-      list-style:none; display:block; height:1px; min-height:1px; background:var(--line);
-      margin:14px 12px; padding:0; pointer-events:none;
+      list-style:none; display:block; height:1px; min-height:1px; background:transparent;
     }
 
     li.row {
@@ -258,6 +259,7 @@
     }
     li.row:hover { background:var(--hover); transform:translateX(2px); }
     li.row:active { transform:scale(.99); }
+    li.row::after { content:''; position:absolute; left:12px; right:12px; bottom:0; height:1px; background:var(--line); }
     li.row.ghost { opacity:.45; }
     li.row.ghost .dot { visibility:hidden; }
     li.drag-over-top::before { content:''; position:absolute; left:10px; right:10px; top:0; height:2px; background:var(--ink); border-radius:2px; }
