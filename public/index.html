@@ -1162,6 +1162,9 @@
         }
         const isDone = n => (info.get(n) || compute(n)).done;
         function refreshTree() { indexTree(); info = new WeakMap(); compute(S); }
+
+
+        function checkAll(n) { n.done = true; n.children.forEach(c => checkAll(c)); }
         function uncheckDescendants(n) {
         n.done = false;
         n.children.forEach(c => uncheckDescendants(c));
@@ -1385,7 +1388,11 @@
         olStep('toggle');
         if (!isDone(n) && tickRecurring(n)) { render(); return; }
         const was = isDone(n), nb = neighbourOf(e);
-        n.done = !was;
+
+            
+      if (was) n.done = false; else checkAll(n);
+
+            
         if (!was && !showDone && hadFocus && nb) olWant = { id: nb.n.id };
         render();
         if (!was) toastUndo('Done: "' + (n.text || 'task') + '"');
@@ -2520,6 +2527,8 @@
         render();
         toastUndo('Deleted "' + (it.n.text || 'goal') + '"');
         };
+
+            
         li._dot.onclick = e => {
         e.stopPropagation();
         if (li._it.ghost) return;
@@ -2528,7 +2537,11 @@
         if (!RM) li._dot.animate([{ transform: 'scale(.86)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 260, easing: EASE });
         if (!isDone(n) && tickRecurring(n)) { render(); return; }
         const wasDone = isDone(n);
-        n.done = !wasDone;
+
+            
+        if (wasDone) n.done = false; else checkAll(n);
+
+            
         render();
         if (!wasDone) toastUndo('Done: "' + (n.text || 'task') + '"');
         };
