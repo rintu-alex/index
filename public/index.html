@@ -647,9 +647,6 @@ transition:transform .16s var(--ease-spring), filter .16s var(--ease-spring);
 #startDateInput + .nm-h { margin-top:8px; padding-top:18px; }
 }
 
-  /* Calendar: the add box stays at the top of each day */
-.col.day { padding-top:0; }
-.col.day input.add-inp { position:sticky; top:0; z-index:4; margin-top:8px; background:var(--sel); }
   
 </style>
 </head>
@@ -2191,7 +2188,7 @@ function calSpecs() {
 const cd = calData = calCollect();
 
   
-const noneSpec = { key: 'cal-none', add: S, addTop: true, addDate: '', day: '', placeholder: '+Add without a date',
+const noneSpec = { key: 'cal-none', add: S, addDate: '', day: '', placeholder: '+Add without a date',
                    
                    
                    items: [{ head: 'No date' }, ...cd.none], done: [] };
@@ -2201,7 +2198,7 @@ for (const [iso, list] of cd.days) {
 const isToday = iso === cd.today;
 
   
-out.push({ key: 'day-' + iso, add: S, addTop: true, addDate: iso, day: iso, placeholder: '+Add',
+out.push({ key: 'day-' + iso, add: S, addDate: iso, day: iso, placeholder: '+Add',
            
 items: [{ head: qdHint(iso), cls: isToday ? 'today' : '', iso }, ...(isToday ? cd.overdue : []), ...list],
 done: cd.done.filter(it => it.n.startDate === iso) });
