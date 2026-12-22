@@ -663,6 +663,27 @@
         header .left { justify-self:start; }
         header .tools { justify-self:end; }
         }
+
+        /* Computer: 850px header and a minimal footer */
+@media (min-width: 641px) {
+  body { padding-bottom:44px; }
+
+  header {
+    display:flex; justify-content:space-between;
+    width:min(850px, calc(100% - 24px)); margin:0 auto;
+    padding:32px 0 20px; border-bottom:0;
+  }
+
+  /* "index" and the saved sign become the footer */
+  header .left {
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+    height:44px; gap:6px;
+  }
+  header .brand { font-size:12px; }
+
+  /* Keep messages above the footer */
+  #toast { bottom:60px; }
+}
     </style>
 </head>
 
