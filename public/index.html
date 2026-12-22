@@ -13,7 +13,7 @@
   <style>
     :root {
       color-scheme:light;
-      --ink:#111; --sub:#666; --dim:#999; --line:#ececec; --hair:#e0e0e0;
+      --ink:#111; --sub:#666; --dim:#8a8a8a; --line:#ececec; --hair:#e0e0e0;
       --bg:#fff; --hover:#f6f6f6; --sel:#f0f0f0; --active:#f3f3f3;
       --ring-track:#e4e4e4; --ring-fill:#2fb344;
       --done-fill:#c8c8c8; --done-tick:#fff; --done-text:#737373; --done-strike:rgba(115,115,115,.22);
@@ -24,7 +24,7 @@
     }
     html[data-theme="dark"] {
       color-scheme:dark;
-      --ink:#f2f2f2; --sub:#a3a3a3; --dim:#737373; --line:#222; --hair:#333;
+      --ink:#f2f2f2; --sub:#a3a3a3; --dim:#7a7a7a; --line:#222; --hair:#333;
       --bg:#0d0d0d; --hover:#161616; --sel:#1d1d1d; --active:#242424;
       --ring-track:#2b2b2b; --ring-fill:#40c057;
       --done-fill:#3b3b3b; --done-tick:#d4d4d4; --done-text:#9e9e9e; --done-strike:rgba(158,158,158,.24);
@@ -55,7 +55,6 @@
     .left { display:flex; align-items:center; gap:6px; min-width:0; }
     .brand { font-weight:600; letter-spacing:-.01em; }
 
-    /* sync status: an icon and a word */
     .save-chip {
       display:inline-flex; align-items:center; gap:6px; border:0; background:transparent; color:var(--sub);
       font-size:12px; font-weight:500; padding:5px 8px; border-radius:999px; cursor:default; white-space:nowrap; min-height:28px;
@@ -69,7 +68,6 @@
     .save-chip[data-state="attn"]:hover { background:color-mix(in srgb, var(--warn) 26%, transparent); }
     .save-chip[data-state="attn"] .ico { color:var(--warn); }
 
-    /* menu, buttons, search */
     .tools { position:relative; display:flex; align-items:center; gap:6px; min-width:0; }
     .menu {
       position:absolute; right:0; top:calc(100% + 6px); z-index:40; min-width:224px;
@@ -95,6 +93,7 @@
     .menu .b:hover { background:var(--active); }
     #menuBtn { border-radius:999px; }
     #menuBtn.on, #menuBtn.on:hover { background:var(--active); color:var(--ink); }
+
     .find-box {
       display:inline-flex; align-items:center; border:1px solid transparent; border-radius:999px;
       background:var(--hover); overflow:hidden; min-height:34px;
@@ -115,7 +114,6 @@
     .find-box .qclear:hover { color:var(--ink); }
     .find-box .qclear[hidden] { display:none; }
 
-    /* icons: drawn with the current text color */
     .ic {
       width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;
       stroke-linejoin:round; vertical-align:-.125em; pointer-events:none;
@@ -128,7 +126,6 @@
     }
     .peek-close:hover { background:var(--hover); }
 
-    /* tabs: in the header on a computer, a fixed footer on a phone */
     #tabs { display:flex; align-items:center; gap:4px; }
     .tab {
       position:relative; display:inline-flex; align-items:center; gap:7px; min-height:38px; padding:0 18px;
@@ -140,14 +137,12 @@
     .tab:hover { background:var(--hover); color:var(--ink); }
     .tab.on, .tab.on:hover { background:var(--active); color:var(--ink); }
     .tab:focus-visible { outline:2px solid var(--ring-fill); outline-offset:-2px; }
-    #tabSearch { display:none; }
     .fbadge {
       min-width:16px; height:16px; padding:0 5px; border-radius:999px; background:var(--due-bg); color:var(--due-fg);
       font-size:10.5px; font-weight:600; font-variant-numeric:tabular-nums; display:inline-flex; align-items:center; justify-content:center;
     }
     .fbadge[hidden] { display:none; }
 
-    /* Plan button: on the Today page only */
     #planRow { display:none; flex:none; width:100%; max-width:850px; margin:0 auto; padding:14px 14px 0; }
     body.focus-on #planRow { display:flex; }
     #planBtn {
@@ -170,39 +165,66 @@
     .ol-top button, .ol-add { border:0; background:transparent; color:var(--sub); font-size:12.5px; font-weight:500; min-height:34px; padding:0 10px; border-radius:8px; cursor:pointer; }
     .ol-top button:hover, .ol-add:hover { background:var(--hover); color:var(--ink); }
     .ol-top button[hidden] { display:none; }
-    .ol-row { display:flex; align-items:flex-start; gap:8px; padding:7px 6px 7px calc(var(--d, 0) * var(--indent)); border-radius:8px; }
+
+    /* Focused task header & breadcrumb trail */
+    .focus-crumb {
+      display:flex; flex-wrap:wrap; align-items:center; gap:4px;
+      margin-bottom:8px; padding:4px 2px; font-size:12.5px; color:var(--sub);
+    }
+    .focus-crumb[hidden] { display:none; }
+    .focus-crumb button {
+      border:0; background:transparent; color:var(--sub); padding:4px 7px; border-radius:6px; cursor:pointer;
+      font-size:12.5px; font-weight:500;
+    }
+    .focus-crumb button:hover { background:var(--hover); color:var(--ink); }
+    .focus-crumb .sep { color:var(--dim); font-size:11px; }
+    .focus-head {
+      display:flex; align-items:center; gap:10px; padding:10px 10px 12px; margin-bottom:6px;
+      border-bottom:1px solid var(--hair);
+    }
+    .focus-head[hidden] { display:none; }
+    .focus-head-title {
+      flex:1; min-width:0; font-size:20px; font-weight:600; letter-spacing:-.015em;
+      overflow-wrap:anywhere;
+    }
+    .focus-head-title.done { color:var(--done-text); text-decoration:line-through; }
+
+    .ol-row { display:flex; align-items:flex-start; gap:8px; padding:7px 6px 7px calc(var(--d, 0) * var(--indent)); border-bottom:1px solid var(--line); }
     .ol-row:hover { background:var(--hover); }
     .ol-row.sel { background:var(--sel); }
-    .ol-row.sel { background:var(--sel); }
-    .ol-row { border-bottom:1px solid var(--line); border-radius:0; }
     .ol-grip {
-      flex:none; width:20px; height:28px; margin-right:-6px; display:grid; place-items:center; border:0; border-radius:6px;
+      flex:none; width:20px; height:24px; margin-right:-6px; display:grid; place-items:center; border:0; border-radius:6px;
       background:transparent; color:var(--dim); cursor:grab; opacity:0;
       touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
     }
     .ol-grip:hover { color:var(--ink); background:var(--active); }
     .ol-grip .ic { width:15px; height:15px; }
-    .ol-ar, .ol-more { flex:none; width:26px; height:28px; display:grid; place-items:center; border:0; border-radius:6px; background:transparent; color:var(--dim); cursor:pointer; }
-    .ol-ar:hover, .ol-more:hover { color:var(--ink); background:var(--active); }
-    .ol-ar .ic, .ol-more .ic { width:15px; height:15px; }
+    .ol-ar, .ol-more, .ol-zoom {
+      flex:none; width:24px; height:24px; display:grid; place-items:center; border:0; border-radius:6px;
+      background:transparent; color:var(--dim); cursor:pointer;
+    }
+    .ol-ar:hover, .ol-more:hover, .ol-zoom:hover { color:var(--ink); background:var(--active); }
+    .ol-ar .ic, .ol-more .ic, .ol-zoom .ic { width:14px; height:14px; }
     .ol-ar .ic { transition:transform .16s var(--ease-spring); }
     .ol-row.open .ol-ar .ic { transform:rotate(90deg); }
-    .ol-main { flex:1; min-width:0; padding:3px 0 3px 4px; cursor:text; }
+    .ol-main { flex:1; min-width:0; padding:1px 0 1px 4px; cursor:text; }
     .ol-t { display:grid; font-size:15px; line-height:22px; }
     .ol-t::after { content:attr(data-v) ' '; visibility:hidden; white-space:pre-wrap; overflow-wrap:anywhere; grid-area:1/1; }
     .ol-t textarea { grid-area:1/1; width:100%; height:100%; min-width:0; border:0; outline:0; resize:none; overflow:hidden; background:transparent; font:inherit; line-height:inherit; overflow-wrap:anywhere; }
     .ol-row.done .ol-t textarea { color:var(--done-text); text-decoration:line-through; }
     .ol-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
     .ol-meta:empty { display:none; }
-    .ol-n { flex:none; font-size:11.5px; line-height:28px; color:var(--dim); font-variant-numeric:tabular-nums; }
-    .ol-more { opacity:0; }
-    .ol-row:hover .ol-more, .ol-row.sel .ol-more, .ol-row:hover .ol-grip, .ol-row.sel .ol-grip { opacity:1; }
+    .ol-n { flex:none; font-size:11.5px; line-height:24px; color:var(--dim); font-variant-numeric:tabular-nums; }
+    .ol-more, .ol-zoom { opacity:0; }
+    .ol-row:hover .ol-more, .ol-row.sel .ol-more,
+    .ol-row:hover .ol-zoom, .ol-row.sel .ol-zoom,
+    .ol-row:hover .ol-grip, .ol-row.sel .ol-grip { opacity:1; }
     .ol-add { min-height:40px; margin:4px 0 0 46px; font-size:14px; }
     #olBar { position:fixed; left:0; right:0; top:0; z-index:45; display:flex; background:var(--pane-bg); border-top:1px solid var(--line); }
     #olBar button { flex:1; height:48px; display:grid; place-items:center; border:0; background:transparent; color:var(--ink); }
     #olBar button:active { background:var(--active); }
     #olBar .ic { width:21px; height:21px; }
-    @media (hover:none) { .ol-more, .ol-grip { opacity:1; } }
+    @media (hover:none) { .ol-more, .ol-zoom, .ol-grip { opacity:1; } }
 
     /* drag and drop in the outline */
     body.task-drag, body.task-drag * { cursor:grabbing !important; user-select:none; -webkit-user-select:none; }
@@ -222,7 +244,12 @@
       flex:1 1 0; min-width:0; height:100%; border-right:1px solid var(--line);
       overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch;
       padding:16px 6px calc(48px + env(safe-area-inset-bottom));
+      scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 20%, transparent) transparent;
     }
+    .col::-webkit-scrollbar { width:5px; height:0; }
+    .col::-webkit-scrollbar-track { background:transparent; }
+    .col::-webkit-scrollbar-thumb { background:color-mix(in srgb, var(--ink) 20%, transparent); border-radius:999px; }
+    .col::-webkit-scrollbar-thumb:hover { background:color-mix(in srgb, var(--ink) 36%, transparent); }
     .col:last-child { border-right:0; }
     .col.day-over { background:var(--sel); }
     .col.agenda { padding-top:0; }
@@ -249,9 +276,7 @@
     .done-ul[hidden] { display:none; }
     .done-sec.open .done-ul { animation:riseIn .24s var(--ease-spring) both; }
 
-    .pin-divider {
-      list-style:none; display:block; height:1px; min-height:1px; background:transparent;
-    }
+    .pin-divider { list-style:none; display:block; height:1px; min-height:1px; background:transparent; }
 
     li.row {
       position:relative; display:flex; align-items:flex-start; gap:10px; padding:8px 12px; border-radius:8px; cursor:pointer; user-select:none; -webkit-user-select:none;
@@ -267,26 +292,28 @@
     li.drag-into { outline:1.5px dashed var(--ink); outline-offset:-3px; border-radius:6px; }
     li.dragging { opacity:.45; transform:scale(.98); }
 
-    /* checkbox */
+    /* Stronger text-height circle checkbox */
     .dot {
-      flex:none; position:relative; display:grid; place-items:center; width:24px; height:24px;
-      margin:0; padding:0; appearance:none; -webkit-appearance:none; border-radius:50%;
-      border:1.5px solid var(--dim); background:transparent; color:var(--bg); cursor:pointer;
-      transition:background-color .22s var(--ease-spring), border-color .22s var(--ease-spring), transform .24s var(--ease-spring);
+      flex:none; position:relative; display:grid; place-items:center; width:16px; height:16px;
+      margin:3px 0 0; padding:0; appearance:none; -webkit-appearance:none; border-radius:50%;
+      border:1.85px solid color-mix(in srgb, var(--ink) 56%, transparent);
+      background:transparent; color:var(--bg); cursor:pointer;
+      transition:background-color .2s var(--ease-spring), border-color .2s var(--ease-spring), transform .2s var(--ease-spring);
     }
-    .dot:hover { border-color:var(--ring-fill); background:color-mix(in srgb, var(--ring-fill) 10%, transparent); transform:scale(1.08); }
+    .dot:hover { border-color:var(--ring-fill); background:color-mix(in srgb, var(--ring-fill) 12%, transparent); transform:scale(1.08); }
     .dot:active { transform:scale(.86); }
     .dot:focus-visible { outline:2px solid var(--ring-fill); outline-offset:3px; }
     .dot::after {
-      content:''; width:5px; height:9px; margin-top:-2px;
-      border:solid currentColor; border-width:0 2px 2px 0;
+      content:''; width:4px; height:7.5px; margin-top:-1.5px;
+      border:solid currentColor; border-width:0 1.85px 1.85px 0;
       transform:rotate(45deg) scale(0); opacity:0;
-      transition:transform .28s var(--ease-spring), opacity .16s ease;
+      transition:transform .24s var(--ease-spring), opacity .14s ease;
     }
-    .done > .dot { background:var(--done-fill); border-color:var(--done-fill); color:var(--done-tick); }
+    .done > .dot, .focus-head .dot.done { background:var(--done-fill); border-color:var(--done-fill); color:var(--done-tick); }
     .done > .dot:hover { border-color:var(--dim); background:color-mix(in srgb, var(--dim) 28%, transparent); }
-    .done > .dot::after { transform:rotate(45deg) scale(1); opacity:.85; }
-    .ol-row .dot { width:20px; height:20px; margin-top:4px; }
+    .done > .dot::after, .focus-head .dot.done::after { transform:rotate(45deg) scale(1); opacity:.9; }
+    .ol-row .dot { width:15px; height:15px; margin-top:3.5px; }
+    .focus-head .dot { width:18px; height:18px; margin-top:0; }
 
     .body { flex:1; min-width:0; }
     .title-row { display:flex; align-items:baseline; gap:6px; min-width:0; }
@@ -412,7 +439,16 @@
       padding:14px 16px 12px; border-bottom:1px solid var(--line);
     }
     .hd-main { flex:1; min-width:0; }
-    .hd-kicker { font-size:12px; font-weight:500; color:var(--dim); margin-bottom:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .hd-kicker {
+      display:flex; flex-wrap:wrap; align-items:center; gap:4px;
+      font-size:12px; font-weight:500; color:var(--dim); margin-bottom:2px;
+    }
+    .hd-kicker[hidden] { display:none; }
+    .parent-link {
+      border:0; background:transparent; color:var(--sub); font-size:12px; font-weight:500;
+      padding:1px 5px; border-radius:5px; cursor:pointer; text-decoration:underline; text-underline-offset:2px;
+    }
+    .parent-link:hover { background:var(--hover); color:var(--ink); }
     .modal-title {
       display:block; width:100%; font-size:20px; font-weight:600; letter-spacing:-.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
       border:0; border-bottom:1px solid transparent; outline:0; background:transparent; color:inherit; padding:2px 0;
@@ -422,8 +458,12 @@
       flex:none; display:flex; align-items:center; justify-content:flex-end; gap:8px;
       padding:10px 16px; border-top:1px solid var(--line);
     }
-    .modal-ft .del { margin-right:auto; }
-    .modal-ft .del:hover { color:var(--due-bg); }
+    .modal-ft .ft-left { margin-right:auto; display:inline-flex; align-items:center; gap:6px; }
+    .modal-ft .del {
+      display:inline-flex; align-items:center; justify-content:center; gap:5px;
+      min-width:34px; height:34px; padding:0 8px; border-radius:8px;
+    }
+    .modal-ft .del:hover { color:var(--due-bg); background:color-mix(in srgb, var(--due-bg) 12%, transparent); }
     .modal-ft .del.armed, .modal-ft .del.armed:hover { background:var(--due-bg); color:var(--due-fg); }
 
     /* task details */
@@ -459,7 +499,6 @@
     .nm-quick::placeholder { color:var(--dim); }
     .nm-every { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--sub); }
     .nm-every[hidden] { display:none; }
-    .nm-saved { font-size:12px; color:var(--dim); margin-right:6px; }
     .date-input {
       padding:6px 8px; border-radius:8px; border:1px solid transparent; background:var(--active); color:var(--ink);
       font-variant-numeric:tabular-nums; outline:0;
@@ -554,13 +593,12 @@
     @media (min-width: 641px) {
       body { padding-bottom:44px; }
       header { width:min(850px, calc(100% - 24px)); margin:0 auto; padding:32px 0 20px; border-bottom:0; }
-      /* "index" and the saved sign are the footer */
       .left { position:fixed; bottom:0; left:50%; transform:translateX(-50%); height:44px; }
       .brand { font-size:12px; }
 
       body.focus-on .col { border-left:1px solid var(--line); border-right:1px solid var(--line); }
-      .col li.row { padding:12px; gap:7px; }
-      .col .dot { width:22px; height:22px; }
+      .col li.row { padding:12px; gap:8px; }
+      .col .dot { width:15px; height:15px; }
       .col .t { font-size:13.5px; }
       .col .d { font-size:11.5px; }
       .col .ac { display:none; }
@@ -585,44 +623,44 @@
       .tab.on, .tab.on:hover { background:transparent; font-weight:600; }
       .tab.on svg { stroke-width:2.5; background:var(--active); }
       .tab .fbadge { position:absolute; top:3px; left:calc(50% + 6px); }
-      #tabSearch { display:inline-flex; }
 
-      header { gap:6px; padding:calc(14px + env(safe-area-inset-top)) 6px 6px 14px; }
+      header { position:relative; gap:6px; padding:calc(14px + env(safe-area-inset-top)) 6px 6px 14px; }
       .save-chip { padding:0 8px; min-height:44px; }
       .save-chip #saveTxt { display:none; }
       .save-chip svg { width:18px; height:18px; }
-      #menuBtn { width:48px; height:48px; padding:0; justify-content:center; }
-      #menuBtn svg { width:20px; height:20px; }
+      #menuBtn, #findBtn { width:44px; height:44px; padding:0; justify-content:center; border-radius:999px; }
+      #menuBtn svg, #findBtn svg { width:19px; height:19px; }
       .menu { z-index:50; }
       .menu .b { min-height:48px; font-size:15px; }
       .menu .b svg { width:18px; height:18px; }
 
-      .find-box:not(.open) { display:none; }
+      /* Inline header search bar on mobile */
+      .find-box { background:transparent; min-height:44px; }
+      .find-box:not(.open) input, .find-box:not(.open) .qclear { display:none; }
       .find-box.open {
-        position:fixed; left:10px; right:10px; top:calc(72px + env(safe-area-inset-top)); z-index:45;
-        display:flex; min-height:48px;
+        position:absolute; inset:calc(12px + env(safe-area-inset-top)) 8px 6px;
+        z-index:42; display:flex; align-items:center;
+        background:var(--pane-bg); border:1px solid var(--hair); border-radius:999px;
+        box-shadow:var(--shadow);
       }
-      .find-box .b { width:44px; height:48px; justify-content:center; padding:0; }
-      .find-box .b svg { width:18px; height:18px; }
-      .find-box.open input, .find-box.open:focus-within input { flex:1; width:auto; min-width:0; padding:10px 6px; }
-      .find-box .qclear { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; padding:0; }
-      .find-box .qclear .ic { width:18px; height:18px; }
-      body:has(.find-box.open) header { margin-bottom:58px; }
+      .find-box.open .b { width:42px; height:42px; justify-content:center; padding:0; }
+      .find-box.open input, .find-box.open:focus-within input { flex:1; width:auto; min-width:0; padding:8px 6px; }
+      .find-box.open .qclear { display:inline-flex; align-items:center; justify-content:center; width:40px; height:42px; padding:0; }
 
       #planBtn { width:100%; min-height:48px; font-size:15px; }
 
       #outline { --indent:16px; padding:8px 6px 45vh; }
       .ol-top button { min-height:44px; }
       .ol-row { padding-top:10px; padding-right:2px; padding-bottom:10px; gap:4px; }
-      .ol-row .dot { width:26px; height:26px; margin-top:2px; }
+      .ol-row .dot { width:16px; height:16px; margin-top:4px; }
       .ol-grip { width:26px; height:32px; margin-right:-4px; }
-      .ol-ar { width:32px; height:32px; }
-      .ol-more { width:40px; height:32px; }
+      .ol-ar, .ol-zoom { width:30px; height:32px; }
+      .ol-more { width:36px; height:32px; }
       .ol-add { min-height:48px; margin-left:52px; }
 
       .col { border-right:0; padding-top:14px; padding-bottom:28px; overscroll-behavior:contain; }
       li.row { padding:12px; gap:10px; min-height:52px; }
-      li.row .dot { width:28px; height:28px; }
+      li.row .dot { width:17px; height:17px; margin-top:3px; }
       .t { font-size:15.5px; }
       .d { font-size:13px; }
       .ac { padding:10px 6px; }
@@ -636,7 +674,7 @@
       .modal-backdrop { place-items:end center; padding:0; }
       .modal { width:100%; max-height:92dvh; border-radius:16px 16px 0 0; animation-name:sheetIn; }
       .modal-ft { padding-bottom:calc(10px + env(safe-area-inset-bottom)); }
-      .modal-ft .b { min-height:48px; padding:8px 16px; font-size:14px; }
+      .modal-ft .b { min-height:44px; padding:8px 14px; font-size:14px; }
       .peek-close { min-width:44px; min-height:44px; }
       .stepper button { width:44px; height:44px; }
       .stepper input { height:44px; }
@@ -658,7 +696,6 @@
       .nm-chips .chip { flex:none; }
     }
 
-    /* no zoom on tap: iOS zooms into fields with text smaller than 16px */
     @media (max-width: 640px), (hover: none) {
       html { touch-action:manipulation; }
       input, select, textarea { font-size:16px !important; }
@@ -704,6 +741,10 @@
         <line x1="10" y1="11" x2="10" y2="17" />
         <line x1="14" y1="11" x2="14" y2="17" />
       </symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M3 12h3M18 12h3M12 3v3M12 18v3" />
+      </symbol>
     </defs>
   </svg>
 
@@ -725,11 +766,6 @@
           <circle cx="12" cy="12" r="4"></circle>
           <circle cx="12" cy="12" r="0.5"></circle>
         </svg><span>Today</span><span class="fbadge" id="focusBadge" hidden></span></button>
-      <button class="tab" id="tabSearch" type="button" title="Search">
-        <svg viewBox="0 0 24 24">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg><span>Search</span></button>
       <button class="tab" id="tabCal" type="button" title="Calendar">
         <svg viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="18" rx="2"></rect>
@@ -745,7 +781,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg><span>Search</span></button>
-        <input id="q" type="search" autocomplete="off" aria-label="Search">
+        <input id="q" type="search" autocomplete="off" placeholder="" aria-label="Search">
         <button class="qclear" id="qclear" type="button" title="Clear search" aria-label="Clear search" hidden>
           <svg class="ic"><use href="#i-x" /></svg>
         </button>
@@ -809,6 +845,11 @@
   <div id="cols" hidden></div>
   <div id="outline" hidden>
     <div class="ol-in">
+      <nav class="focus-crumb" id="focusCrumb" aria-label="Focus hierarchy" hidden></nav>
+      <div class="focus-head" id="focusHead" hidden>
+        <button class="dot" id="focusHeadDot" type="button" aria-label="Toggle focused task complete"></button>
+        <div class="focus-head-title" id="focusHeadTitle"></div>
+      </div>
       <div class="ol-top">
         <button id="olExpand" type="button">Expand all</button>
         <button id="olDone" type="button" hidden></button>
@@ -825,7 +866,7 @@
     <div class="modal">
       <div class="modal-hd">
         <div class="hd-main">
-          <div class="hd-kicker" id="notePath"></div>
+          <div class="hd-kicker" id="notePath" hidden></div>
           <input class="modal-title" id="noteModalTitle" type="text" autocomplete="off" spellcheck="false" aria-label="Goal title">
         </div>
         <button class="peek-close" id="noteClose" type="button" title="Close (Esc)" aria-label="Close">
@@ -861,9 +902,11 @@
         </div>
       </div>
       <div class="modal-ft">
-        <button class="b del" id="noteDelete" type="button" title="Delete this goal">
-          <svg viewBox="0 0 24 24"><use href="#i-trash" /></svg><span>Delete</span></button>
-        <span class="nm-saved">Saves automatically</span>
+        <div class="ft-left">
+          <button class="b" id="noteCancel" type="button">Cancel</button>
+          <button class="b del" id="noteDelete" type="button" title="Delete this goal" aria-label="Delete this goal">
+            <svg viewBox="0 0 24 24"><use href="#i-trash" /></svg><span></span></button>
+        </div>
         <button class="b on" id="noteSave" type="button">Done</button>
       </div>
     </div>
@@ -915,7 +958,6 @@
   <script>
     const KEY = 'index-v1';
     const TKEY = 'index-theme';
-    // one-time copy of data saved under the old names (the old copies stay as a safety copy)
     (function migrateOldNames() {
       try {
         const pairs = [['index-v1', 'drill-v1'], ['index-theme', 'drill-theme'], ['index-ts', 'drill-ts']];
@@ -931,7 +973,8 @@
     const ICON = {
       grip: '<svg class="ic"><use href="#i-grip"/></svg>',
       edit: '<svg class="ic"><use href="#i-edit"/></svg>',
-      chev: '<svg class="ic"><use href="#i-chev"/></svg>'
+      chev: '<svg class="ic"><use href="#i-chev"/></svg>',
+      zoom: '<svg class="ic"><use href="#i-zoom"/></svg>'
     };
     const CONFIG = {
       sync: {
@@ -943,13 +986,13 @@
         delayMs: 600,
         pollMs: 45000
       },
-      autoPlan: true, // open Plan by itself on the first visit of each day
+      autoPlan: true,
       linkLabelMax: 34,
       deleteArmMs: 4000,
-      dragOpenMs: 650 // hold a dragged task on a closed parent for this time to open it
+      dragOpenMs: 650
     };
-    const FOCUS_LIMIT = 7;   // tasks shown at a time in Today
-    const CAL_WIDE = 1000;   // window width that shows seven day columns
+    const FOCUS_LIMIT = 7;
+    const CAL_WIDE = 1000;
     const EASE = 'cubic-bezier(.22,1,.36,1)';
     const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -971,7 +1014,6 @@
       const [y, m, d] = iso.split('-').map(Number);
       return addDays(iso, -((new Date(y, m - 1, d).getDay() + 6) % 7));
     }
-    // returns the date if it is a real calendar date, or an empty string
     function validISO(v) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return '';
       return addDays(v, 0) === v ? v : '';
@@ -1001,7 +1043,6 @@
       monthly: ['month', 'months'],
       yearly: ['year', 'years']
     };
-    // one step forward from a date; monthly and yearly keep the original day where the month allows it
     function addRepeatStep(iso, freq, every, day) {
       const [y, m, d] = iso.split('-').map(Number);
       const n = Math.max(1, every || 1);
@@ -1021,20 +1062,17 @@
       }
       return toISO(dt);
     }
-    // the next date after today
     function nextRepeatDate(n, fromIso) {
       const today = todayISO();
       let next = addRepeatStep(fromIso, n.repeat, n.every, n.repeatDay);
       for (let i = 0; next <= today && i < 4000; i++) next = addRepeatStep(next, n.repeat, n.every, n.repeatDay);
       return next;
     }
-    // move one task to a date; a repeating task remembers its scheduled date, so its rhythm does not shift
     function setNodeDate(n, iso) {
       const old = n.startDate || '';
       if (n.repeat && old && old !== iso && !n.repeatFrom) n.repeatFrom = old;
       if (iso) n.startDate = iso; else delete n.startDate;
     }
-    // finish one round of a repeating task
     function advanceRepeat(n) {
       n.startDate = nextRepeatDate(n, n.repeatFrom || n.startDate || todayISO());
       delete n.repeatFrom;
@@ -1051,7 +1089,6 @@
     }
 
     /* ===== Data ===== */
-    // keep only known fields; this also removes the fields of old versions
     function clean(n) {
       const out = {
         id: String(n.id || uid()),
@@ -1067,7 +1104,7 @@
         if (typeof n.repeatFrom === 'string' && validISO(n.repeatFrom)) out.repeatFrom = n.repeatFrom;
       }
       if (typeof n.startDate === 'string' && validISO(n.startDate)) out.startDate = n.startDate;
-      if (Array.isArray(n.images) && n.images.length) out.images = n.images.map(String); // kept so that no saved data is lost
+      if (Array.isArray(n.images) && n.images.length) out.images = n.images.map(String);
       return out;
     }
     function cleanList(list) {
@@ -1101,11 +1138,12 @@
 
     let first = true;
     const colEls = new Map();
-    const openDone = new Set(); // lists with the Completed section open
+    const openDone = new Set();
     let order = [];
     let query = '';
     let menuCloseTimer = null;
     let editingNode = null;
+    let focusRootId = null; // When set, outline focuses on this task as header with sub-tasks beneath
 
     /* ===== Tree index ===== */
     const byId = new Map(), parentOf = new Map();
@@ -1134,18 +1172,15 @@
     function refreshTree() { indexTree(); info = new WeakMap(); compute(S); }
 
     function setDoneAll(n, v) { n.done = v; n.children.forEach(c => setDoneAll(c, v)); }
-    // an open task cannot stay inside a completed parent: "Remove completed" would delete it
     function reopen(n) { for (let p = n; p && p !== S; p = parentOf.get(p.id)) p.done = false; }
-    // move a task into any list; "at" is the position in that list without the task
     function moveTask(n, parent, at) {
       takeOut(parentOf.get(n.id) || S, n);
       parent.children.splice(at, 0, n);
       if (!n.done) reopen(parent);
     }
-    // tick or untick a task; true = the task is now completed
     function tick(n) {
       if (isDone(n)) { reopen(n); return false; }
-      if (n.repeat) { // a repeating task moves to its next date
+      if (n.repeat) {
         advanceRepeat(n);
         n.children.forEach(c => setDoneAll(c, false));
         toastUndo((n.text || 'Task') + ': next on ' + formatStartDate(n.startDate));
@@ -1178,13 +1213,13 @@
       const entry = undoStack.pop();
       if (!entry) return false;
       S.children = JSON.parse(entry.snapshot);
-      olRows.forEach(row => { row._ed = false; }); // the next typing starts a new undo step
+      olRows.forEach(row => { row._ed = false; });
       render();
       toast('Undid ' + entry.label);
       return true;
     }
 
-    /* ===== Views: All (outline), Today (focus) and Calendar ===== */
+    /* ===== Views ===== */
     const FKEY = 'index-focus';
     const PLAN_DAY = 'index-plan-day';
     const PLAN_IDS = 'index-plan-ids';
@@ -1194,7 +1229,7 @@
     let calDay = todayISO();
     let calNoDate = false;
     let calData = null;
-    const focusBtn = $('focusBtn'), tabAll = $('tabAll'), tabCal = $('tabCal'), tabSearch = $('tabSearch');
+    const focusBtn = $('focusBtn'), tabAll = $('tabAll'), tabCal = $('tabCal');
     const calWide = () => window.innerWidth >= CAL_WIDE;
     const inAll = () => !focusMode && !calMode;
     function syncViewUI() {
@@ -1216,8 +1251,11 @@
       render();
     }
     tabAll.onclick = () => {
-      if (inAll()) olHost.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
-      else setView('all');
+      if (inAll()) {
+        focusRootId = null;
+        olHost.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+        render();
+      } else setView('all');
     };
     focusBtn.onclick = () => setView('today');
     tabCal.onclick = () => {
@@ -1243,14 +1281,24 @@
     /* ===== Outline ===== */
     const OPEN_KEY = 'index-open', SHOW_DONE_KEY = 'index-show-done';
     const olHost = $('outline'), olList = $('olList'), olBar = $('olBar'),
-      olExpand = $('olExpand'), olDoneBtn = $('olDone'), olClear = $('olClear');
+      olExpand = $('olExpand'), olDoneBtn = $('olDone'), olClear = $('olClear'),
+      focusCrumb = $('focusCrumb'), focusHead = $('focusHead'),
+      focusHeadDot = $('focusHeadDot'), focusHeadTitle = $('focusHeadTitle');
     const olOpen = new Set((() => { try { return JSON.parse(ls.get(OPEN_KEY)) || []; } catch (e) { return []; } })());
     let showDone = ls.get(SHOW_DONE_KEY) === '1';
     const saveOpen = () => ls.set(OPEN_KEY, JSON.stringify([...olOpen]));
-    const olRows = new Map();   // id -> row element
-    const olFresh = new Set();  // tasks made here; removed if you leave them empty
-    let olFlat = [];            // visible tasks, top to bottom: { n, p, d }
+    const olRows = new Map();
+    const olFresh = new Set();
+    let olFlat = [];
     let olSel = null, olWant = null, olMoving = false, olStruct = false, lastType = 0;
+
+    function focusOnTask(id) {
+      if (id && !byId.has(id)) return;
+      focusRootId = id || null;
+      setViewState('all');
+      olHost.scrollTop = 0;
+      render();
+    }
 
     const olAt = id => olFlat.findIndex(e => e.n.id === id);
     function olStep(label) { pushUndo(label); olStruct = true; }
@@ -1284,7 +1332,6 @@
       row._ta.setSelectionRange(p, p);
       showRow(row);
     }
-    // @tomorrow, @fri, @2027-01-15, @daily, @weekly ... in the text set the date or the repeat
     function commitTokens(n) {
       let date = '', rep = '';
       const rest = (n.text || '').replace(/(^|\s)@(\S+)/g, (m, s, w) => {
@@ -1304,7 +1351,6 @@
       return true;
     }
 
-    // Tab: under the task above. Shift+Tab: one level out.
     function indentTask(e) {
       const prev = olFlat.slice(0, olAt(e.n.id)).filter(x => x.p === e.p).pop();
       if (!prev) return;
@@ -1314,7 +1360,8 @@
       render();
     }
     function outdentTask(e) {
-      if (e.p === S) return;
+      const root = focusRootId ? byId.get(focusRootId) : null;
+      if (e.p === S || (root && e.p === root)) return;
       const gp = parentOf.get(e.p.id) || S;
       olStep('move');
       moveTask(e.n, gp, gp.children.indexOf(e.p) + 1);
@@ -1341,6 +1388,7 @@
       const nb = olFlat[olAt(e.n.id) - 1] || neighbourOf(e);
       olStep('delete');
       takeOut(e.p, e.n);
+      if (focusRootId === e.n.id) focusRootId = null;
       if (nb) olWant = { id: nb.n.id };
       render();
       if (!quiet) toastUndo('Deleted "' + (e.n.text || 'task') + '"');
@@ -1363,12 +1411,12 @@
       const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, i = olAt(e.n.id);
       const kidsShown = !!olFlat[i + 1] && olFlat[i + 1].p === e.n;
       const sibs = olFlat.filter(x => x.p === e.p);
-      // Enter on an empty last task moves it out one level
-      if (!v.trim() && !kidsShown && e.p !== S && sibs[sibs.length - 1] === e) { outdentTask(e); return; }
+      const root = focusRootId ? byId.get(focusRootId) : null;
+      if (!v.trim() && !kidsShown && e.p !== S && e.p !== root && sibs[sibs.length - 1] === e) { outdentTask(e); return; }
       olStep('add');
       const idx = e.p.children.indexOf(e.n);
       let nn;
-      if (v && b === 0) { // cursor at the start: new line above
+      if (v && b === 0) {
         nn = newNode('');
         e.p.children.splice(idx, 0, nn);
       } else {
@@ -1381,9 +1429,12 @@
       render();
     }
     function addGoal() {
+      const root = focusRootId ? byId.get(focusRootId) : null;
+      const targetParent = root || S;
       olStep('add');
       const n = newNode('');
-      S.children.push(n);
+      targetParent.children.push(n);
+      if (root) { olOpen.add(root.id); saveOpen(); }
       olWant = { id: n.id };
       render();
     }
@@ -1397,22 +1448,25 @@
     function makeOutlineRow() {
       const row = mk('div', 'ol-row');
       const grip = mkBtn('ol-grip', ICON.grip, 'Drag to move');
-      grip.tabIndex = -1; // with the keyboard: Tab, Shift + Tab and Alt + arrow keys move a task
+      grip.tabIndex = -1;
       const ar = mkBtn('ol-ar', ICON.chev, 'Expand or collapse');
       const dot = mkBtn('dot', '', 'Mark complete');
       const main = mk('div', 'ol-main'), wrap = mk('div', 'ol-t'), meta = mk('div', 'ol-meta');
       const ta = document.createElement('textarea');
       ta.rows = 1; ta.spellcheck = false; ta.setAttribute('aria-label', 'Task');
-      const num = mk('span', 'ol-n'), more = mkBtn('ol-more', ICON.edit, 'Details (Shift + Enter)');
+      const num = mk('span', 'ol-n'),
+        zoom = mkBtn('ol-zoom', ICON.zoom, 'Focus on task'),
+        more = mkBtn('ol-more', ICON.edit, 'Details (Shift + Enter)');
       wrap.append(ta); main.append(wrap, meta);
-      row.append(grip, ar, dot, main, num, more);
-      Object.assign(row, { _ar: ar, _dot: dot, _wrap: wrap, _ta: ta, _meta: meta, _num: num, _ed: false });
+      row.append(grip, ar, dot, main, num, zoom, more);
+      Object.assign(row, { _ar: ar, _dot: dot, _wrap: wrap, _ta: ta, _meta: meta, _num: num, _zoom: zoom, _ed: false });
       ta._row = row;
       const me = () => olFlat[olAt(row.dataset.id)];
 
       grip.addEventListener('pointerdown', e => pressGrip(e, row, grip));
       ar.onclick = () => setTaskOpen(row._n, !olOpen.has(row._n.id));
       dot.onclick = () => { const e = me(); if (e) toggleTask(e); };
+      zoom.onclick = () => focusOnTask(row._n.id);
       more.onclick = () => openDetails(row._n);
       meta.onclick = () => openDetails(row._n);
       main.onclick = e => { if (e.target === main) focusRow(row.dataset.id); };
@@ -1444,14 +1498,12 @@
           if (changed || (olFresh.has(n.id) && !n.text.trim())) render();
         }, 0);
       });
-      // some phone keyboards send Enter only this way
       ta.addEventListener('beforeinput', e => {
         if (e.inputType !== 'insertLineBreak' && e.inputType !== 'insertParagraph') return;
         e.preventDefault();
         const it = me();
         if (it) enterTask(it, ta);
       });
-      // many lines become many tasks
       ta.addEventListener('paste', e => {
         const txt = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
         if (!/\n/.test(txt.trim())) return;
@@ -1539,12 +1591,50 @@
       }
     }
 
+    function paintFocusHeader() {
+      const root = focusRootId ? byId.get(focusRootId) : null;
+      if (!root) {
+        focusRootId = null;
+        focusCrumb.hidden = true;
+        focusHead.hidden = true;
+        return;
+      }
+      focusCrumb.hidden = false;
+      focusCrumb.replaceChildren();
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button'; allBtn.textContent = 'All';
+      allBtn.onclick = () => focusOnTask(null);
+      focusCrumb.append(allBtn);
+
+      const chain = ancestorsOf(root).reverse();
+      chain.forEach(anc => {
+        const sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = '›';
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = anc.text || 'Goal';
+        btn.onclick = () => focusOnTask(anc.id);
+        focusCrumb.append(sep, btn);
+      });
+      const sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = '›';
+      const cur = document.createElement('span'); cur.textContent = root.text || 'Task';
+      focusCrumb.append(sep, cur);
+
+      focusHead.hidden = false;
+      const done = isDone(root);
+      focusHeadDot.classList.toggle('done', done);
+      focusHeadDot.setAttribute('aria-pressed', String(done));
+      focusHeadDot.onclick = () => { pushUndo('toggle'); tick(root); render(); };
+      focusHeadTitle.classList.toggle('done', done);
+      focusHeadTitle.textContent = root.text || 'Task';
+    }
+
     function doneRoots() {
+      const root = focusRootId ? byId.get(focusRootId) : S;
       const out = [];
-      (function walk(p) { p.children.forEach(c => { if (isDone(c)) out.push({ n: c, parent: p }); else walk(c); }); })(S);
+      (function walk(p) { p.children.forEach(c => { if (isDone(c)) out.push({ n: c, parent: p }); else walk(c); }); })(root || S);
       return out;
     }
     function drawOutline() {
+      paintFocusHeader();
+      const root = focusRootId ? byId.get(focusRootId) : S;
       const act = document.activeElement, actRow = act && act._row, w = olWant;
       olWant = null;
       const keep = w || (actRow ? { id: actRow.dataset.id, a: act.selectionStart, b: act.selectionEnd } : null);
@@ -1556,8 +1646,8 @@
           olFlat.push({ n: c, p, d });
           if (query || olOpen.has(c.id)) walk(c, d + 1);
         }
-      })(S, 0);
-      olMoving = true; // moving a row in the page must not count as leaving it
+      })(root || S, 0);
+      olMoving = true;
       const ids = new Set(olFlat.map(e => e.n.id));
       for (const [id, row] of olRows) if (!ids.has(id)) { row.remove(); olRows.delete(id); }
       olFlat.forEach((e, i) => {
@@ -1579,21 +1669,26 @@
       olDoneBtn.hidden = !dn.length;
       olDoneBtn.textContent = (showDone ? 'Hide' : 'Show') + ' completed (' + dn.length + ')';
       olClear.hidden = !showDone || !dn.length;
-      const parents = [...byId.values()].filter(n => n.children.length);
+      const scopeNodes = root === S ? [...byId.values()] : (function collect(n, out) {
+        for (const c of n.children) { out.push(c); collect(c, out); }
+        return out;
+      })(root, []);
+      const parents = scopeNodes.filter(n => n.children.length);
       olExpand.hidden = !parents.length;
       olExpand.textContent = parents.every(n => olOpen.has(n.id)) ? 'Collapse all' : 'Expand all';
       if (olDrag && olDrag.live) syncDrag();
     }
     olExpand.onclick = () => {
-      const parents = [...byId.values()].filter(n => n.children.length);
-      if (parents.every(n => olOpen.has(n.id))) olOpen.clear(); else parents.forEach(n => olOpen.add(n.id));
+      const root = focusRootId ? byId.get(focusRootId) : S;
+      const parents = [...byId.values()].filter(n => n.children.length && (root === S || ancestorsOf(n).includes(root)));
+      if (parents.every(n => olOpen.has(n.id))) parents.forEach(n => olOpen.delete(n.id));
+      else parents.forEach(n => olOpen.add(n.id));
       saveOpen(); render();
     };
     olDoneBtn.onclick = () => { showDone = !showDone; ls.set(SHOW_DONE_KEY, showDone ? '1' : '0'); render(); };
     olClear.onclick = () => clearDone(doneRoots());
     $('olAdd').onclick = addGoal;
 
-    // remove tasks that you made here and left empty
     function pruneEmpty() {
       const a = document.activeElement;
       const skip = new Set([olWant && olWant.id, editingNode && editingNode.id, olDrag && olDrag.id,
@@ -1606,8 +1701,8 @@
       }
       if (hit) indexTree();
     }
-    // Today or Calendar -> open every parent, then show the task in its list
     function revealTask(n) {
+      focusRootId = null;
       setViewState('all');
       refreshTree();
       const up = ancestorsOf(n);
@@ -1626,10 +1721,8 @@
       flashRow(row);
     }
 
-    /* ===== Drag and drop in the outline =====
-    - Up and down selects the position. Left and right selects the level.
-    - The task keeps its sub-tasks. It cannot go into its own sub-tasks. */
-    let olDrag = null; // { id, depth, pid, x0, y0, x, y, live, list, indent, base, raf, overId, overAt }
+    /* ===== Drag and drop in the outline ===== */
+    let olDrag = null;
     const dropLine = mk('div', 'drop-line'), dragTag = mk('div', 'drag-tag');
     dropLine.hidden = dragTag.hidden = true;
     document.body.append(dropLine, dragTag);
@@ -1658,7 +1751,6 @@
       syncDrag();
       dragFrame();
     }
-    // mark the moving rows and list the rows that can receive the task
     function syncDrag() {
       const g = olDrag, i = olAt(g.id);
       olList.querySelectorAll('.drag').forEach(el => el.classList.remove('drag'));
@@ -1669,7 +1761,6 @@
       g.list = [...olFlat.slice(0, i), ...olFlat.slice(j)];
     }
     const rowBox = e => olRows.get(e.n.id).getBoundingClientRect();
-    // the place under the pointer: { parent, before, after, depth, y }
     function dropSpot(g) {
       const list = g.list;
       if (!list.length) return null;
@@ -1679,16 +1770,17 @@
         if (r.top + r.height / 2 < g.y) lo = mid + 1; else hi = mid;
       }
       const above = list[lo - 1], below = list[lo];
+      const fallbackParent = (focusRootId && byId.get(focusRootId)) || S;
       const min = below ? below.d : 0, max = above ? above.d + 1 : 0;
       const depth = Math.max(min, Math.min(max, g.depth + Math.round((g.x - g.x0) / g.indent)));
       const y = above ? rowBox(above).bottom : rowBox(below).top;
-      if (!above) return { parent: S, before: below.n, after: null, depth, y };
-      if (depth > above.d) { // first in an open list, or last in a closed or empty one
+      if (!above) return { parent: fallbackParent, before: below.n, after: null, depth, y };
+      if (depth > above.d) {
         return { parent: above.n, before: below && below.p === above.n ? below.n : null, after: null, depth, y };
       }
       let a = above.n;
       for (let d = above.d; d > depth; d--) a = parentOf.get(a.id);
-      return { parent: parentOf.get(a.id), before: null, after: a, depth, y };
+      return { parent: parentOf.get(a.id) || fallbackParent, before: null, after: a, depth, y };
     }
     function dragFrame() {
       const g = olDrag;
@@ -1698,7 +1790,6 @@
       if (up > 0) olHost.scrollTop -= Math.min(18, Math.ceil(up / 5));
       else if (down > 0) olHost.scrollTop += Math.min(18, Math.ceil(down / 5));
 
-      // hold on a closed parent to open it
       const over = g.list.find(e => { const r = rowBox(e); return g.y >= r.top && g.y < r.bottom; });
       const closed = over && !query && !olOpen.has(over.n.id) && over.n.children.some(c => showDone || !isDone(c));
       if (!closed) g.overId = null;
@@ -1741,7 +1832,7 @@
       if (!n || !from || !to) return;
       const rest = to.children.filter(c => c !== n);
       const at = spot.before ? rest.indexOf(spot.before) : spot.after ? rest.indexOf(spot.after) + 1 : rest.length;
-      if (to === from && from.children.indexOf(n) === at) return; // same place
+      if (to === from && from.children.indexOf(n) === at) return;
       olStep('move');
       moveTask(n, to, at);
       if (to !== S) { olOpen.add(to.id); saveOpen(); }
@@ -1766,16 +1857,16 @@
     addEventListener('blur', () => endDrag(false));
     addEventListener('keydown', e => {
       if (!olDrag) return;
-      e.preventDefault(); e.stopPropagation(); // no other key works during a drag
+      e.preventDefault(); e.stopPropagation();
       if (e.key === 'Escape') endDrag(false);
     }, true);
 
-    // phone: buttons above the keyboard
     const barSvg = inner => '<svg class="ic" viewBox="0 0 24 24">' + inner + '</svg>';
     [['Move out', '<polyline points="7 8 3 12 7 16"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="18" x2="11" y2="18"/>', outdentTask],
     ['Move in', '<polyline points="3 8 7 12 3 16"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="18" x2="11" y2="18"/>', indentTask],
     ['Move up', '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>', e => shiftTask(e, -1)],
     ['Move down', '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>', e => shiftTask(e, 1)],
+    ['Focus', '<circle cx="12" cy="12" r="3"/><path d="M3 12h3M18 12h3M12 3v3M12 18v3"/>', e => focusOnTask(e.n.id)],
     ['Details', '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', e => openDetails(e.n)]
     ].forEach(([label, path, f]) => {
       const b = mkBtn('', barSvg(path), label);
@@ -1797,11 +1888,11 @@
     }
     if (window.visualViewport) ['resize', 'scroll'].forEach(ev => visualViewport.addEventListener(ev, placeBar));
 
-    /* ===== Plan: sort each task, one at a time ===== */
+    /* ===== Plan ===== */
     const planModal = $('planModal'), planCard = $('planCard'), planActs = $('planActs'),
       planBar = $('planBar'), planStepEl = $('planStep'), planBack = $('planBack'),
       planNext = $('planNext'), planNextTxt = $('planNextTxt');
-    let plan = null; // { queue: [ids], i, mode, busy, finished, counts, hist }
+    let plan = null;
     let planCloseTimer = null, planOpenedAt = 0;
     const PSVG = {
       today: '<polyline points="12 5 12 19"></polyline><polyline points="19 12 12 19 5 12"></polyline>',
@@ -1825,7 +1916,6 @@
       { a: 'later', days: 7, label: 'Next week', c: 'var(--c-later)', icon: 'w1' },
       { a: 'later', days: 14, label: 'In 2 weeks', c: 'var(--c-later)', icon: 'w2' }
     ];
-    // tasks already set to Today in a plan on this day
     function plannedIds() {
       try {
         const o = JSON.parse(ls.get(PLAN_IDS));
@@ -1848,7 +1938,6 @@
       const n = id && byId.get(id);
       return n && !isDone(n) && !n.children.length ? n : null;
     }
-    // skip tasks that were removed or finished elsewhere
     function planCurrent() {
       while (plan.i < plan.queue.length && !planNodeAt(plan.i)) plan.i++;
       return planNodeAt(plan.i);
@@ -1890,12 +1979,12 @@
       planBack.lastElementChild.textContent = plan.mode === 'later' ? 'Back' : 'Undo';
       if (plan.finished) planStepEl.textContent = '';
       else planStepEl.textContent = plan.mode === 'later' ? 'When?' : pos + ' of ' + total;
-      planModal.focus({ preventScroll: true }); // the old buttons are gone; keep the keys active
+      planModal.focus({ preventScroll: true });
     }
     function planPaint() {
       const n = planCurrent();
       const title = $('planTitle'), meta = $('planMeta'), ctx = $('planCtx');
-      if (!n && plan.queue.length) { // the last choice opens Today
+      if (!n && plan.queue.length) {
         const c = plan.counts, parts = [];
         if (c.today) parts.push(c.today + ' for today');
         if (c.later) parts.push(c.later + ' later');
@@ -1905,7 +1994,7 @@
         return;
       }
       meta.replaceChildren(); ctx.textContent = '';
-      if (!n) { // nothing to plan
+      if (!n) {
         plan.finished = true;
         planCard.classList.add('fin');
         title.textContent = 'Nothing to plan';
@@ -1938,7 +2027,6 @@
       planNextTxt.textContent = up ? (up.text || 'Task') : '';
       planSetMode('main');
     }
-    // slide the card out, change it, slide the next one in
     function planSwap(dx, dy, change) {
       if (RM) { change(); return; }
       plan.busy = true;
@@ -1960,30 +2048,20 @@
       const n = planCurrent();
       if (!n) return;
       pushUndo('plan');
-      if (action === 'today') {
-        setNodeDate(n, todayISO());
-        markPlanned(n.id, true);
-      } else if (action === 'later') {
-        setNodeDate(n, isoPlusDays(days || 1));
-      } else if (action === 'done') {
-        if (n.repeat) advanceRepeat(n); else n.done = true;
-      } else if (action === 'del') {
-        takeOut(parentOf.get(n.id), n);
-      }
+      if (action === 'today') { setNodeDate(n, todayISO()); markPlanned(n.id, true); }
+      else if (action === 'later') { setNodeDate(n, isoPlusDays(days || 1)); }
+      else if (action === 'done') { if (n.repeat) advanceRepeat(n); else n.done = true; }
+      else if (action === 'del') { takeOut(parentOf.get(n.id), n); }
       plan.counts[action]++;
       plan.hist.push({ i: plan.i, action, id: n.id });
       const dir = { today: [0, 40], later: [70, 0], done: [0, -30], del: [-70, 0] }[action];
-      planSwap(dir[0], dir[1], () => {
-        plan.i++;
-        render();
-        planPaint();
-      });
+      planSwap(dir[0], dir[1], () => { plan.i++; render(); planPaint(); });
     }
     function planUndo() {
       if (!plan || plan.busy) return;
       if (plan.mode === 'later') { planSetMode('main'); return; }
       if (!plan.hist.length) return;
-      if (!undo()) { plan.hist = []; planPaintStep(); return; } // older steps are no longer stored
+      if (!undo()) { plan.hist = []; planPaintStep(); return; }
       hideToastNow();
       const h = plan.hist.pop();
       if (h.action === 'today') markPlanned(h.id, false);
@@ -2020,7 +2098,6 @@
       }
       if (msg) toastUndo(msg);
     }
-    // first visit of the day: open Plan if a task is overdue or has no date
     function maybeAutoPlan() {
       if (!CONFIG.autoPlan || document.hidden || query || olDrag || dragState) return;
       if (!planModal.hidden || !noteModal.hidden || editingNode) return;
@@ -2073,10 +2150,11 @@
     const noteModalTitle = $('noteModalTitle'), noteArea = $('noteArea'), notePath = $('notePath'),
       noteLinks = $('noteLinks'), noteCount = $('noteCount'), noteQuick = $('noteQuick'),
       noteDelete = $('noteDelete'), noteDeleteTxt = noteDelete.lastElementChild,
+      noteCancel = $('noteCancel'),
       startDateInput = $('startDateInput'), dateHint = $('dateHint'), dateChips = $('dateChips'),
       repChips = $('repChips'), recHint = $('recHint'), recEvery = $('recEvery'), recCount = $('recCount'), recUnit = $('recUnit');
-    let nmRepeat = '';  // '' or one of REPEAT_KINDS
-    let nmTimer = null, nmUndo = false, nmDownOn = null;
+    let nmRepeat = '';
+    let nmTimer = null, nmUndo = false, nmDownOn = null, nmSnapshot = null;
     let modalCloseTimer = null, modalOpenedAt = 0, delArmTimer = null;
 
     const DATE_CHIPS = [
@@ -2092,7 +2170,7 @@
     function setModalRepeat(freq, every) {
       nmRepeat = freq;
       recCount.value = String(every || 1);
-      if (freq && !validISO(startDateInput.value)) startDateInput.value = todayISO(); // a repeat needs a start date
+      if (freq && !validISO(startDateInput.value)) startDateInput.value = todayISO();
     }
     DATE_CHIPS.forEach(([label, f]) => {
       const b = mkBtn('chip', label); b._v = f;
@@ -2105,7 +2183,6 @@
       repChips.append(b);
     });
 
-    // "friday", "in 3 weeks", "25 dec", "every 2 weeks", "every monday"
     function parseWhen(raw) {
       const s = raw.toLowerCase().trim().replace(/\s+/g, ' ');
       const today = todayISO();
@@ -2151,7 +2228,6 @@
       refreshModal();
     });
 
-    // keeps the chips and hints in step with the fields, then saves after a short pause
     function refreshModal() {
       const iso = validISO(startDateInput.value);
       const n = Math.max(1, Math.floor(Number(recCount.value) || 1));
@@ -2172,7 +2248,6 @@
       noteLinks.replaceChildren(...[...new Set((text.match(URL_RE) || []).map(u => splitLink(u)))].map(makeLink));
       if (editingNode && !noteModal.hidden) { clearTimeout(nmTimer); nmTimer = setTimeout(applyModal, 500); }
     }
-    // write the pop-up fields to the task
     function applyModal() {
       clearTimeout(nmTimer);
       if (!editingNode) return;
@@ -2187,7 +2262,7 @@
       if (!nmUndo) { olStep('update task'); nmUndo = true; }
       n.text = text; n.desc = desc;
       if (timing) {
-        delete n.repeatFrom; // a new date or rhythm set here is the new schedule
+        delete n.repeatFrom;
         if (rep) {
           if (!oldRep || start !== oldStart) n.repeatDay = Number(start.slice(8));
           n.repeat = rep; n.every = ev; n.done = false;
@@ -2200,17 +2275,39 @@
       clearTimeout(delArmTimer);
       noteDelete.classList.remove('armed');
       noteDelete.title = 'Delete this goal';
-      noteDeleteTxt.textContent = 'Delete';
+      noteDeleteTxt.textContent = '';
+    }
+    function renderModalParentTrail(node) {
+      const chain = ancestorsOf(node).reverse();
+      if (!chain.length) { notePath.hidden = true; notePath.replaceChildren(); return; }
+      notePath.hidden = false;
+      notePath.replaceChildren();
+      chain.forEach((anc, idx) => {
+        if (idx > 0) {
+          const sep = document.createElement('span'); sep.textContent = '›';
+          notePath.append(sep);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'parent-link';
+        btn.textContent = anc.text || 'Goal';
+        btn.title = 'Go to ' + (anc.text || 'parent');
+        btn.onclick = () => {
+          closeNoteModal(true);
+          focusOnTask(anc.id);
+        };
+        notePath.append(btn);
+      });
     }
     function openNoteModal(node) {
       clearTimeout(modalCloseTimer);
       disarmDelete();
       indexTree();
       nmUndo = false;
+      nmSnapshot = JSON.stringify(S.children);
       noteModal.hidden = true;
       noteModal.classList.remove('closing');
       editingNode = node;
-      notePath.textContent = pathText(node) || 'Top level';
+      renderModalParentTrail(node);
       noteModalTitle.value = node.text || '';
       noteArea.value = node.desc || '';
       startDateInput.value = node.startDate || '';
@@ -2226,37 +2323,43 @@
     function closeNoteModal(keep) {
       disarmDelete();
       clearTimeout(nmTimer);
+      if (!keep && nmSnapshot && nmUndo) {
+        S.children = JSON.parse(nmSnapshot);
+        undoStack.pop();
+      }
+      nmSnapshot = null;
       if (editingNode && keep) {
         applyModal();
         if (nmUndo) commitTokens(editingNode);
         if (inAll() && !isTouch) olWant = { id: editingNode.id };
       }
       editingNode = null;
-      if (keep) render();
+      render();
       clearTimeout(modalCloseTimer);
       if (noteModal.hidden) return;
       if (RM) { noteModal.hidden = true; return; }
       noteModal.classList.add('closing');
       modalCloseTimer = setTimeout(() => { noteModal.hidden = true; noteModal.classList.remove('closing'); }, 140);
     }
-    // the first tap arms the button, the second tap deletes
     noteDelete.onclick = () => {
       if (!editingNode) return;
       const node = byId.get(editingNode.id) || editingNode;
       if (!noteDelete.classList.contains('armed')) {
         const k = countAll(node);
         noteDelete.classList.add('armed');
-        noteDeleteTxt.textContent = k ? 'Confirm (+' + k + ')' : 'Confirm';
+        noteDeleteTxt.textContent = k ? '+' + k : 'Confirm';
         noteDelete.title = k ? 'Tap again to delete this goal and ' + k + ' sub-goal' + (k > 1 ? 's' : '') : 'Tap again to delete';
         clearTimeout(delArmTimer);
         delArmTimer = setTimeout(disarmDelete, CONFIG.deleteArmMs);
         return;
       }
       const parent = parentOf.get(node.id);
+      nmSnapshot = null;
       closeNoteModal(false);
       if (!parent) return;
       olStep('delete');
       takeOut(parent, node);
+      if (focusRootId === node.id) focusRootId = null;
       render();
       toastUndo('Deleted "' + (node.text || 'goal') + '"');
     };
@@ -2268,8 +2371,8 @@
     }
     $('recMinus').onclick = () => stepRepeat(-1);
     $('recPlus').onclick = () => stepRepeat(1);
+    noteCancel.onclick = () => closeNoteModal(false);
     $('noteClose').onclick = $('noteSave').onclick = () => closeNoteModal(true);
-    // close only if the press also started outside, so a text selection does not close it
     noteModal.addEventListener('pointerdown', e => { nmDownOn = e.target; });
     noteModal.onclick = e => {
       if (e.target === noteModal && nmDownOn === noteModal && Date.now() - modalOpenedAt > 450) closeNoteModal(true);
@@ -2280,7 +2383,6 @@
       if (e.key === 'Escape' || ((e.metaKey || e.ctrlKey) && e.key === 'Enter')) { e.preventDefault(); closeNoteModal(true); }
       else if (e.key === 'Enter' && e.target === noteModalTitle) { e.preventDefault(); noteArea.focus(); }
     });
-    // Enter continues a list in the notes; Enter on an empty list line ends it
     noteArea.addEventListener('keydown', e => {
       if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.metaKey || e.isComposing) return;
       const p = noteArea.selectionStart;
@@ -2294,7 +2396,6 @@
     });
 
     /* ===== Search ===== */
-    // on a phone the search box stays open while it has text
     function closeMobileSearch() { if (!qInp.value.trim()) findBox.classList.remove('open'); }
     function focusSearch() {
       setMenuOpen(false);
@@ -2307,20 +2408,21 @@
       qInp.value = '';
       qClear.hidden = true;
       findBtn.classList.remove('on');
-      tabSearch.classList.remove('on');
       render();
     }
-    findBtn.onclick = () => focusSearch();
-    tabSearch.onclick = () => {
-      if (findBox.classList.contains('open') && !qInp.value.trim()) { closeMobileSearch(); qInp.blur(); return; }
+    findBtn.onclick = () => {
+      if (isMobile() && findBox.classList.contains('open') && !qInp.value.trim()) {
+        closeMobileSearch();
+        qInp.blur();
+        return;
+      }
       focusSearch();
     };
-    qClear.onclick = () => { clearSearch(); qInp.focus(); };
+    qClear.onclick = () => { clearSearch(); if (isMobile()) closeMobileSearch(); else qInp.focus(); };
     qInp.oninput = () => {
       query = qInp.value.trim().toLowerCase();
       qClear.hidden = !qInp.value;
       findBtn.classList.toggle('on', !!query);
-      tabSearch.classList.toggle('on', !!query);
       render();
     };
     qInp.onkeydown = e => {
@@ -2330,17 +2432,15 @@
     };
     document.addEventListener('click', e => {
       if (!menu.hidden && !e.target.closest('.tools')) setMenuOpen(false);
-      if (isMobile() && findBox.classList.contains('open') && !e.target.closest('#findBox, #tabSearch')) closeMobileSearch();
+      if (isMobile() && findBox.classList.contains('open') && !e.target.closest('#findBox')) closeMobileSearch();
     });
 
     /* ===== Links in notes ===== */
     const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<]+/gi;
-    // remove the punctuation that follows an address
     function splitLink(raw) {
       let href = raw, tail = '';
       const m = href.match(/[.,;:!?)\]}'"]+$/);
       if (m) { tail = m[0]; href = href.slice(0, href.length - tail.length); }
-      // keep a closing bracket that belongs to the address, like a Wikipedia link
       while (tail[0] === ')' && href.split('(').length > href.split(')').length) { href += ')'; tail = tail.slice(1); }
       return href;
     }
@@ -2365,7 +2465,6 @@
       const label = document.createElement('span');
       label.textContent = linkLabel(full);
       a.append(svg, label);
-      // a click opens the link; it never selects the row or opens the details
       ['click', 'mousedown', 'dblclick'].forEach(ev => a.addEventListener(ev, e => e.stopPropagation()));
       a.addEventListener('dragstart', e => e.preventDefault());
       return a;
@@ -2385,7 +2484,6 @@
     }
 
     /* ===== Today ===== */
-    // every last-level task for today: due, overdue or without a date (postponed tasks stay hidden)
     function focusCollect(useQuery) {
       const act = [], dn = [];
       const today = todayISO();
@@ -2394,11 +2492,10 @@
           if (c.children.length) { walk(c); continue; }
           if (useQuery && query && !matchesQuery(c)) continue;
           if (isDone(c)) { dn.push({ n: c, parent: node }); continue; }
-          if (c.startDate && c.startDate > today) continue; // postponed: comes back on its start date
+          if (c.startDate && c.startDate > today) continue;
           act.push({ n: c, parent: node });
         }
       })(S);
-      // 0 = due today or overdue, 1 = no date
       const bucket = it => it.n.startDate ? 0 : 1;
       const sorted = act.map((it, i) => ({ it, i, b: bucket(it) })).sort((x, y) =>
         x.b - y.b ||
@@ -2407,14 +2504,13 @@
       const all = sorted.map((x, k) => ({ ...x.it, dividerBefore: k > 0 && x.b !== sorted[k - 1].b }));
       return { all, dn };
     }
-    // one list with every task for today (7 at a time)
     function focusSpecs() {
       const { all, dn } = focusCollect(true);
       const items = all.slice(0, FOCUS_LIMIT);
       return [{ key: 'focus', add: S, addTop: true, items, done: dn, more: all.length - items.length, placeholder: '+Add' }];
     }
 
-    /* ===== Calendar: one week at a time ===== */
+    /* ===== Calendar ===== */
     function calCollect() {
       const today = todayISO(), end = addDays(calWeek, 6);
       const current = today >= calWeek && today <= end;
@@ -2431,7 +2527,7 @@
             else {
               if (current && d < today) overdue.push(it);
               else if (days.has(d)) days.get(d).push(it);
-              if (c.repeat) { // faded copies on the future dates of a repeating task
+              if (c.repeat) {
                 let x = addRepeatStep(c.repeatFrom || d, c.repeat, c.every, c.repeatDay);
                 for (let i = 0; x <= end && i < 4000; i++) {
                   if (x > today && x > d && days.has(x)) days.get(x).push({ ...it, ghost: true, key: c.id + '@' + x });
@@ -2467,7 +2563,7 @@
       const items = [];
       if (cd.overdue.length) items.push({ head: 'Overdue', cls: 'late' }, ...cd.overdue);
       for (const [iso, list] of cd.days) {
-        if (cd.current && iso < cd.today) continue; // open tasks from these days are under Overdue
+        if (cd.current && iso < cd.today) continue;
         items.push({ head: dayLabel(iso, cd.today), cls: iso === cd.today ? 'today' : '', iso }, ...list);
       }
       return [{ key: 'agenda', add: S, addTop: true, agenda: true, addDate: calDay,
@@ -2527,7 +2623,6 @@
     $('calNow').onclick = () => { calWeek = mondayOf(todayISO()); calDay = todayISO(); render(); };
     $('calNone').onclick = () => { calNoDate = !calNoDate; render(); };
 
-    // phone: swipe left or right to change the week
     function bindSwipe(el) {
       let swipe = null;
       el.addEventListener('touchstart', e => {
@@ -2590,14 +2685,12 @@
         render();
         if (nowDone) toastUndo('Done: "' + (n.text || 'task') + '"');
       };
-      // Today: show the task in its list. Calendar and completed tasks: open the details.
       li.onclick = () => {
-        if (li._lp) { li._lp = false; return; } // a long press already opened the details
+        if (li._lp) { li._lp = false; return; }
         if (focusMode && !isDone(li._it.n)) revealTask(li._it.n);
         else openNoteModal(li._it.n);
       };
 
-      // phone: press and hold a task to open its details
       let lpT = null, lpX = 0, lpY = 0;
       li.addEventListener('touchstart', e => {
         if (!isMobile() || e.touches.length !== 1 || e.target.closest('.dot, .ac, a')) return;
@@ -2624,7 +2717,7 @@
         try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', li._it.n.id); } catch (err) {}
       });
       li.addEventListener('dragover', e => {
-        if (calMode) return; // the day column handles it
+        if (calMode) return;
         if (!dragState || !canDropOn(dragState.n, li._it.n)) return;
         e.preventDefault();
         const rect = li.getBoundingClientRect();
@@ -2673,7 +2766,6 @@
       li._rec.hidden = !rep;
       li._recNum.textContent = rep;
 
-      // Today and Calendar already tell you the date; only an overdue date stays visible
       const today = todayISO();
       const hideDate = it.ghost || (focusMode && n.startDate === today) || (calMode && n.startDate >= today);
       const shown = hideDate ? '' : formatStartDate(n.startDate);
@@ -2755,7 +2847,7 @@
       }
     }
 
-    /* ===== Date menu: type @ in a task or an add box ===== */
+    /* ===== Date menu ===== */
     function parseQuickDate(tok) {
       const t = tok.toLowerCase();
       if (t === 'today') return isoPlusDays(0);
@@ -2770,7 +2862,7 @@
       }
       return null;
     }
-    let qd = null; // { inp, el, items, idx, picking, dateInp }
+    let qd = null;
     function qdClose() { if (qd) { qd.el.remove(); qd = null; } }
     function qdToken(inp) {
       const caret = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
@@ -2785,7 +2877,7 @@
       inp.value = v.slice(0, t.start) + '@' + word + ' ' + v.slice(t.end).replace(/^\s+/, '');
       const pos = t.start + word.length + 2;
       inp.setSelectionRange(pos, pos);
-      if (inp._typed) inp._typed(); // an outline task saves its new text
+      if (inp._typed) inp._typed();
     }
     function qdHint(iso) {
       const [y, m, d] = iso.split('-').map(Number);
@@ -2807,7 +2899,6 @@
     function qdPaint() {
       qd.el.querySelectorAll('.qd-item').forEach((b, i) => b.classList.toggle('on', i === qd.idx));
     }
-    // keys while the menu is open; true = the key was used
     function qdKey(e) {
       const len = qd.items.length;
       if (e.key === 'ArrowDown') { e.preventDefault(); qd.idx = (qd.idx + 1) % len; qdPaint(); return true; }
@@ -2869,7 +2960,6 @@
           const sm = document.createElement('small'); sm.textContent = it.hint; row.appendChild(sm);
           row.onclick = () => qdPick(it);
         }
-        // keep the typing focus when you press on a row (the date field needs its own focus)
         ['pointerdown', 'mousedown'].forEach(ev => row.addEventListener(ev, e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); }));
         row.onmouseenter = () => { if (qd) { qd.idx = i; qdPaint(); } };
         el.appendChild(row);
@@ -2894,7 +2984,7 @@
           pushUndo('add');
           const node = { id: uid(), text: inp.value.trim(), desc: '', done: false, children: [] };
           commitTokens(node);
-          if (!node.startDate && c.addDate) node.startDate = c.addDate; // calendar: the task goes to the chosen day
+          if (!node.startDate && c.addDate) node.startDate = c.addDate;
           qdClose();
           c.add.children.push(node);
           inp.value = '';
@@ -2905,9 +2995,7 @@
     }
     function makeCol(key) {
       const el = mk('div', 'col'), inner = mk('div', 'in'), ul = document.createElement('ul');
-      // Today: how many tasks wait behind the visible ones
       const more = mk('div', 'focus-more'); more.hidden = true;
-      // Completed section: a chevron row, a count, and a Remove all button
       const doneSec = mk('div', 'done-sec'); doneSec.hidden = true;
       const hd = mk('div', 'done-hd');
       const tg = mkBtn('done-tg', ICON.chev);
@@ -2927,7 +3015,6 @@
         render();
       };
       clr.onclick = e => { e.stopPropagation(); clearDone(c.doneItems); };
-      // calendar: drop a task on a day to change its date
       el.addEventListener('dragover', e => {
         if (!calMode || !dragState || c.day === undefined) return;
         e.preventDefault();
@@ -2978,7 +3065,7 @@
       const animate = !first;
       const sp = calMode ? calSpecs() : focusSpecs();
       const avail = Math.max(220, cols.clientWidth || window.innerWidth);
-      const width = calMode ? Math.floor(avail / sp.length) : Math.min(850, avail); // 850 = same width as .ol-in in the CSS
+      const width = calMode ? Math.floor(avail / sp.length) : Math.min(850, avail);
       const keep = new Set(sp.map(s => s.key));
       for (const [k, c] of colEls) if (!keep.has(k)) { colEls.delete(k); c.el.remove(); }
       let prevEl = null;
@@ -3018,7 +3105,7 @@
       schedule();
     }
     let lastWidth = window.innerWidth;
-    window.addEventListener('resize', () => { // a phone keyboard changes only the height
+    window.addEventListener('resize', () => {
       if (first || window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       render();
@@ -3041,7 +3128,6 @@
       el._f = setTimeout(() => { lab.textContent = el.dataset.l; }, ms || 1800);
     }
     let pendingImport = null, pendingTimer = null;
-    // add only the tasks that are not in the tree yet; a task can be in a different list now
     function mergeTrees(target, incoming) {
       const known = new Map();
       (function walk(list) { for (const n of list) { known.set(n.id, n); walk(n.children); } })(target);
@@ -3156,7 +3242,7 @@
       showToast(4500, span, b);
     }
 
-    /* ===== Keys for the whole page ===== */
+    /* ===== Global Keys ===== */
     document.addEventListener('keydown', e => {
       if (!noteModal.hidden || !planModal.hidden) return;
       if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
@@ -3164,7 +3250,7 @@
       if (k === 's') { e.preventDefault(); backup(); return; }
       if (k === 'z' && !e.shiftKey) {
         const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return; // an outline task has its own undo rule
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         if (undoStack.length) { e.preventDefault(); undo(); }
       }
     }, true);
@@ -3174,7 +3260,10 @@
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target.closest && e.target.closest('button, input, textarea, select')) return;
       if (e.key === '/') { e.preventDefault(); focusSearch(); return; }
-      if (e.key === 'Escape') { if (query) clearSearch(); return; }
+      if (e.key === 'Escape') {
+        if (query) { clearSearch(); return; }
+        if (focusRootId) { focusOnTask(null); return; }
+      }
       if (calMode) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); calMove(-1); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); calMove(1); }
@@ -3182,7 +3271,6 @@
         return;
       }
       if (focusMode) { if (e.key === 'n') { e.preventDefault(); focusAdd(0); } return; }
-      // outline: no task has the cursor
       if (!['ArrowUp', 'ArrowDown', 'Enter', 'n', 'e', 'd'].includes(e.key)) return;
       e.preventDefault();
       const cur = olFlat[olAt(olSel)] || olFlat[0];
@@ -3191,10 +3279,7 @@
       else focusRow(cur.n.id);
     });
 
-    /* ===== Cloud sync (Cloudflare function + D1 database) =====
-    - Every change saves in this browser first, so the app works offline.
-    - Then the change goes to /api/data. Your other device loads it when you open or return to the app.
-    - If two devices change data while apart, the newest change wins. Undo restores the replaced copy. */
+    /* ===== Cloud sync ===== */
     const SY = CONFIG.sync;
     const saveChip = $('saveChip'), saveIco = $('saveIco'), saveTxt = $('saveTxt');
     const ICON_OK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polyline points="8 12.5 11 15.5 16 9.5"></polyline></svg>';
@@ -3219,7 +3304,6 @@
     function setVersion(v) { version = v; ls.set(SY.verStore, v); }
     function setDirty(v) { dirty = v; ls.set(SY.dirtyStore, v ? '1' : '0'); }
     function stampChanged(t) { changedAt = t; ls.set(SY.stampStore, t); }
-    // do not replace the tasks while you type, edit, plan or drag
     function userBusy() { return !!(editingNode || plan || olDrag || dragState) || Date.now() - lastType < 3000; }
 
     function paintChip() {
@@ -3241,7 +3325,7 @@
       if (body !== undefined) {
         opts.body = JSON.stringify(body);
         opts.headers['Content-Type'] = 'application/json';
-        if (document.hidden && opts.body.length < 60000) opts.keepalive = true; // lets the last save finish as the page closes
+        if (document.hidden && opts.body.length < 60000) opts.keepalive = true;
       }
       return fetch(SY.url, opts);
     }
@@ -3252,21 +3336,20 @@
       if (markDirty) stampChanged(Date.now());
       render();
     }
-    // compare the cloud copy with this device and keep the right one
     function reconcile(srv) {
       const wasNew = version === null;
       const remote = cleanList(srv.data);
       const local = cleanList(S.children);
       setVersion(srv.version);
       if (JSON.stringify(remote) === JSON.stringify(local)) { setDirty(false); return; }
-      if (!remote.length && local.length) { setDirty(true); return; } // cloud is empty: send this device's goals
-      if (wasNew && local.length) { // first sync on this device: keep goals from both
+      if (!remote.length && local.length) { setDirty(true); return; }
+      if (wasNew && local.length) {
         mergeTrees(remote, local);
         adopt(remote, true);
         toast('Combined goals from this device and the cloud');
         return;
       }
-      if (dirty && changedAt > (srv.updatedAt || 0)) return; // this device has the newer change
+      if (dirty && changedAt > (srv.updatedAt || 0)) return;
       const hadUnsynced = dirty;
       if (local.length) pushUndo('sync');
       adopt(remote, false);
@@ -3283,7 +3366,7 @@
           const srv = await res.json();
           sstate = 'ok';
           if (srv.version !== version) {
-            if (userBusy()) held = true; // you started to work during the download; the next check loads it
+            if (userBusy()) held = true;
             else reconcile(srv);
           }
         }
@@ -3295,14 +3378,14 @@
       clearTimeout(ft);
       if (!syncKey || !dirty) { paintChip(); return; }
       if (syncing) { again = true; return; }
-      if (version === null) { pull(); return; } // learn the cloud version first; pull then calls push
+      if (version === null) { pull(); return; }
       syncing = true; paintChip();
       try {
         do {
           again = false;
           const sig = JSON.stringify(S.children);
           const res = await api('PUT', { baseVersion: version, data: S.children });
-          if (res.status === 409) { // another device saved first
+          if (res.status === 409) {
             const srv = await res.json();
             sstate = 'ok';
             reconcile(srv);
@@ -3321,7 +3404,6 @@
       } catch (e) { sstate = failState(); }
       syncing = false; paintChip();
     }
-    // runs after every change (the app already waits 150 ms, so typing stays instant)
     function afterSave() {
       const sig = JSON.stringify(S.children);
       if (sig === lastSig) return;
@@ -3345,14 +3427,12 @@
       if (sstate === 'nokey' || sstate === 'auth') askKey();
       else if (sstate === 'offline' || sstate === 'error') pull();
     };
-    // keep the last words if the page closes
     function flush() {
       applyModal();
       save();
       afterSave();
       if (dirty) push();
     }
-    // after midnight: draw the lists again for the new day
     let shownDay = todayISO();
     function refreshDay() {
       const today = todayISO();
@@ -3380,7 +3460,7 @@
     placeBar();
     render();
     paintChip();
-    pull().then(maybeAutoPlan); // load the newest tasks first, then plan the day
+    pull().then(maybeAutoPlan);
   </script>
 </body>
 
