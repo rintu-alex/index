@@ -713,6 +713,36 @@ input, select, textarea,
 [contenteditable="true"], [contenteditable="plaintext-only"] { font-size:16px !important; }
 .qd-item .date-input { width:160px; }
 }
+
+/* ===== Notebook top: more space, round controls, soft highlights ===== */
+header { min-height:68px; padding:14px 20px; }
+.tab, header .find-box, #menuBtn, .crumb, .cal-btn { border-radius:999px; }
+.tab { padding:0 18px; }
+.col { padding-top:16px; }
+.col.agenda { padding-top:0; }
+
+.tab.on, .tab.on:hover,
+#menuBtn.on, #menuBtn.on:hover,
+.crumb.on,
+.cal-btn.on { background:var(--active); color:var(--ink); }
+
+/* selected row: its child styles read --ink as the fill and --bg as the text */
+li.cur { --ink:#e9e9e9; --bg:#111; }
+html[data-theme="dark"] li.cur { --ink:#242424; --bg:#f2f2f2; }
+
+@media (max-width: 640px) {
+header {
+min-height:68px; padding:14px 6px 6px 14px;
+padding-top:calc(14px + env(safe-area-inset-top));
+}
+.find-box.open { top:calc(72px + env(safe-area-inset-top)); }
+.col { padding-top:14px; }
+.col.agenda { padding-top:0; }
+.tab { padding:0; gap:2px; border-radius:16px; }
+.tab svg { width:54px; height:28px; padding:3px 16px; border-radius:999px; }
+.tab.on, .tab.on:hover { background:transparent; }
+.tab.on svg { background:var(--active); }
+}
 </style>
 </head>
 <body>
