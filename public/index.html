@@ -634,6 +634,18 @@ transition:transform .16s var(--ease-spring), filter .16s var(--ease-spring);
 @media (max-width: 640px) {
 #planBtn { width:100%; min-height:48px; font-size:15px; }
 }
+
+  /* Task details: more space between Date and Repeat */
+.nm-side { gap:14px; padding:20px; }
+.nm-side .nm-h { gap:4px; margin-top:10px; }
+.nm-side .nm-chips { gap:8px; }
+#startDateInput { min-height:42px; padding:8px 12px; }
+#startDateInput + .nm-h { margin-top:14px; padding-top:24px; border-top:1px solid var(--line); }
+@media (max-width: 640px) {
+.nm-side { gap:12px; padding:14px; }
+.nm-side .nm-h { margin-top:4px; }
+#startDateInput + .nm-h { margin-top:8px; padding-top:18px; }
+}
   
 </style>
 </head>
