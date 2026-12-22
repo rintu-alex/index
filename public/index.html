@@ -729,8 +729,6 @@
       }
 
       
-      #planBtn { width:100%; min-height:48px; font-size:15px; }
-
       #outline { --indent:16px; padding:8px 6px 45vh; }
       .ol-top button { min-height:44px; }
       .ol-row { padding-top:10px; padding-right:2px; padding-bottom:10px; gap:4px; }
@@ -857,43 +855,17 @@
         </svg><span>Calendar</span></button>
     </nav>
     <div class="tools">
-
-<div class="tools">
-  <button id="planBtn" type="button" title="Plan: sort each task one at a time">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M17 18a5 5 0 0 0-10 0" />
-      <line x1="12" y1="2" x2="12" y2="9" />
-      <polyline points="8 6 12 2 16 6" />
-      <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
-      <line x1="1" y1="18" x2="3" y2="18" />
-      <line x1="21" y1="18" x2="23" y2="18" />
-      <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
-      <line x1="1" y1="22" x2="23" y2="22" />
-    </svg><span>Plan my day</span></button>
-  <div class="find-box" id="findBox">
-    ...
-  </div>
-  <button class="b" id="menuBtn" ...>...</button>
-  <div class="menu" id="menu" ...>...</div>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
+      <button id="planBtn" type="button" title="Plan: sort each task one at a time">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 18a5 5 0 0 0-10 0" />
+          <line x1="12" y1="2" x2="12" y2="9" />
+          <polyline points="8 6 12 2 16 6" />
+          <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
+          <line x1="1" y1="18" x2="3" y2="18" />
+          <line x1="21" y1="18" x2="23" y2="18" />
+          <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
+          <line x1="1" y1="22" x2="23" y2="22" />
+        </svg><span>Plan my day</span></button>
       <div class="find-box" id="findBox">
         <button class="b" id="findBtn" type="button" title="Search (/)" aria-label="Search">
           <svg viewBox="0 0 24 24">
@@ -945,20 +917,6 @@
       </button>
     </div>
     <div class="cal-strip" id="calStrip"></div>
-  </div>
-
-  <div id="planRow">
-    <button id="planBtn" type="button" title="Plan: sort each task one at a time">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M17 18a5 5 0 0 0-10 0" />
-        <line x1="12" y1="2" x2="12" y2="9" />
-        <polyline points="8 6 12 2 16 6" />
-        <line x1="4.22" y1="10.22" x2="5.64" y2="11.64" />
-        <line x1="1" y1="18" x2="3" y2="18" />
-        <line x1="21" y1="18" x2="23" y2="18" />
-        <line x1="18.36" y1="11.64" x2="19.78" y2="10.22" />
-        <line x1="1" y1="22" x2="23" y2="22" />
-      </svg><span>Plan my day</span></button>
   </div>
 
   <div id="cols" hidden></div>
@@ -2254,7 +2212,7 @@
       if (ls.get(PLAN_DAY) === today) return;
       if (planItems().some(it => it.n.startDate !== today)) openPlan();
     }
-    $('planBtn').onclick = () => openPlan();
+    $('planBtn').onclick = () => { setViewState('today'); openPlan(); };
     $('planClose').onclick = () => closePlan(false);
     planBack.onclick = () => planUndo();
     planModal.onclick = e => { if (e.target === planModal && Date.now() - planOpenedAt > 450) closePlan(false); };
