@@ -633,7 +633,7 @@ input, select, textarea { font-size:16px !important; }
 <button class="save-chip" id="saveChip" type="button" data-state="ok" hidden><span class="ico" id="saveIco"></span><span id="saveTxt"></span></button>
 </div>
 <nav id="tabs" aria-label="Views">
-<button class="tab" id="tabAll" type="button" title="All goals"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line></svg><span>All</span></button>
+<button class="tab" id="tabAll" type="button" title="All tasks"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="18" x2="20" y2="18"></line></svg><span>All</span></button>
 <button class="tab" id="planBtn" type="button" title="Plan: sort each task one at a time"><svg viewBox="0 0 24 24"><polyline points="3 6 5 8 9 4"></polyline><polyline points="3 16 5 18 9 14"></polyline><line x1="13" y1="6" x2="21" y2="6"></line><line x1="13" y1="16" x2="21" y2="16"></line></svg><span>Plan</span></button>
 <button class="tab" id="focusBtn" type="button" title="Today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="0.5"></circle></svg><span>Today</span><span class="fbadge" id="focusBadge" hidden></span></button>
 <button class="tab" id="tabSearch" type="button" title="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search</span></button>
@@ -647,7 +647,7 @@ input, select, textarea { font-size:16px !important; }
 </div>
 <button class="b" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="12" cy="19" r="1.5"></circle></svg><span>Menu</span></button>
 <div class="menu" id="menu" role="menu" hidden="">
-<button class="b" id="imp" role="menuitem" title="Load goals from a file" data-l="Import"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Import</span></button>
+<button class="b" id="imp" role="menuitem" title="Load tasks from a file" data-l="Import"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg><span>Import</span></button>
 <button class="b" id="bak" role="menuitem" title="Save a backup file (Ctrl + S)"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Back up</span></button>
 <button class="b" id="theme" role="menuitem" title="Toggle light/dark theme"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Theme</span></button>
 </div>
@@ -670,10 +670,9 @@ input, select, textarea { font-size:16px !important; }
 <button id="olExpand" type="button">Expand all</button>
 <button id="olDone" type="button" hidden></button>
 <button id="olClear" type="button" hidden>Remove completed</button>
-<span class="ol-keys">Enter: new · Tab / Shift+Tab: move in / out · Shift+Enter: details</span>
 </div>
 <div id="olList"></div>
-<button class="ol-add" id="olAdd" type="button">+ Add a goal</button>
+<button class="ol-add" id="olAdd" type="button">+ Add a task</button>
 </div>
 </div>
 <div id="olBar" hidden></div>
@@ -713,7 +712,7 @@ input, select, textarea { font-size:16px !important; }
 </div>
 </div>
 <div class="modal-ft">
-<button class="b del" id="noteDelete" type="button" title="Delete this goal"><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg><span>Delete</span></button>
+<button class="b del" id="noteDelete" type="button" title="Delete this task"><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg><span>Delete</span></button>
 <span class="nm-saved">Saves automatically</span>
 <button class="b on" id="noteSave" type="button">Done</button>
 </div>
@@ -1298,7 +1297,9 @@ e.preventDefault();
 const it = me();
 if (!it) return;
 const lines = txt.split(/\r?\n/)
-.map(l => l.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)?(?:\[[ xX]\]\s+)?/, '').trim()).filter(Boolean);
+.map(l => l.replace(/^\s*(?:[-*•]\s+|\d+[.)]\s+)?(?:
+[xX]
+\s+)?/, '').trim()).filter(Boolean);
 if (!lines.length) return;
 olStep('paste');
 it.n.text = (ta.value.slice(0, ta.selectionStart) + lines[0] + ta.value.slice(ta.selectionEnd)).trim();
@@ -1943,7 +1944,7 @@ if (!noteDelete.classList.contains('armed')) {
 const k = countAll(node);
 noteDelete.classList.add('armed');
 noteDeleteTxt.textContent = k ? 'Confirm (+' + k + ')' : 'Confirm';
-noteDelete.title = k ? 'Tap again to delete this goal and ' + k + ' sub-goal' + (k > 1 ? 's' : '') : 'Tap again to delete';
+noteDelete.title = k ? 'Tap again to delete this task and ' + k + ' sub-task' + (k > 1 ? 's' : '') : 'Tap again to delete';
 clearTimeout(delArmTimer);
 delArmTimer = setTimeout(disarmDelete, CONFIG.deleteArmMs);
 return;
@@ -1954,7 +1955,7 @@ if (!parent) return;
 olStep('delete');
 takeOut(parent, node);
 render();
-toastUndo('Deleted "' + (node.text || 'goal') + '"');
+toastUndo('Deleted "' + (node.text || 'task') + '"');
 };
 [noteArea, noteModalTitle, recCount].forEach(el => { el.oninput = refreshModal; });
 startDateInput.oninput = startDateInput.onchange = refreshModal;
@@ -2300,7 +2301,7 @@ const it = li._it;
 pushUndo('delete');
 takeOut(it.parent, it.n);
 render();
-toastUndo('Deleted "' + (it.n.text || 'goal') + '"');
+toastUndo('Deleted "' + (it.n.text || 'task') + '"');
 };
 li._dot.onclick = e => {
 e.stopPropagation();
@@ -2373,7 +2374,7 @@ pushUndo('move');
 takeOut(src.parent, src.n);
 if (ratio >= 0.25 && ratio <= 0.75) {
 dst.n.children.push(src.n);
-toast('Moved under "' + (dst.n.text || 'goal') + '"');
+toast('Moved under "' + (dst.n.text || 'task') + '"');
 } else {
 const idx = dst.parent.children.indexOf(dst.n);
 dst.parent.children.splice(Math.max(0, ratio < 0.25 ? idx : idx + 1), 0, src.n);
@@ -2408,7 +2409,7 @@ li._start.textContent = shown;
 li._start.classList.toggle('due', !!shown && isStartDueOrOverdue(n.startDate));
 
 li._dot.setAttribute('aria-pressed', String(!!r.done));
-li._dot.setAttribute('aria-label', 'Mark “' + (n.text || 'goal') + (r.done ? '” incomplete' : '” complete'));
+li._dot.setAttribute('aria-label', 'Mark “' + (n.text || 'task') + (r.done ? '” incomplete' : '” complete'));
 li._dot.title = r.done ? 'Mark incomplete' : (rep ? 'Done for now: moves to the next date' : 'Mark complete');
 if (li._t.textContent !== n.text) li._t.textContent = n.text;
 if (li._d.dataset.raw !== dd) {
@@ -2642,7 +2643,7 @@ const tg = mkBtn('done-tg', ICON.chev);
 const lbl = document.createElement('span');
 tg.appendChild(lbl);
 const clr = mkBtn('done-clr', 'Remove all');
-clr.title = 'Remove all completed goals in this list';
+clr.title = 'Remove all completed tasks in this list';
 hd.append(tg, clr);
 const doneUl = mk('ul', 'done-ul'); doneUl.hidden = true;
 doneSec.append(hd, doneUl);
@@ -2804,7 +2805,7 @@ else S.children = list;
 pendingImport = null;
 setMenuOpen(false);
 render();
-toastUndo(mode === 'merge' ? 'Merged goals' : 'Replaced goals');
+toastUndo(mode === 'merge' ? 'Merged tasks' : 'Replaced tasks');
 }
 impBtn.onclick = () => {
 if (pendingImport) {
@@ -3002,12 +3003,12 @@ const remote = (Array.isArray(srv.data) ? srv.data : []).map(clean);
 const local = S.children.map(clean);
 setVersion(srv.version);
 if (JSON.stringify(remote) === JSON.stringify(local)) { setDirty(false); return; }
-if (!remote.length && local.length) { setDirty(true); return; } // cloud is empty: send this device's goals
-if (wasNew && local.length) { // first sync on this device: keep goals from both
+if (!remote.length && local.length) { setDirty(true); return; } // cloud is empty: send this device's tasks
+if (wasNew && local.length) { // first sync on this device: keep tasks from both
 const merged = remote;
 mergeTrees(merged, local);
 adopt(merged, true);
-toast('Combined goals from this device and the cloud');
+toast('Combined tasks from this device and the cloud');
 return;
 }
 if (dirty && changedAt > (srv.updatedAt || 0)) return; // this device has the newer change
@@ -3110,3 +3111,4 @@ paintChip();
 pull().then(maybeAutoPlan); // load the newest tasks first, then plan the day
 </script>
 </body></html>
+
