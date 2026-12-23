@@ -1,5 +1,6 @@
-// Sync API for index: GET returns the goals, PUT saves them.
-const ROW = 'main';
+// Sync API for index: GET returns a record, PUT saves it.
+// Tasks and Year Context use separate rows in the same table.
+const ROWS = { '/api/data': 'main', '/api/context': 'context' };
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status,
@@ -15,18 +16,18 @@ function authorized(request, env) {
   return diff === 0;
 }
 
-async function readRow(env) {
-  const row = await env.DB.prepare('SELECT data, version, updated_at FROM store WHERE id = ?1').bind(ROW).first();
+async function readRow(env, id) {
+  const row = await env.DB.prepare('SELECT data, version, updated_at FROM store WHERE id = ?1').bind(id).first();
   if (!row) return { version: 0, data: [], updatedAt: 0 };
   let data = [];
   try { data = JSON.parse(row.data); } catch (e) {}
   return { version: row.version, data, updatedAt: row.updated_at };
 }
 
-async function handle(request, env) {
+async function handle(request, env, id) {
   if (!authorized(request, env)) return json({ error: 'unauthorized' }, 401);
 
-  if (request.method === 'GET') return json(await readRow(env));
+  if (request.method === 'GET') return json(await readRow(env, id));
 
   if (request.method === 'PUT') {
     let body;
@@ -40,10 +41,10 @@ async function handle(request, env) {
       `INSERT INTO store (id, data, version, updated_at) VALUES (?1, ?2, ?3 + 1, ?4)
        ON CONFLICT(id) DO UPDATE SET data = excluded.data, version = store.version + 1, updated_at = excluded.updated_at
        WHERE store.version = ?3`
-    ).bind(ROW, JSON.stringify(body.data), body.baseVersion, now).run();
+    ).bind(id, JSON.stringify(body.data), body.baseVersion, now).run();
 
     if (res.meta && res.meta.changes === 1) return json({ version: body.baseVersion + 1, updatedAt: now });
-    return json(await readRow(env), 409);   // another device saved first: send the newer copy
+    return json(await readRow(env, id), 409);   // another device saved first: send the newer copy
   }
 
   return json({ error: 'method not allowed' }, 405);
@@ -52,7 +53,8 @@ async function handle(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/api/data') return handle(request, env);
+    const id = Object.hasOwn(ROWS, url.pathname) ? ROWS[url.pathname] : '';
+    if (id) return handle(request, env, id);
     return env.ASSETS.fetch(request);
   }
 };
