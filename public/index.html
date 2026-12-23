@@ -290,7 +290,10 @@
     [data-slot="morning"] { --sc:var(--slot-morning); }
     [data-slot="noon"] { --sc:var(--slot-noon); }
     [data-slot="evening"] { --sc:var(--slot-evening); }
+
+    
     [data-slot="late"] { --sc:var(--slot-late); }
+    [data-slot="overdue"] { --sc:light-dark(#dc2626, #f87171); }
 
     /* Time-of-day group headers in Today */
     li.slot-hd {
@@ -2793,6 +2796,20 @@
     function dayLabel(iso, today) {
       return qdHint(iso) + (iso === today ? ' · Today' : iso === addDays(today, 1) ? ' · Tomorrow' : '');
     }
+
+
+        function groupBySlot(list, overdue = []) {
+      const rank = it => SLOT_ORDER[it.n.timeSlot] ?? TIME_SLOTS.length;
+      const out = overdue.map((it, i) => ({ ...it, slotGroup: i ? null : 'overdue' }));
+      let prev = null;
+      [...list].sort((a, b) => rank(a) - rank(b)).forEach(it => {
+        const g = it.n.timeSlot || 'unslotted';
+        const show = g !== prev && (g !== 'unslotted' || out.length);
+        out.push({ ...it, slotGroup: show ? g : null });
+        prev = g;
+      });
+      return out;
+    }
     function calSpecs() {
       const cd = calData = calCollect();
       const noneSpec = { key: 'cal-none', add: S, addDate: '', day: '', placeholder: '+Add without a date',
@@ -2802,7 +2819,7 @@
         for (const [iso, list] of cd.days) {
           const isToday = iso === cd.today;
           out.push({ key: 'day-' + iso, add: S, addDate: iso, day: iso, placeholder: '+Add',
-            items: [{ head: qdHint(iso), cls: isToday ? 'today' : '', iso }, ...(isToday ? cd.overdue : []), ...list],
+            items: [{ head: qdHint(iso), cls: isToday ? 'today' : '', iso }, ...groupBySlot(list, isToday ? cd.overdue : [])],
             done: cd.done.filter(it => it.n.startDate === iso) });
         }
         return out;
@@ -2812,7 +2829,7 @@
       if (cd.overdue.length) items.push({ head: 'Overdue', cls: 'late' }, ...cd.overdue);
       for (const [iso, list] of cd.days) {
         if (cd.current && iso < cd.today) continue;
-        items.push({ head: dayLabel(iso, cd.today), cls: iso === cd.today ? 'today' : '', iso }, ...list);
+        items.push({ head: dayLabel(iso, cd.today), cls: iso === cd.today ? 'today' : '', iso }, ...groupBySlot(list));
       }
       return [{ key: 'agenda', add: S, addTop: true, agenda: true, addDate: calDay,
         placeholder: '+Add to ' + qdHint(calDay), items, done: cd.done }];
@@ -3089,7 +3106,10 @@
       };
       for (const it of items) {
         if (it.head) { place(makeDayHeader(it)); continue; }
-        if (focusMode && !calMode && it.slotGroup) {
+        
+                if (it.slotGroup) {
+
+          
           place(makeSlotHeader(it.slotGroup));
         }
         const id = it.key || it.n.id;
