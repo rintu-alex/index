@@ -3079,7 +3079,7 @@
 
     /* ===== Year Context =====
        All-day entries with their own storage key. They never enter the task tree (S),
-       so All, Today, No date, Plan, counts and cloud sync do not see them. */
+       so All, Today, No date, Plan and counts do not see them. */
     const CX_KEY = 'index-context-v1';
     const CX_CATS = { context: ['Context', '#8b5cf6'], birthday: ['Birthday', '#ec4899'], event: ['Event', '#f59e0b'] };
     const CX_REPS = { none: 'None', yearly: 'Yearly', monthly: 'Monthly' };
@@ -3128,9 +3128,11 @@
     }
     let cxItems = cxLoad();
     const cxUndoStack = [];
+    let cxStoreOk = true;
     function cxStore() {
-      try { localStorage.setItem(CX_KEY, JSON.stringify({ version: 1, items: cxItems })); return true; }
-      catch (e) { return false; }
+      try { localStorage.setItem(CX_KEY, JSON.stringify({ version: 1, items: cxItems })); cxStoreOk = true; }
+      catch (e) { cxStoreOk = false; }
+      return cxStoreOk;
     }
     function cxCommit(items, msg) {
       cxUndoStack.push(cxItems);
@@ -3138,6 +3140,7 @@
       cxItems = items;
       const ok = cxStore();
       cxRender();
+      cxQueueSync();
       if (!ok) { toast('Not saved: browser storage is full or blocked'); return; }
       const s = document.createElement('span'); s.textContent = msg;
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo';
@@ -3147,7 +3150,7 @@
     function cxUndo() {
       if (!cxUndoStack.length) return;
       cxItems = cxUndoStack.pop();
-      cxStore(); cxRender();
+      cxStore(); cxRender(); cxQueueSync();
       toast('Undid the last context change');
     }
     addEventListener('storage', e => {
@@ -3525,6 +3528,70 @@
       if (!f.length) return;
       const a = document.activeElement, i = f.indexOf(a), lastOne = f[f.length - 1];
       if (!box.contains(a) || (e.shiftKey ? i <= 0 : a === lastOne)) { e.preventDefault(); (e.shiftKey ? lastOne : f[0]).focus(); }
+    }
+
+    /* ----- Context sync: its own cloud record, never mixed with tasks -----
+       CX_BASE holds the entries as they were at the last sync. Comparing it with this device
+       and the cloud shows which side added, changed or deleted each entry. */
+    const CX_BASE = 'index-context-base', CX_URL = '/api/context';
+    let cxSyncing = false, cxAgain = false, cxFail = false, cxTimer = null;
+    const cxSig = list => JSON.stringify([...list].sort((a, b) => a.id < b.id ? -1 : 1));
+    function cxLoadBase() {
+      if (ls.get(CX_KEY) === null) return [];
+      try { return JSON.parse(ls.get(CX_BASE)).map(cxClean).filter(Boolean); } catch (e) { return []; }
+    }
+    function cxMerge(base, local, remote) {
+      const map = l => new Map(l.map(x => [x.id, x])), B = map(base), L = map(local), R = map(remote);
+      const eq = (a, b) => !!a && !!b && JSON.stringify(a) === JSON.stringify(b);
+      const twin = (a, b) => ['title', 'startDate', 'endDate', 'repeat'].every(f => a[f] === b[f]);
+      const out = [];
+      for (const r of remote) {
+        const l = L.get(r.id), b = B.get(r.id);
+        if (l) out.push(b && !eq(l, b) ? l : r);
+        else if (!b || !eq(r, b)) out.push(r);
+      }
+      for (const l of local) {
+        if (R.has(l.id)) continue;
+        const b = B.get(l.id);
+        if (b ? !eq(l, b) : !remote.some(r => !B.has(r.id) && twin(r, l))) out.push(l);
+      }
+      return out;
+    }
+    function cxQueueSync() { clearTimeout(cxTimer); cxTimer = setTimeout(cxSync, CONFIG.sync.delayMs); }
+    async function cxSync() {
+      clearTimeout(cxTimer);
+      if (!syncKey || yrDrag) return;
+      if (cxSyncing) { cxAgain = true; return; }
+      cxSyncing = true; paintChip();
+      try {
+        do {
+          cxAgain = false;
+          let res = await api('GET', undefined, CX_URL);
+          for (let tries = 0; ; tries++) {
+            if (!res.ok && res.status !== 409) throw new Error('context sync ' + res.status);
+            const srv = await res.json();
+            if (!Array.isArray(srv.data)) throw new Error('context sync');
+            if (cxStoreOk) cxItems = cxLoad();
+            const remote = srv.data.map(cxClean).filter(Boolean);
+            const merged = cxMerge(cxLoadBase(), cxItems, remote);
+            if (cxSig(merged) !== cxSig(cxItems)) {
+              cxItems = merged; cxUndoStack.length = 0;
+              cxStore(); cxRender();
+            }
+            if (cxSig(merged) === cxSig(remote)) { cxSetBase(merged); break; }
+            if (tries > 4) throw new Error('context sync busy');
+            res = await api('PUT', { baseVersion: srv.version, data: merged }, CX_URL);
+            if (res.ok) { cxSetBase(merged); break; }
+          }
+          if (cxSig(cxItems) !== cxSig(cxLoadBase())) cxAgain = cxStoreOk;
+        } while (cxAgain);
+        cxFail = false;
+      } catch (e) { cxFail = true; }
+      cxSyncing = false; paintChip();
+    }
+    function cxSetBase(list) {
+      if (ls.get(CX_KEY) === null) cxStore();
+      if (cxStoreOk) ls.set(CX_BASE, JSON.stringify(list));
     }
 
     /* ----- Import and export ----- */
@@ -4297,7 +4364,7 @@
     function userBusy() { return !!(editingNode || plan || olDrag || dragState) || Date.now() - lastType < 3000; }
 
     function paintChip() {
-      const key = sstate === 'ok' ? ((syncing || dirty) ? 'saving' : 'ok') : sstate;
+      const key = sstate === 'ok' ? ((syncing || dirty || cxSyncing) ? 'saving' : cxFail ? 'error' : 'ok') : sstate;
       const c = CHIP[key];
       saveChip.hidden = false;
       saveChip.dataset.state = c.state;
@@ -4310,14 +4377,14 @@
       if (res && res.status === 401) return 'auth';
       return navigator.onLine === false ? 'offline' : 'error';
     }
-    async function api(method, body) {
+    async function api(method, body, url) {
       const opts = { method, cache: 'no-store', headers: { 'Authorization': 'Bearer ' + syncKey } };
       if (body !== undefined) {
         opts.body = JSON.stringify(body);
         opts.headers['Content-Type'] = 'application/json';
         if (document.hidden && opts.body.length < 60000) opts.keepalive = true;
       }
-      return fetch(SY.url, opts);
+      return fetch(url || SY.url, opts);
     }
     function adopt(list, markDirty) {
       S.children = list;
@@ -4346,6 +4413,7 @@
       if (hadUnsynced) toastUndo('Loaded newer changes from another device');
     }
     async function pull() {
+      cxSync();
       if (!syncKey || syncing || userBusy()) return;
       let held = false;
       syncing = true; paintChip();
@@ -4407,6 +4475,7 @@
     function askKey() {
       const k = prompt("Let's link this device! Paste your sync key and your tasks will follow you everywhere.", '');
       if (k === null) return;
+      if (k.trim() !== syncKey) ls.set(CX_BASE, null);
       syncKey = k.trim();
       ls.set(SY.keyStore, syncKey || null);
       sstate = syncKey ? 'ok' : 'nokey';
@@ -4415,13 +4484,14 @@
     }
     saveChip.onclick = () => {
       if (sstate === 'nokey' || sstate === 'auth') askKey();
-      else if (sstate === 'offline' || sstate === 'error') pull();
+      else if (sstate === 'offline' || sstate === 'error' || cxFail) pull();
     };
     function flush() {
       applyModal();
       save();
       afterSave();
       if (dirty) push();
+      if (cxSig(cxItems) !== cxSig(cxLoadBase())) cxSync();
     }
     let shownDay = todayISO();
     function refreshDay() {
