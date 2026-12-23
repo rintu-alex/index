@@ -19,6 +19,7 @@
       --done-fill:#c8c8c8; --done-tick:#fff; --done-text:#737373; --done-strike:rgba(115,115,115,.22);
       --pane-bg:#fafafa; --modal-bg:rgba(0,0,0,.38); --shadow:0 16px 48px rgba(0,0,0,.14);
       --due-bg:#dc2626; --due-fg:#fff; --warn:#d97706;
+      --slot-morning:#b45309; --slot-noon:#0369a1; --slot-evening:#be185d; --slot-late:#6d28d9;
       --ease-spring:cubic-bezier(.22,1,.36,1);
       --ease-exit:cubic-bezier(.4,0,1,1);
     }
@@ -30,6 +31,7 @@
       --done-fill:#3b3b3b; --done-tick:#d4d4d4; --done-text:#9e9e9e; --done-strike:rgba(158,158,158,.24);
       --pane-bg:#121212; --modal-bg:rgba(0,0,0,.68); --shadow:0 16px 48px rgba(0,0,0,.55);
       --due-bg:#b91c1c; --due-fg:#fff; --warn:#f59f00;
+      --slot-morning:#fbbf24; --slot-noon:#38bdf8; --slot-evening:#fb7185; --slot-late:#a78bfa;
     }
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     html, body {
@@ -104,23 +106,16 @@
     .find-box .b:hover { background:transparent; }
     .find-box .b.on, .find-box .b.on:hover { background:transparent; color:var(--ink); }
 
-
-    
-  .find-box input {
-        width:92px; border:0; outline:0; background:transparent; color:var(--ink);
-        font-size:13px; line-height:1.2; padding:6px 6px 6px 0; transition:width .26s var(--ease-spring);
-      }
-      .find-box:focus-within input { width:128px; }
-      .find-box input::placeholder { color:var(--dim); }
-      .find-box input::-webkit-search-cancel-button { display:none; }
-      .find-box .qclear { border:0; background:transparent; color:var(--dim); font-size:14px; padding:0 8px 0 2px; cursor:pointer; }
-      .find-box .qclear:hover { color:var(--ink); }
-      .find-box .qclear[hidden] { display:none; }
-
-
-
-
-    
+    .find-box input {
+      width:92px; border:0; outline:0; background:transparent; color:var(--ink);
+      font-size:13px; line-height:1.2; padding:6px 6px 6px 0; transition:width .26s var(--ease-spring);
+    }
+    .find-box:focus-within input { width:128px; }
+    .find-box input::placeholder { color:var(--dim); }
+    .find-box input::-webkit-search-cancel-button { display:none; }
+    .find-box .qclear { border:0; background:transparent; color:var(--dim); font-size:14px; padding:0 8px 0 2px; cursor:pointer; }
+    .find-box .qclear:hover { color:var(--ink); }
+    .find-box .qclear[hidden] { display:none; }
 
     .ic {
       width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;
@@ -151,35 +146,33 @@
     }
     .fbadge[hidden] { display:none; }
 
+    #planRow { display:none; }
 
-    
-      #planRow { display:none; }
-    
-
-      
-      #planBtn {
-        display:inline-flex; align-items:center; justify-content:center; gap:6px;
-        min-height:34px; padding:0 12px; border:0; border-radius:999px; cursor:pointer;
-        font-size:12.5px; font-weight:500; white-space:nowrap; flex:none;
-        background:color-mix(in srgb, var(--ring-fill) 16%, transparent);
-        color:color-mix(in srgb, var(--ring-fill) 70%, var(--ink));
-        transition:transform .16s var(--ease-spring), filter .16s var(--ease-spring);
-      }
-      #planBtn svg { width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-      #planBtn:hover { filter:brightness(1.12); }
-      #planBtn:active { transform:scale(.95); }
-      #planBtn:focus-visible { outline:2px solid var(--ring-fill); outline-offset:2px; }
-
-
-
-    
+    #planBtn {
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      min-height:34px; padding:0 12px; border:0; border-radius:999px; cursor:pointer;
+      font-size:12.5px; font-weight:500; white-space:nowrap; flex:none;
+      background:color-mix(in srgb, var(--ring-fill) 16%, transparent);
+      color:color-mix(in srgb, var(--ring-fill) 70%, var(--ink));
+      transition:transform .16s var(--ease-spring), filter .16s var(--ease-spring);
+    }
+    #planBtn svg { width:15px; height:15px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    #planBtn:hover { filter:brightness(1.12); }
+    #planBtn:active { transform:scale(.95); }
+    #planBtn:focus-visible { outline:2px solid var(--ring-fill); outline-offset:2px; }
 
     /* ===== Outline ===== */
     #cols[hidden], #outline[hidden], #olBar[hidden] { display:none !important; }
-    #outline { --indent:26px; flex:1; min-height:0; overflow-y:auto; padding:12px 12px 40vh; }
+    #outline { --indent:26px; flex:1; min-height:0; overflow-y:auto; padding:22px 12px 40vh; }
     .ol-in { max-width:850px; margin:0 auto; }
-    .ol-top { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-bottom:8px; }
-    .ol-top button, .ol-add { border:0; background:transparent; color:var(--sub); font-size:12.5px; font-weight:500; min-height:34px; padding:0 10px; border-radius:8px; cursor:pointer; }
+    .ol-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:18px; }
+    .ol-top button, .ol-add {
+      display:inline-flex; align-items:center; gap:6px;
+      border:0; background:transparent; color:var(--sub); font-size:12.5px; font-weight:500;
+      min-height:34px; padding:0 10px; border-radius:8px; cursor:pointer;
+      transition:background-color .16s var(--ease-spring), color .16s var(--ease-spring);
+    }
+    .ol-top button .ic { width:14px; height:14px; }
     .ol-top button:hover, .ol-add:hover { background:var(--hover); color:var(--ink); }
     .ol-top button[hidden] { display:none; }
 
@@ -232,12 +225,11 @@
     .ol-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
     .ol-meta:empty { display:none; }
 
-    
     .ol-n { flex:none; font-size:11.5px; line-height:24px; color:var(--dim); font-variant-numeric:tabular-nums; }
     .ol-prog { display:inline-flex; align-items:center; gap:6px; flex:none; }
     .ring-progress {
       --pct:0; --radius:7; --circumference:calc(2 * 3.14159 * var(--radius));
-      --ring-color:#dc2626; /* red */
+      --ring-color:#dc2626;
       width:16px; height:16px; flex:0 0 16px; transform:rotate(-90deg);
     }
     .ring-progress[data-tier="amber"] { --ring-color:#d97706; }
@@ -250,7 +242,7 @@
       stroke-dashoffset:calc(var(--circumference) * (1 - var(--pct) / 100));
       transition:stroke-dashoffset .28s var(--ease-spring), stroke .2s var(--ease-spring);
     }
-    
+
     .ol-more, .ol-zoom { opacity:0; }
     .ol-row:hover .ol-more, .ol-row.sel .ol-more,
     .ol-row:hover .ol-zoom, .ol-row.sel .ol-zoom,
@@ -279,7 +271,7 @@
     .col {
       flex:1 1 0; min-width:0; height:100%; border-right:1px solid var(--line);
       overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch;
-      padding:16px 6px calc(48px + env(safe-area-inset-bottom));
+      padding:22px 6px calc(48px + env(safe-area-inset-bottom));
       scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 20%, transparent) transparent;
     }
     .col::-webkit-scrollbar { width:5px; height:0; }
@@ -288,11 +280,37 @@
     .col::-webkit-scrollbar-thumb:hover { background:color-mix(in srgb, var(--ink) 36%, transparent); }
     .col:last-child { border-right:0; }
     .col.day-over { background:var(--sel); }
-    .col.agenda { padding-top:0; }
-    .col.agenda input.add-inp { position:sticky; top:0; z-index:4; margin-top:8px; }
+    .col.agenda { padding-top:8px; }
+    .col.agenda input.add-inp { position:sticky; top:0; z-index:4; margin-top:4px; }
     .in { width:100%; }
     .focus-more { padding:8px 12px; font-size:12px; color:var(--dim); font-variant-numeric:tabular-nums; }
     .focus-more[hidden] { display:none; }
+
+    /* Time-of-day colours: one source for the pop-up, Plan, tags and headers */
+    [data-slot="morning"] { --sc:var(--slot-morning); }
+    [data-slot="noon"] { --sc:var(--slot-noon); }
+    [data-slot="evening"] { --sc:var(--slot-evening); }
+    [data-slot="late"] { --sc:var(--slot-late); }
+
+    /* Time-of-day group headers in Today */
+    li.slot-hd {
+      display:flex; align-items:center; gap:6px;
+      margin:16px 12px 4px; padding:0 0 6px;
+      border-bottom:1px solid var(--line);
+      font-size:11.5px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:var(--dim);
+      user-select:none;
+    }
+    ul > li.slot-hd:first-child { margin-top:4px; }
+    li.slot-hd[data-slot] { color:var(--sc); }
+    li.slot-hd svg { width:13px; height:13px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .slot-pill-tag {
+      display:inline-flex; align-items:center; gap:3px;
+      margin-top:5px; margin-left:4px; padding:1.5px 7px; border-radius:30px;
+      font-size:10.5px; font-weight:600; line-height:1.35;
+      background:color-mix(in srgb, var(--sc) 15%, transparent); color:var(--sc);
+    }
+    .slot-pill-tag[hidden] { display:none; }
+    .slot-pill-tag svg { width:10px; height:10px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
     .done-sec { margin-top:14px; border-top:1px solid var(--line); }
     .done-sec[hidden] { display:none; }
@@ -328,7 +346,6 @@
     li.drag-into { outline:1.5px dashed var(--ink); outline-offset:-3px; border-radius:6px; }
     li.dragging { opacity:.45; transform:scale(.98); }
 
-    /* Stronger text-height circle checkbox */
     .dot {
       flex:none; position:relative; display:grid; place-items:center; width:16px; height:16px;
       margin:3px 0 0; padding:0; appearance:none; -webkit-appearance:none; border-radius:50%;
@@ -387,6 +404,7 @@
     .start-pill[hidden] { display:none; }
     .start-pill.due { background:var(--due-bg); color:var(--due-fg); }
     .ol-meta .start-pill { margin-top:2px; }
+    .ol-meta .slot-pill-tag { margin:2px 0 0; }
     li.done .t { color:var(--done-text); text-decoration:line-through; text-decoration-color:var(--done-strike); text-decoration-thickness:1px; text-underline-offset:2px; }
     li.done .d { color:var(--dim); opacity:.72; }
     .n { flex:none; margin-top:2px; color:var(--dim); font-size:11.5px; font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -406,7 +424,7 @@
     .ac:hover { color:var(--ink); opacity:1; }
     @media (hover:none) { .ac { opacity:.65; } }
     input.add-inp {
-      display:block; width:calc(100% - 16px); margin:4px 8px 8px; min-height:40px;
+      display:block; width:calc(100% - 16px); margin:4px 8px 10px; min-height:40px;
       border:1px solid transparent; outline:0; border-radius:8px; background:var(--hover);
       color:inherit; font-size:14.5px; padding:9px 12px;
     }
@@ -529,6 +547,19 @@
     .chip:hover { background:var(--sel); color:var(--ink); }
     .chip:active { transform:scale(.95); }
     .chip.on, .chip.on:hover { background:var(--ink); color:var(--bg); }
+    .slot-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
+    .slot-pill {
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+      min-width:0; min-height:58px; padding:8px 2px; border:1.5px solid transparent; border-radius:12px;
+      background:color-mix(in srgb, var(--sc) 11%, transparent); color:var(--sub);
+      font-size:11.5px; font-weight:500; line-height:1.2; cursor:pointer;
+      transition:background-color .16s var(--ease-spring), border-color .16s var(--ease-spring), transform .16s var(--ease-spring);
+    }
+    .slot-pill svg { width:19px; height:19px; flex:none; fill:none; stroke:var(--sc); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .slot-pill:hover { background:color-mix(in srgb, var(--sc) 20%, transparent); color:var(--ink); }
+    .slot-pill:active { transform:scale(.95); }
+    .slot-pill:focus-visible { outline:2px solid var(--sc); outline-offset:2px; }
+    .slot-pill.on { background:color-mix(in srgb, var(--sc) 24%, transparent); border-color:var(--sc); color:var(--ink); font-weight:600; }
     .nm-quick { width:100%; min-height:40px; border:1px solid var(--hair); border-radius:9px; outline:0; background:var(--bg); padding:8px 11px; font-size:13.5px; }
     .nm-quick:focus { border-color:var(--dim); }
     .nm-quick.bad { border-color:var(--due-bg); }
@@ -541,6 +572,7 @@
     }
     .date-input:focus { box-shadow:0 0 0 2px color-mix(in srgb, var(--ink) 10%, transparent); }
     #startDateInput { min-height:42px; padding:8px 12px; }
+    .slot-row + .nm-h,
     #startDateInput + .nm-h { margin-top:14px; padding-top:24px; border-top:1px solid var(--line); }
     .stepper { display:inline-flex; align-items:center; border-radius:9px; overflow:hidden; background:var(--active); }
     .stepper button { width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; border:0; background:transparent; color:var(--sub); cursor:pointer; }
@@ -619,22 +651,17 @@
         animation-iteration-count:1 !important;
         transition-duration:.01ms !important;
       }
-
-      
     }
 
-    
-@media (max-width: 960px) {
-  #menuBtn span, #findBtn span { display:none; }
-  .find-box input, .find-box:focus-within input { width:72px; }
-}
+    @media (max-width: 960px) {
+      #menuBtn span, #findBtn span { display:none; }
+      .find-box input, .find-box:focus-within input { width:72px; }
+    }
 
-
-    
     /* ===== Computer ===== */
     @media (min-width: 641px) {
       body { padding-bottom:44px; }
-      header { width:min(850px, calc(100% - 24px)); margin:0 auto; padding:32px 0 20px; border-bottom:0; }
+      header { width:min(850px, calc(100% - 24px)); margin:0 auto; padding:32px 0 28px; border-bottom:0; }
       .left { position:fixed; bottom:0; left:50%; transform:translateX(-50%); height:44px; }
       .brand { font-size:12px; }
 
@@ -649,9 +676,7 @@
       .col .pin-divider { margin:12px 8px; }
     }
 
-
-    
-/* ===== Phone ===== */
+    /* ===== Phone ===== */
     @media (max-width: 640px) {
       html, body { overscroll-behavior:none; }
       body { padding-bottom:calc(61px + env(safe-area-inset-bottom)); }
@@ -664,7 +689,6 @@
       #planBtn svg { width:16px; height:16px; }
       header:has(.find-box.open) #planBtn { display:none; }
 
-      
       .tab { flex:1 1 0; min-width:0; min-height:52px; flex-direction:column; justify-content:center; gap:2px; padding:0; border-radius:16px; font-size:11px; }
       .tab svg { width:54px; height:28px; padding:3px 16px; border-radius:999px; }
       .tab:hover { background:transparent; }
@@ -673,7 +697,7 @@
       .tab.on svg { stroke-width:2.5; background:var(--active); }
       .tab .fbadge { position:absolute; top:3px; left:calc(50% + 6px); }
 
-      header { position:relative; gap:6px; padding:calc(14px + env(safe-area-inset-top)) 6px 6px 14px; }
+      header { position:relative; gap:6px; padding:calc(16px + env(safe-area-inset-top)) 6px 10px 14px; }
       .save-chip { padding:0 8px; min-height:44px; }
       .save-chip #saveTxt { display:none; }
       .save-chip svg { width:18px; height:18px; }
@@ -683,8 +707,7 @@
       .menu .b { min-height:48px; font-size:15px; }
       .menu .b svg { width:18px; height:18px; }
 
-      
-/* Inline header search bar on mobile */
+      /* Inline header search bar on mobile */
       .find-box { background:transparent; min-height:44px; overflow:visible; }
       .find-box:not(.open) input, .find-box:not(.open) .qclear { display:none; }
       .find-box.open {
@@ -728,8 +751,7 @@
         padding:0;
       }
 
-      
-      #outline { --indent:16px; padding:8px 6px 45vh; }
+      #outline { --indent:16px; padding:16px 6px 45vh; }
       .ol-top button { min-height:44px; }
       .ol-row { padding-top:10px; padding-right:2px; padding-bottom:10px; gap:4px; }
       .ol-row .dot { width:16px; height:16px; margin-top:4px; }
@@ -738,7 +760,7 @@
       .ol-more { width:36px; height:32px; }
       .ol-add { min-height:48px; margin-left:52px; }
 
-      .col { border-right:0; padding-top:14px; padding-bottom:28px; overscroll-behavior:contain; }
+      .col { border-right:0; padding-top:18px; padding-bottom:28px; overscroll-behavior:contain; }
       li.row { padding:12px; gap:10px; min-height:52px; }
       li.row .dot { width:17px; height:17px; margin-top:3px; }
       .t { font-size:15.5px; }
@@ -759,6 +781,7 @@
       .stepper button { width:44px; height:44px; }
       .stepper input { height:44px; }
       .chip { padding:10px 14px; font-size:13px; }
+      .slot-pill { min-height:64px; font-size:13px; }
       .plan-title { font-size:20px; }
       .plan-link { min-height:44px; font-size:13.5px; }
       #toast { bottom:calc(74px + env(safe-area-inset-bottom)); width:calc(100% - 24px); max-width:420px; justify-content:space-between; }
@@ -769,6 +792,7 @@
       .nm { display:flex; flex-direction:column; overflow-y:auto; }
       .nm-side { order:1; flex:none; overflow:visible; border-left:0; border-bottom:1px solid var(--line); gap:12px; padding:14px; }
       .nm-h { margin-top:4px; }
+      .slot-row + .nm-h,
       #startDateInput + .nm-h { margin-top:8px; padding-top:18px; }
       .nm-notes { order:2; flex:1 0 auto; padding:12px 14px; }
       .note-ta { min-height:46dvh; }
@@ -824,6 +848,27 @@
       <symbol id="i-zoom" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="3" />
         <path d="M3 12h3M18 12h3M12 3v3M12 18v3" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </symbol>
+      <symbol id="i-collapse" viewBox="0 0 24 24">
+        <polyline points="4 14 10 14 10 20" />
+        <polyline points="20 10 14 10 14 4" />
+        <line x1="14" y1="10" x2="21" y2="3" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24">
+        <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+        <line x1="1" y1="1" x2="23" y2="23" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+        <circle cx="12" cy="12" r="3" />
       </symbol>
     </defs>
   </svg>
@@ -928,9 +973,9 @@
         <div class="focus-head-title" id="focusHeadTitle"></div>
       </div>
       <div class="ol-top">
-        <button id="olExpand" type="button">Expand all</button>
+        <button id="olExpand" type="button"><svg class="ic"><use href="#i-expand" /></svg><span>Expand all</span></button>
         <button id="olDone" type="button" hidden></button>
-        <button id="olClear" type="button" hidden>Remove completed</button>
+        <button id="olClear" type="button" hidden><svg class="ic"><use href="#i-trash" /></svg><span>Remove completed</span></button>
       </div>
       <div id="olList"></div>
       <button class="ol-add" id="olAdd" type="button">+ Add</button>
@@ -961,6 +1006,8 @@
           <div class="nm-h"><b>Date</b><small id="dateHint"></small></div>
           <div class="nm-chips" id="dateChips"></div>
           <input type="date" id="startDateInput" class="date-input" aria-label="Start date">
+          <div class="nm-h"><b>Time of day</b><small id="slotHint"></small></div>
+          <div class="slot-row" id="slotChips" role="group" aria-label="Time of day"></div>
           <div class="nm-h"><b>Repeat</b><small id="recHint"></small></div>
           <div class="nm-chips" id="repChips"></div>
           <div class="nm-every" id="recEvery" hidden>
@@ -1077,6 +1124,26 @@
     const isMobile = () => window.innerWidth <= 640;
     const uid = () => Math.random().toString(36).slice(2, 9);
 
+    /* ===== Time-of-day slots ===== */
+    const TIME_SLOTS = [
+      { id: 'morning', label: 'Morning', svg: '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><polyline points="8 6 12 2 16 6"/><line x1="1" y1="18" x2="23" y2="18"/>' },
+      { id: 'noon',    label: 'Noon',    svg: '<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>' },
+      { id: 'evening', label: 'Evening', svg: '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><polyline points="16 6 12 10 8 6"/><line x1="1" y1="18" x2="23" y2="18"/>' },
+      { id: 'late',    label: 'Late',    svg: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' }
+    ];
+    const SLOT_ORDER = Object.fromEntries(TIME_SLOTS.map((s, i) => [s.id, i]));
+    const slotMeta = id => TIME_SLOTS.find(s => s.id === id) || null;
+    function makeSlotIcon(slotId, cls) {
+      const m = slotMeta(slotId);
+      if (!m) return null;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      if (cls) svg.setAttribute('class', cls);
+      svg.innerHTML = m.svg;
+      return svg;
+    }
+
     /* ===== Dates ===== */
     function toISO(dt) {
       return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
@@ -1181,6 +1248,7 @@
         if (typeof n.repeatFrom === 'string' && validISO(n.repeatFrom)) out.repeatFrom = n.repeatFrom;
       }
       if (typeof n.startDate === 'string' && validISO(n.startDate)) out.startDate = n.startDate;
+      if (SLOT_ORDER[n.timeSlot] !== undefined) out.timeSlot = n.timeSlot;
       if (Array.isArray(n.images) && n.images.length) out.images = n.images.map(String);
       return out;
     }
@@ -1220,7 +1288,7 @@
     let query = '';
     let menuCloseTimer = null;
     let editingNode = null;
-    let focusRootId = null; // When set, outline focuses on this task as header with sub-tasks beneath
+    let focusRootId = null;
 
     /* ===== Tree index ===== */
     const byId = new Map(), parentOf = new Map();
@@ -1268,7 +1336,7 @@
     }
     function matchesQuery(n) {
       if (!query) return true;
-      const hay = ((n.text || '') + ' ' + (n.desc || '') + ' ' + (n.startDate || '')).toLowerCase();
+      const hay = ((n.text || '') + ' ' + (n.desc || '') + ' ' + (n.startDate || '') + ' ' + (n.timeSlot || '')).toLowerCase();
       return hay.includes(query) || n.children.some(matchesQuery);
     }
     function clearDone(items) {
@@ -1410,16 +1478,19 @@
       showRow(row);
     }
     function commitTokens(n) {
-      let date = '', rep = '';
+      let date = '', rep = '', slot = '';
       const rest = (n.text || '').replace(/(^|\s)@(\S+)/g, (m, s, w) => {
-        if (REPEAT_KINDS.includes(w.toLowerCase())) { rep = w.toLowerCase(); return ' '; }
+        const lw = w.toLowerCase();
+        if (SLOT_ORDER[lw] !== undefined) { slot = lw; return ' '; }
+        if (REPEAT_KINDS.includes(lw)) { rep = lw; return ' '; }
         const d = parseQuickDate(w);
         if (d) { date = d; return ' '; }
         return m;
       }).replace(/\s+/g, ' ').trim();
-      if ((!date && !rep) || !rest) return false;
+      if ((!date && !rep && !slot) || !rest) return false;
       n.text = rest;
       if (date) setNodeDate(n, date);
+      if (slot) n.timeSlot = slot;
       if (rep) {
         if (!n.startDate) n.startDate = todayISO();
         n.repeat = rep; n.every = 1; n.repeatDay = Number(n.startDate.slice(8)); n.done = false;
@@ -1532,8 +1603,6 @@
       const ta = document.createElement('textarea');
       ta.rows = 1; ta.spellcheck = false; ta.setAttribute('aria-label', 'Task');
 
-
-      
       const prog = mk('span', 'ol-prog');
       prog.innerHTML =
         '<svg class="ring-progress" viewBox="0 0 18 18" aria-hidden="true">' +
@@ -1549,8 +1618,6 @@
       row.append(grip, ar, dot, main, prog, zoom, more);
       Object.assign(row, { _ar: ar, _dot: dot, _wrap: wrap, _ta: ta, _meta: meta, _prog: prog, _ring: ring, _num: num, _zoom: zoom, _ed: false });
 
-
-      
       ta._row = row;
       const me = () => olFlat[olAt(row.dataset.id)];
 
@@ -1659,8 +1726,7 @@
       if (row._ta.value !== n.text) row._ta.value = n.text;
       row._wrap.dataset.v = n.text;
 
-      
-     row._prog.style.display = r.total ? '' : 'none';
+      row._prog.style.display = r.total ? '' : 'none';
       if (r.total) {
         const ratio = r.dn / r.total;
         const tier = ratio >= 0.8 ? 'green' : ratio >= 0.4 ? 'amber' : 'red';
@@ -1671,10 +1737,8 @@
         row._num.textContent = '';
       }
 
-
-      
-      const due = isStartDueOrOverdue(n.startDate), isToday = n.startDate === todayISO(), rep = repeatLabel(n);
-      const sig = [n.startDate, due, isToday, rep, n.desc].join('|');
+      const due = isStartDueOrOverdue(n.startDate), isToday = n.startDate === todayISO(), rep = repeatLabel(n), sl = slotMeta(n.timeSlot);
+      const sig = [n.startDate, due, isToday, rep, n.timeSlot || '', n.desc].join('|');
       if (row._sig === sig) return;
       row._sig = sig;
       row._meta.replaceChildren();
@@ -1682,6 +1746,15 @@
         const s = mk('span', 'start-pill' + (due ? ' due' : ''));
         s.textContent = isToday ? 'Today' : formatStartDate(n.startDate);
         row._meta.append(s);
+      }
+      if (sl) {
+        const sp = mk('span', 'slot-pill-tag');
+        sp.dataset.slot = sl.id;
+        const ic = makeSlotIcon(sl.id);
+        if (ic) sp.append(ic);
+        const st = document.createElement('span'); st.textContent = sl.label;
+        sp.append(st);
+        row._meta.append(sp);
       }
       if (rep) {
         const c = mk('span', 'rec-chip'), t = document.createElement('span');
@@ -1737,6 +1810,9 @@
       (function walk(p) { p.children.forEach(c => { if (isDone(c)) out.push({ n: c, parent: p }); else walk(c); }); })(root || S);
       return out;
     }
+    function setBtnIconLabel(btn, iconId, text) {
+      btn.innerHTML = '<svg class="ic"><use href="#i-' + iconId + '"/></svg><span>' + text + '</span>';
+    }
     function drawOutline() {
       paintFocusHeader();
       const root = focusRootId ? byId.get(focusRootId) : S;
@@ -1772,15 +1848,17 @@
 
       const dn = doneRoots();
       olDoneBtn.hidden = !dn.length;
-      olDoneBtn.textContent = (showDone ? 'Hide' : 'Show') + ' completed (' + dn.length + ')';
+      setBtnIconLabel(olDoneBtn, showDone ? 'eye-off' : 'eye', (showDone ? 'Hide' : 'Show') + ' completed (' + dn.length + ')');
       olClear.hidden = !showDone || !dn.length;
+      setBtnIconLabel(olClear, 'trash', 'Remove completed');
       const scopeNodes = root === S ? [...byId.values()] : (function collect(n, out) {
         for (const c of n.children) { out.push(c); collect(c, out); }
         return out;
       })(root, []);
       const parents = scopeNodes.filter(n => n.children.length);
       olExpand.hidden = !parents.length;
-      olExpand.textContent = parents.every(n => olOpen.has(n.id)) ? 'Collapse all' : 'Expand all';
+      const allExpanded = parents.every(n => olOpen.has(n.id));
+      setBtnIconLabel(olExpand, allExpanded ? 'collapse' : 'expand', allExpanded ? 'Collapse all' : 'Expand all');
       if (olDrag && olDrag.live) syncDrag();
     }
     olExpand.onclick = () => {
@@ -1801,7 +1879,7 @@
       let hit = false;
       for (const id of olFresh) {
         const n = byId.get(id), p = parentOf.get(id);
-        if (!n || !p || skip.has(id) || n.text.trim() || n.desc || n.startDate || n.children.length) continue;
+        if (!n || !p || skip.has(id) || n.text.trim() || n.desc || n.startDate || n.timeSlot || n.children.length) continue;
         takeOut(p, n); hit = true;
       }
       if (hit) indexTree();
@@ -2007,7 +2085,11 @@
       d1: '<polyline points="10 8 14 12 10 16"></polyline>',
       d2: '<polyline points="9 6 15 12 9 18"></polyline>',
       w1: '<polyline points="6 7 11 12 6 17"></polyline><polyline points="13 7 18 12 13 17"></polyline>',
-      w2: '<polyline points="5 7 10 12 5 17"></polyline><polyline points="11 7 16 12 11 17"></polyline><line x1="19" y1="7" x2="19" y2="17"></line>'
+      w2: '<polyline points="5 7 10 12 5 17"></polyline><polyline points="11 7 16 12 11 17"></polyline><line x1="19" y1="7" x2="19" y2="17"></line>',
+      morning: TIME_SLOTS[0].svg,
+      noon: TIME_SLOTS[1].svg,
+      evening: TIME_SLOTS[2].svg,
+      late: TIME_SLOTS[3].svg
     };
     const PLAN_MAIN = [
       { a: 'today', label: 'Today', c: 'var(--c-today)', icon: 'today', key: 't' },
@@ -2021,6 +2103,7 @@
       { a: 'later', days: 7, label: 'Next week', c: 'var(--c-later)', icon: 'w1' },
       { a: 'later', days: 14, label: 'In 2 weeks', c: 'var(--c-later)', icon: 'w2' }
     ];
+    const PLAN_SLOTS = TIME_SLOTS.map(s => ({ a: 'slot', slot: s.id, label: s.label, c: 'var(--slot-' + s.id + ')', icon: s.id }));
     function plannedIds() {
       try {
         const o = JSON.parse(ls.get(PLAN_IDS));
@@ -2036,7 +2119,7 @@
     function planItems() {
       refreshTree();
       const seen = new Set(plannedIds()), today = todayISO();
-      return focusCollect(false).all.filter(it => !(seen.has(it.n.id) && it.n.startDate === today));
+      return focusCollect(false).all.filter(it => !(seen.has(it.n.id) && it.n.startDate === today && it.n.timeSlot));
     }
     function planNodeAt(i) {
       const id = plan && plan.queue[i];
@@ -2064,7 +2147,19 @@
         el.onclick = () => {
           if (!plan || plan.busy) return;
           if (mode === 'main' && b.a === 'later') { planSetMode('later'); return; }
-          planApply(b.a, b.days);
+          if (mode === 'main' && b.a === 'today') {
+            const n = planCurrent();
+            if (!n) return;
+            pushUndo('plan');
+            setNodeDate(n, todayISO());
+            markPlanned(n.id, true);
+            plan.counts.today++;
+            plan.hist.push({ i: plan.i, action: 'today', id: n.id });
+            render();
+            planSetMode('slots');
+            return;
+          }
+          planApply(b.a, b.days, b.slot);
         };
         planActs.appendChild(el);
         if (!RM) el.animate([{ opacity: 0, transform: 'translateY(10px) scale(.92)' }, { opacity: 1, transform: 'none' }],
@@ -2073,17 +2168,20 @@
     }
     function planSetMode(mode) {
       plan.mode = mode;
-      planButtons(mode === 'later' ? PLAN_LATER : PLAN_MAIN, mode);
+      const list = mode === 'later' ? PLAN_LATER : mode === 'slots' ? PLAN_SLOTS : PLAN_MAIN;
+      planButtons(list, mode);
       planPaintStep();
     }
     function planPaintStep() {
       const total = plan.queue.length;
       const pos = Math.min(plan.i + 1, total);
       planBar.style.width = (total ? Math.round(plan.i / total * 100) : 100) + '%';
-      planBack.hidden = !plan.hist.length && plan.mode !== 'later';
-      planBack.lastElementChild.textContent = plan.mode === 'later' ? 'Back' : 'Undo';
+      planBack.hidden = !plan.hist.length && plan.mode === 'main';
+      planBack.lastElementChild.textContent = (plan.mode === 'later' || plan.mode === 'slots') ? 'Back' : 'Undo';
       if (plan.finished) planStepEl.textContent = '';
-      else planStepEl.textContent = plan.mode === 'later' ? 'When?' : pos + ' of ' + total;
+      else if (plan.mode === 'later') planStepEl.textContent = 'When?';
+      else if (plan.mode === 'slots') planStepEl.textContent = 'When in Today? Morning, Noon, Evening, or Late';
+      else planStepEl.textContent = pos + ' of ' + total;
       planModal.focus({ preventScroll: true });
     }
     function planPaint() {
@@ -2125,6 +2223,8 @@
       else if (n.startDate < today) { when.textContent = 'Overdue · ' + formatStartDate(n.startDate); when.className = 'due'; }
       else when.textContent = 'Today';
       meta.appendChild(when);
+      const sl = slotMeta(n.timeSlot);
+      if (sl) { const sm = document.createElement('span'); sm.textContent = '· ' + sl.label; meta.appendChild(sm); }
       const rep = repeatLabel(n);
       if (rep) { const r = document.createElement('span'); r.textContent = '· ' + rep; meta.appendChild(r); }
       const up = planUpcoming();
@@ -2149,28 +2249,41 @@
         inn.onfinish = () => { if (plan) plan.busy = false; };
       };
     }
-    function planApply(action, days) {
+    function planApply(action, days, slot) {
       const n = planCurrent();
       if (!n) return;
       pushUndo('plan');
-      if (action === 'today') { setNodeDate(n, todayISO()); markPlanned(n.id, true); }
+      if (action === 'slot') { n.timeSlot = slot; markPlanned(n.id, true); }
       else if (action === 'later') { setNodeDate(n, isoPlusDays(days || 1)); }
       else if (action === 'done') { if (n.repeat) advanceRepeat(n); else n.done = true; }
       else if (action === 'del') { takeOut(parentOf.get(n.id), n); }
-      plan.counts[action]++;
+      if (action !== 'slot') plan.counts[action]++;
       plan.hist.push({ i: plan.i, action, id: n.id });
-      const dir = { today: [0, 40], later: [70, 0], done: [0, -30], del: [-70, 0] }[action];
+      const dir = { slot: [0, 40], later: [70, 0], done: [0, -30], del: [-70, 0] }[action] || [0, 20];
       planSwap(dir[0], dir[1], () => { plan.i++; render(); planPaint(); });
     }
     function planUndo() {
       if (!plan || plan.busy) return;
       if (plan.mode === 'later') { planSetMode('main'); return; }
+      if (plan.mode === 'slots') {
+        if (plan.hist.length && plan.hist[plan.hist.length - 1].action === 'today') {
+          undo();
+          hideToastNow();
+          const h = plan.hist.pop();
+          markPlanned(h.id, false);
+          plan.counts.today = Math.max(0, plan.counts.today - 1);
+          planPaint();
+          return;
+        }
+        planSetMode('main');
+        return;
+      }
       if (!plan.hist.length) return;
       if (!undo()) { plan.hist = []; planPaintStep(); return; }
       hideToastNow();
       const h = plan.hist.pop();
       if (h.action === 'today') markPlanned(h.id, false);
-      plan.counts[h.action] = Math.max(0, plan.counts[h.action] - 1);
+      if (h.action !== 'slot') plan.counts[h.action] = Math.max(0, plan.counts[h.action] - 1);
       planSwap(0, 30, () => { plan.i = h.i; planPaint(); });
     }
     function openPlan() {
@@ -2219,10 +2332,10 @@
     planModal.addEventListener('keydown', e => {
       e.stopPropagation();
       if (!plan) return;
-      if (e.key === 'Escape') { e.preventDefault(); if (plan.mode === 'later' && !plan.finished) planSetMode('main'); else closePlan(false); return; }
+      if (e.key === 'Escape') { e.preventDefault(); if ((plan.mode === 'later' || plan.mode === 'slots') && !plan.finished) planSetMode('main'); else closePlan(false); return; }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); planUndo(); return; }
       if (plan.busy || plan.finished || e.metaKey || e.ctrlKey || e.altKey) return;
-      const list = plan.mode === 'later' ? PLAN_LATER : PLAN_MAIN;
+      const list = plan.mode === 'later' ? PLAN_LATER : plan.mode === 'slots' ? PLAN_SLOTS : PLAN_MAIN;
       let k = ['1', '2', '3', '4'].indexOf(e.key);
       if (k < 0 && plan.mode === 'main') k = list.findIndex(b => b.key === e.key.toLowerCase());
       if (k >= 0 && planActs.children[k]) { e.preventDefault(); planActs.children[k].click(); }
@@ -2257,8 +2370,9 @@
       noteDelete = $('noteDelete'), noteDeleteTxt = noteDelete.lastElementChild,
       noteCancel = $('noteCancel'),
       startDateInput = $('startDateInput'), dateHint = $('dateHint'), dateChips = $('dateChips'),
+      slotChips = $('slotChips'), slotHint = $('slotHint'),
       repChips = $('repChips'), recHint = $('recHint'), recEvery = $('recEvery'), recCount = $('recCount'), recUnit = $('recUnit');
-    let nmRepeat = '';
+    let nmRepeat = '', nmSlot = '';
     let nmTimer = null, nmUndo = false, nmDownOn = null, nmSnapshot = null;
     let modalCloseTimer = null, modalOpenedAt = 0, delArmTimer = null;
 
@@ -2282,6 +2396,16 @@
       b.onclick = () => { startDateInput.value = f(); if (!f()) setModalRepeat(''); refreshModal(); };
       dateChips.append(b);
     });
+    TIME_SLOTS.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'slot-pill'; b._slot = b.dataset.slot = s.id;
+      b.innerHTML = '<svg viewBox="0 0 24 24">' + s.svg + '</svg><span>' + s.label + '</span>';
+      b.onclick = () => {
+        nmSlot = nmSlot === s.id ? '' : s.id;
+        refreshModal();
+      };
+      slotChips.append(b);
+    });
     REPEAT_CHIPS.forEach(([v, label]) => {
       const b = mkBtn('chip', label); b._v = v;
       b.onclick = () => { setModalRepeat(v); refreshModal(); };
@@ -2292,6 +2416,7 @@
       const s = raw.toLowerCase().trim().replace(/\s+/g, ' ');
       const today = todayISO();
       let m;
+      if (SLOT_ORDER[s] !== undefined) return { slot: s };
       if (REPEAT_KINDS.includes(s)) return { freq: s, every: 1 };
       if ((m = s.match(/^every (?:(\d{1,3}) )?(day|weekday|week|month|year)s?$/))) {
         const f = { day: 'daily', weekday: 'weekdays', week: 'weekly', month: 'monthly', year: 'yearly' }[m[2]];
@@ -2326,8 +2451,9 @@
       if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.isComposing || !noteQuick.value.trim()) return;
       e.preventDefault();
       const r = parseWhen(noteQuick.value);
-      if (!r) { noteQuick.classList.add('bad'); toast('Try "friday", "25 dec" or "every 2 weeks"'); return; }
+      if (!r) { noteQuick.classList.add('bad'); toast('Try "friday", "25 dec", "morning" or "every 2 weeks"'); return; }
       if (r.date) startDateInput.value = r.date;
+      if (r.slot) nmSlot = r.slot;
       if (r.freq) setModalRepeat(r.freq, r.every);
       noteQuick.value = '';
       refreshModal();
@@ -2336,6 +2462,13 @@
     function refreshModal() {
       const iso = validISO(startDateInput.value);
       const n = Math.max(1, Math.floor(Number(recCount.value) || 1));
+      const sl = slotMeta(nmSlot);
+      slotHint.textContent = sl ? sl.label : 'Any time';
+      [...slotChips.children].forEach(b => {
+        const on = b._slot === nmSlot;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       recEvery.hidden = !nmRepeat || nmRepeat === 'weekdays';
       recUnit.textContent = nmRepeat ? REPEAT_WORDS[nmRepeat][n > 1 ? 1 : 0] : '';
       if (nmRepeat) {
@@ -2361,9 +2494,10 @@
       const rep = nmRepeat;
       const ev = rep && rep !== 'weekdays' ? Math.max(1, Math.floor(Number(recCount.value) || 1)) : 1;
       const start = validISO(startDateInput.value) || (rep ? todayISO() : '');
-      const oldStart = n.startDate || '', oldRep = n.repeat || '';
+      const slot = nmSlot;
+      const oldStart = n.startDate || '', oldRep = n.repeat || '', oldSlot = n.timeSlot || '';
       const timing = rep !== oldRep || ev !== (n.every || 1) || start !== oldStart;
-      if (text === n.text && desc === (n.desc || '') && !timing) return;
+      if (text === n.text && desc === (n.desc || '') && !timing && slot === oldSlot) return;
       if (!nmUndo) { olStep('update task'); nmUndo = true; }
       n.text = text; n.desc = desc;
       if (timing) {
@@ -2374,6 +2508,7 @@
         } else { delete n.repeat; delete n.every; delete n.repeatDay; }
         if (start) n.startDate = start; else delete n.startDate;
       }
+      if (slot) n.timeSlot = slot; else delete n.timeSlot;
       schedule();
     }
     function disarmDelete() {
@@ -2416,6 +2551,7 @@
       noteModalTitle.value = node.text || '';
       noteArea.value = node.desc || '';
       startDateInput.value = node.startDate || '';
+      nmSlot = SLOT_ORDER[node.timeSlot] !== undefined ? node.timeSlot : '';
       nmRepeat = REPEAT_KINDS.includes(node.repeat) ? node.repeat : '';
       recCount.value = String(node.every || 1);
       noteQuick.value = ''; noteQuick.classList.remove('bad');
@@ -2601,18 +2737,25 @@
           act.push({ n: c, parent: node });
         }
       })(S);
-      const bucket = it => it.n.startDate ? 0 : 1;
-      const sorted = act.map((it, i) => ({ it, i, b: bucket(it) })).sort((x, y) =>
-        x.b - y.b ||
-        (x.b === 0 ? x.it.n.startDate.localeCompare(y.it.n.startDate) : 0) ||
+      const slotRank = it => {
+        const s = it.n.timeSlot;
+        return SLOT_ORDER[s] !== undefined ? SLOT_ORDER[s] : TIME_SLOTS.length;
+      };
+      const sorted = act.map((it, i) => ({ it, i, sr: slotRank(it) })).sort((x, y) =>
+        x.sr - y.sr ||
+        (x.it.n.startDate || '').localeCompare(y.it.n.startDate || '') ||
         x.i - y.i);
-      const all = sorted.map((x, k) => ({ ...x.it, dividerBefore: k > 0 && x.b !== sorted[k - 1].b }));
-      return { all, dn };
+      const capped = sorted.slice(0, FOCUS_LIMIT);
+      const all = capped.map((x, k) => {
+        const slotId = x.it.n.timeSlot && SLOT_ORDER[x.it.n.timeSlot] !== undefined ? x.it.n.timeSlot : 'unslotted';
+        const prevSlotId = k > 0 ? (capped[k - 1].it.n.timeSlot && SLOT_ORDER[capped[k - 1].it.n.timeSlot] !== undefined ? capped[k - 1].it.n.timeSlot : 'unslotted') : null;
+        return { ...x.it, slotGroup: slotId !== prevSlotId ? slotId : null };
+      });
+      return { all, totalActive: sorted.length, dn };
     }
     function focusSpecs() {
-      const { all, dn } = focusCollect(true);
-      const items = all.slice(0, FOCUS_LIMIT);
-      return [{ key: 'focus', add: S, addTop: true, items, done: dn, more: all.length - items.length, placeholder: '+Add' }];
+      const { all, totalActive, dn } = focusCollect(true);
+      return [{ key: 'focus', add: S, addTop: true, items: all, done: dn, more: totalActive - all.length, placeholder: '+Add' }];
     }
 
     /* ===== Calendar ===== */
@@ -2771,11 +2914,15 @@
       titleRow.append(li._t, li._rec);
       li._d = mk('div', 'd');
       li._start = mk('span', 'start-pill'); li._start.hidden = true;
+      li._slotTag = mk('span', 'slot-pill-tag'); li._slotTag.hidden = true;
+      const pillsRow = mk('div', 'meta-pills');
+      pillsRow.style.display = 'flex'; pillsRow.style.flexWrap = 'wrap'; pillsRow.style.alignItems = 'center'; pillsRow.style.gap = '4px';
+      pillsRow.append(li._start, li._slotTag);
       li._n = mk('span', 'n');
       li._ring = mk('span', 'ring');
       li._prog = mk('span', 'prog'); li._prog.append(li._ring, li._n);
       li._ctx = mk('div', 'ctx'); li._ctx.hidden = true;
-      const body = mk('div', 'body'); body.append(li._ctx, titleRow, li._d, li._start);
+      const body = mk('div', 'body'); body.append(li._ctx, titleRow, li._d, pillsRow);
       const go = mkBtn('ac', '<svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>', 'Show in All');
       li.append(li._dot, body, li._prog, go);
 
@@ -2878,6 +3025,17 @@
       li._start.textContent = shown;
       li._start.classList.toggle('due', !!shown && isStartDueOrOverdue(n.startDate));
 
+      const sl = !focusMode ? slotMeta(n.timeSlot) : null;
+      li._slotTag.hidden = !sl;
+      if (sl) {
+        li._slotTag.dataset.slot = sl.id;
+        li._slotTag.replaceChildren();
+        const ic = makeSlotIcon(sl.id);
+        if (ic) li._slotTag.append(ic);
+        const st = document.createElement('span'); st.textContent = sl.label;
+        li._slotTag.append(st);
+      }
+
       li._dot.setAttribute('aria-pressed', String(r.done));
       li._dot.setAttribute('aria-label', 'Mark “' + (n.text || 'goal') + (r.done ? '” incomplete' : '” complete'));
       li._dot.title = r.done ? 'Mark incomplete' : (rep ? 'Done for now: moves to the next date' : 'Mark complete');
@@ -2904,17 +3062,36 @@
       }
       return h;
     }
+    function makeSlotHeader(slotId) {
+      const h = document.createElement('li');
+      h.className = 'slot-hd';
+      if (slotId === 'unslotted') {
+        h.textContent = 'Unscheduled time';
+        return h;
+      }
+      h.dataset.slot = slotId;
+      const m = slotMeta(slotId);
+      const ic = makeSlotIcon(slotId);
+      if (ic) h.append(ic);
+      const sp = document.createElement('span');
+      sp.textContent = m ? m.label : slotId;
+      h.append(sp);
+      return h;
+    }
     function placeItems(ul, items, animate, rowMap) {
       const seen = new Set();
       let prev = null;
       let rowIndex = 0;
-      ul.querySelectorAll(':scope > .pin-divider, :scope > .day-hd').forEach(el => el.remove());
+      ul.querySelectorAll(':scope > .pin-divider, :scope > .day-hd, :scope > .slot-hd').forEach(el => el.remove());
       const place = el => {
         ul.insertBefore(el, prev ? prev.nextElementSibling : ul.firstElementChild);
         prev = el;
       };
       for (const it of items) {
         if (it.head) { place(makeDayHeader(it)); continue; }
+        if (focusMode && !calMode && it.slotGroup) {
+          place(makeSlotHeader(it.slotGroup));
+        }
         const id = it.key || it.n.id;
         seen.add(id);
         if (it.dividerBefore) {
