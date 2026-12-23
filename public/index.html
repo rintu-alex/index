@@ -937,6 +937,32 @@
         .cx-grid .cx-ev { margin-left:1px; margin-right:1px; padding:0 3px; font-size:11px; }
       .cx-sw { width:34px; height:34px; }
     }
+
+        /* ===== Motion ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .ol-in { position:relative; }
+      .tab.on svg { animation:tabPop .42s cubic-bezier(.34,1.5,.64,1); }
+      @keyframes tabPop { 0% { transform:scale(.82); } 100% { transform:none; } }
+      .chip, .cal-day, .cal-btn, .cx-ev, .add-inp, .pa, .ol-add {
+        transition:transform .28s cubic-bezier(.34,1.5,.64,1), background-color .2s ease, color .2s ease, box-shadow .2s ease;
+      }
+      .tab { transition:transform .28s cubic-bezier(.34,1.5,.64,1), background-color .2s ease, color .2s ease; }
+      .tab:active, .chip:active, .cal-day:active, .cal-btn:active, .ol-add:active { transform:scale(.93); }
+      .cx-ev:active { transform:scale(.97); }
+      li.row:active { transform:scale(.975); }
+      .chip.on, .slot-pill.on { animation:pickPop .34s cubic-bezier(.34,1.5,.64,1); }
+      @keyframes pickPop { 0% { transform:scale(.92); } 100% { transform:none; } }
+      #yearView { animation:yearIn .34s var(--ease-spring); }
+      @keyframes yearIn { from { opacity:0; transform:translateY(18px) scale(.985); } }
+      @media (max-width: 640px) {
+        .modal { animation-duration:.46s; }
+        .modal-backdrop.closing .modal { animation-name:sheetOut; }
+        @keyframes sheetIn { from { transform:translateY(100%); } to { transform:none; } }
+        @keyframes sheetOut { from { transform:none; } to { transform:translateY(45%); opacity:0; } }
+        #noteModal .modal-hd, #planModal .modal-hd { touch-action:none; }
+      }
+    }
+    
   </style>
 </head>
 
@@ -4529,6 +4555,141 @@
     paintChip();
     pull().then(maybeAutoPlan);
   </script>
+
+  <script>
+    /* ===== Motion ===== */
+    (() => {
+      document.addEventListener('touchstart', () => {}, { passive: true }); // lets iPhone show press effects
+      if (RM) return;
+      const SOFT = 'cubic-bezier(.22,1,.36,1)';
+      const moving = new WeakMap();
+      let before = null, still = false;
+
+      const slide = (el, x, y) => el.animate(
+        [{ opacity: 0, transform: `translate(${x}px,${y}px)` }, { opacity: 1, transform: 'none' }],
+        { duration: 380, easing: SOFT });
+      const rowsNow = () => [...document.querySelectorAll('#olList > .ol-row, #cols li.row')].filter(r => r.offsetParent);
+      const scrollerOf = r => r.closest('#outline, .col');
+
+      /* Remember where each row is, before the list changes */
+      function remember() {
+        if (before || (olDrag && olDrag.live)) return;
+        const host = olHost.getBoundingClientRect();
+        const box = olList.parentElement.getBoundingClientRect();
+        before = new Map(rowsNow().map(r => {
+          const b = r.getBoundingClientRect();
+          return [r, { y: b.top + scrollerOf(r).scrollTop, top: b.top - box.top, left: b.left - box.left, w: b.width,
+            seen: b.bottom > host.top && b.top < innerHeight, outline: r.classList.contains('ol-row') }];
+        }));
+        queueMicrotask(play);
+      }
+
+      /* Then move each row smoothly from its old place to its new place */
+      function play() {
+        const old = before, skip = still;
+        before = null; still = false;
+        const leaving = [...cols.querySelectorAll('li.row')].filter(r => !r._it);
+        if (skip) { leaving.forEach(r => r.remove()); return; }
+        leaving.map(r => [r, r.offsetTop, r.offsetLeft, r.offsetWidth]).forEach(([r, t, l, w]) => {
+          Object.assign(r.style, { position: 'absolute', top: t + 'px', left: l + 'px', width: w + 'px', pointerEvents: 'none' });
+        });
+        if (!old.size) return;
+        const now = rowsNow().filter(r => r._it || r.classList.contains('ol-row'));
+        now.forEach(r => { const a = moving.get(r); if (a) a.cancel(); });
+        const spots = now.map(r => { const b = r.getBoundingClientRect(); return [r, b.top + scrollerOf(r).scrollTop, b.top < innerHeight && b.bottom > 0]; });
+        let fresh = 0;
+        const wait = [...old].some(([r, o]) => o.outline && !r.isConnected && r._n && r._n.done) ? 190 : 0; // let a finished task leave first
+        const hadOutline = [...old.values()].some(o => o.outline);
+        for (const [r, y, seen] of spots) {
+          const o = old.get(r);
+          if (o) {
+            const d = o.y - y;
+            if (Math.abs(d) < 1 || !(seen || o.seen)) continue;
+            moving.set(r, r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 420, delay: wait, easing: SOFT, fill: 'backwards' }));
+          } else if (hadOutline && seen && r.classList.contains('ol-row')) {
+            moving.set(r, r.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }],
+              { duration: 340, delay: Math.min(fresh++ * 22, 180), easing: SOFT, fill: 'backwards' }));
+          }
+        }
+        /* Rows that left the All list fade away instead of vanishing */
+        let ghosts = 0;
+        for (const [r, o] of old) {
+          if (!o.outline || r.isConnected || !o.seen || olHost.hidden || ghosts++ > 14) continue;
+          const g = r.cloneNode(true), done = !!(r._n && r._n.done);
+          g.querySelector('textarea').value = r._ta.value;
+          g.inert = true;
+          g.classList.remove('sel');
+          g.classList.toggle('done', done);
+          Object.assign(g.style, { position: 'absolute', top: o.top + 'px', left: o.left + 'px', width: o.w + 'px', pointerEvents: 'none', borderColor: 'transparent' });
+          olList.parentElement.append(g);
+          g.animate(done
+            ? [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 0, transform: 'translateX(36px)' }]
+            : [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }],
+            { duration: done ? 300 : 160, easing: 'ease', fill: 'forwards' }).onfinish = () => g.remove();
+        }
+      }
+      const drawAll = drawOutline, drawCols = drawColumns;
+      drawOutline = function () { remember(); drawAll(); };
+      drawColumns = function () { remember(); drawCols(); };
+
+      /* Change of view, week and year slide in the direction you move */
+      const place = () => inAll() ? 0 : focusMode ? 1 : 2;
+      const viewOld = setView;
+      setView = function (v) {
+        const from = place();
+        still = true;
+        viewOld(v);
+        const d = Math.sign(place() - from);
+        if (d) slide(inAll() ? olHost : cols, d * 36, 0);
+      };
+      const weekOld = calMove;
+      calMove = function (k) {
+        still = true;
+        weekOld(k);
+        [cols, $('calStrip'), $('cxIn').parentElement].forEach(el => slide(el, k * 44, 0));
+      };
+      const yearOld = yearMove;
+      yearMove = function (k) { yearOld(k); slide(yrGrid, k * 44, 0); };
+
+      /* Phone: pull the pop-up down by its header to close it */
+      const closeNote = closeNoteModal, closeP = closePlan;
+      closeNoteModal = function (...a) { noteModal.firstElementChild.style.animation = ''; closeNote(...a); };
+      closePlan = function (...a) { planModal.firstElementChild.style.animation = ''; closeP(...a); };
+      [[noteModal, () => closeNoteModal(true)], [planModal, () => closePlan(false)]].forEach(([back, close]) => {
+        const sheet = back.firstElementChild, head = sheet.querySelector('.modal-hd');
+        let p = null;
+        head.addEventListener('pointerdown', e => {
+          if (isMobile() && e.pointerType !== 'mouse' && !e.target.closest('button')) p = { id: e.pointerId, y: e.clientY, at: e.timeStamp, d: 0, on: false };
+        });
+        head.addEventListener('pointermove', e => {
+          if (!p || e.pointerId !== p.id) return;
+          p.d = Math.max(0, e.clientY - p.y);
+          if (!p.on && p.d > 8) {
+            p.on = true;
+            try { head.setPointerCapture(p.id); } catch (err) {}
+            if (document.activeElement) document.activeElement.blur();
+            sheet.style.animation = 'none';
+          }
+          if (p.on) sheet.style.transform = `translateY(${p.d}px)`;
+        });
+        const end = e => {
+          if (!p || e.pointerId !== p.id) return;
+          const { d, on, at } = p;
+          p = null;
+          if (!on) return;
+          const go = e.type === 'pointerup' && (d > 130 || (d > 30 && d / (e.timeStamp - at) > .6));
+          sheet.style.transform = '';
+          const a = sheet.animate([{ transform: `translateY(${d}px)` }, { transform: go ? 'translateY(100%)' : 'none' }],
+            { duration: go ? 220 : 380, easing: go ? 'ease-out' : SOFT, fill: go ? 'forwards' : 'none' });
+          if (go) a.onfinish = () => { close(); setTimeout(() => a.cancel(), 180); };
+        };
+        head.addEventListener('pointerup', end);
+        head.addEventListener('pointercancel', end);
+      });
+    })();
+  </script>
+
+  
 </body>
 
 </html>
