@@ -809,6 +809,115 @@
       .ol-t { font-size:16px; }
       .qd-item .date-input { width:160px; }
     }
+
+    /* ===== Year Context: weekly strip, annual grid, editor ===== */
+    :root { --we:color-mix(in srgb, var(--ink) 6%, var(--bg)); }
+    .col.we:not(.day-over) { background:var(--we); }
+    .cal-day.we:not(.on) { background:var(--we); }
+    .cx-ev {
+      display:flex; align-items:center; gap:4px; min-width:0; overflow:hidden; cursor:pointer; text-align:left;
+      border:0; border-left:3px solid var(--cc); border-radius:4px; padding:0 6px;
+      background:color-mix(in srgb, var(--cc) 30%, var(--bg)); color:var(--ink); font-size:11.5px; font-weight:500; line-height:1.25;
+    }
+    .cx-ev:hover { background:color-mix(in srgb, var(--cc) 46%, var(--bg)); }
+    .cx-ev:focus-visible, .yr-d:focus-visible, .cx-bg button:focus-visible { outline:2px solid var(--ring-fill); outline-offset:-2px; z-index:3; }
+    .cx-ev .cx-tt { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .cx-ev svg { width:10px; height:10px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; opacity:.7; }
+    .cx-ev .cx-go { flex:none; opacity:.75; }
+    .cx-ev .cx-go:last-child { margin-left:auto; }
+
+    #cxStrip { flex:none; border-bottom:1px solid var(--line); }
+    #cxStrip[hidden] { display:none; }
+    .cx-hd { display:flex; align-items:center; gap:8px; min-height:26px; padding:4px 14px 2px; font-size:11.5px; font-weight:600; color:var(--dim); }
+    .cx-hd small { font-size:11px; font-weight:400; }
+    .cx-hd button { margin-left:auto; border:0; background:transparent; color:var(--sub); font-size:12px; font-weight:500; padding:4px 8px; border-radius:6px; cursor:pointer; }
+    .cx-hd button[hidden] { display:none; }
+    .cx-scroll { max-height:122px; overflow-y:auto; overflow-x:hidden; scrollbar-width:none; }
+    .cx-scroll::-webkit-scrollbar { display:none; }
+    .cx-in { position:relative; margin:0 auto; min-height:32px; }
+    .cx-bg, .cx-grid { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); }
+    .cx-bg { position:absolute; inset:0; }
+    .cx-bg button { min-width:0; border:0; border-right:1px solid var(--line); background:transparent; cursor:pointer; }
+    .cx-bg button:last-child { border-right:0; }
+    .cx-bg button.we { background:var(--we); }
+    .cx-bg button:hover { background:var(--hover); }
+    .cx-grid { position:relative; grid-auto-rows:22px; row-gap:3px; padding:3px 0 7px; pointer-events:none; }
+    .cx-grid .cx-ev { margin:0 4px; pointer-events:auto; }
+    .cx-grid .cl { border-left-style:dashed; border-radius:0 4px 4px 0; margin-left:0; }
+    .cx-grid .cr { border-radius:4px 0 0 4px; margin-right:0; }
+    .cx-grid .cl.cr { border-radius:0; }
+
+    #yearView { position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; background:var(--bg); outline:0; }
+    #yearView[hidden] { display:none; }
+    .yr-hd { flex:none; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; padding:calc(10px + env(safe-area-inset-top)) 12px 8px; }
+    .yr-name { font-weight:600; font-size:14px; }
+    .yr-nav { display:flex; align-items:center; gap:4px; }
+    .yr-nav b { min-width:84px; text-align:center; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; }
+    #yrPrev .ic { transform:rotate(180deg); }
+    .yr-tools { display:flex; justify-content:flex-end; align-items:center; gap:2px; }
+    .yr-tools .b { gap:0; white-space:pre; }
+    .yr-scroll { flex:1; min-height:0; overflow:auto; padding:0 12px calc(12px + env(safe-area-inset-bottom)); scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 20%, transparent) transparent; }
+    .yr-grid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:0 8px; min-width:1080px; min-height:100%; user-select:none; -webkit-user-select:none; }
+    .yr-m { min-width:0; display:flex; flex-direction:column; }
+    .yr-mh { position:sticky; top:0; z-index:4; flex:none; padding:5px 0; text-align:center; font-size:12px; font-weight:500; letter-spacing:.03em; background:var(--bg); border-bottom:1px solid var(--dim); }
+    .yr-mb { position:relative; flex:1; display:grid; grid-template-rows:repeat(31, minmax(23px, 1fr)); }
+    .yr-d { display:flex; align-items:center; gap:4px; padding-left:4px; border-bottom:1px solid var(--hair); cursor:pointer; font-size:11.5px; font-variant-numeric:tabular-nums; }
+    .yr-d b { width:15px; font-weight:500; }
+    .yr-d small { font-size:10px; color:var(--dim); }
+    .yr-d.we { background:color-mix(in srgb, var(--ink) 9%, var(--bg)); }
+    .yr-d.we b { font-weight:600; }
+    .yr-d:hover { background:var(--active); }
+    .yr-d.today b { color:light-dark(#dc2626, #f87171); font-weight:700; }
+    .yr-d.pick, .yr-d.pick:hover { background:color-mix(in srgb, var(--ring-fill) 34%, var(--bg)); }
+    .yr-evs { position:absolute; inset:0 0 0 41px; pointer-events:none; }
+    .yr-evs .cx-ev { position:absolute; pointer-events:auto; font-size:11px; padding:0 4px; }
+    .yr-evs .cx-ev.lg { align-items:flex-start; padding-top:4px; }
+    .yr-evs .cx-ev.lg .cx-tt { white-space:normal; overflow-wrap:anywhere; }
+    .yr-evs .cx-ev.lg svg { margin-top:2px; }
+    .yr-evs .cx-ev.vt { writing-mode:vertical-rl; align-items:center; padding:4px 0; font-size:10.5px; line-height:1; }
+    .yr-evs .cx-ev.vt .cx-tt { white-space:nowrap; }
+    .yr-evs .cx-ev.vt svg { margin:0; }
+    .yr-evs .cx-ev.mk { padding:0; background:var(--cc); }
+    .yr-evs .cx-ev.mk > * { display:none; }
+    .yr-evs .cx-ev.cl { border-top-left-radius:0; border-top-right-radius:0; }
+    .yr-evs .cx-ev.cr { border-bottom-left-radius:0; border-bottom-right-radius:0; }
+
+    #cxTip { position:fixed; z-index:90; max-width:280px; padding:9px 12px; border-radius:9px; background:var(--sel); border:1px solid var(--hair); box-shadow:var(--shadow); font-size:12px; color:var(--sub); pointer-events:none; }
+    #cxTip[hidden] { display:none; }
+    #cxTip b { display:block; color:var(--ink); font-size:13px; font-weight:600; overflow-wrap:anywhere; }
+    #cxTip p { margin-top:4px; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:8; -webkit-box-orient:vertical; overflow:hidden; }
+
+    #cxModal .modal { width:min(480px, 100%); }
+    #cxForm { display:flex; flex-direction:column; min-height:0; }
+    .cx-body { display:flex; flex-direction:column; gap:14px; padding:16px; overflow-y:auto; }
+    .cx-two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .cx-f { display:flex; flex-direction:column; gap:6px; min-width:0; font-size:12.5px; font-weight:600; }
+    .cx-f .date-input { width:100%; min-height:42px; font-weight:400; }
+    .cx-f textarea { min-height:84px; resize:vertical; border:0; outline:0; border-radius:10px; padding:10px 12px; background:var(--hover); font-weight:400; font-size:14px; line-height:1.5; }
+    .cx-f textarea:focus { box-shadow:0 0 0 2px color-mix(in srgb, var(--ink) 10%, transparent); }
+    .cx-sws { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .cx-sw { width:26px; height:26px; border:0; border-radius:50%; background:var(--cc); cursor:pointer; }
+    .cx-sw.on { outline:2px solid var(--ink); outline-offset:2px; }
+    #cxColor { width:34px; height:28px; padding:0; border:0; background:transparent; cursor:pointer; border-radius:6px; }
+    .cx-msg { min-height:16px; font-size:12px; color:var(--sub); }
+    .cx-msg.bad { color:light-dark(#dc2626, #f87171); }
+
+    @media (max-width: 640px) {
+      .yr-hd { grid-template-columns:1fr auto; }
+      .yr-nav { grid-column:1 / -1; grid-row:2; justify-content:space-between; }
+      .yr-tools .b { min-height:44px; padding:6px 8px; }
+      .yr-grid { grid-template-columns:minmax(0, 1fr); min-width:0; }
+      .yr-mb { grid-template-rows:none; grid-auto-rows:40px; }
+      .yr-d { font-size:14px; gap:8px; }
+      .yr-d b { width:20px; }
+      .yr-d small { font-size:12px; }
+      .yr-evs { left:62px; }
+      .yr-x { display:none; }
+      .yr-evs .cx-ev { font-size:13px; }
+      .cx-hd button { min-height:36px; }
+      .cx-grid .cx-ev { margin-left:1px; margin-right:1px; padding:0 3px; font-size:11px; }
+      .cx-sw { width:34px; height:34px; }
+    }
   </style>
 </head>
 
@@ -955,6 +1064,7 @@
   <div id="calbar" hidden>
     <div class="cal-hd">
       <span class="cal-title" id="calTitle"></span>
+      <button class="cal-btn" id="calYear" type="button" title="Open the annual grid">Year Context</button>
       <button class="cal-btn" id="calNone" type="button">No date</button>
       <button class="cal-btn" id="calNow" type="button">This week</button>
       <button class="cal-btn" id="calPrev" type="button" title="Previous week" aria-label="Previous week">
@@ -967,6 +1077,10 @@
     <div class="cal-strip" id="calStrip"></div>
   </div>
 
+  <div id="cxStrip" hidden>
+    <div class="cx-hd"><span>Multi-day Context</span><small id="cxCount"></small><button id="cxYear2" type="button" hidden>Year Context</button></div>
+    <div class="cx-scroll"><div class="cx-in" id="cxIn"></div></div>
+  </div>
   <div id="cols" hidden></div>
   <div id="outline" hidden>
     <div class="ol-in">
@@ -1078,6 +1192,60 @@
       </div>
     </div>
   </div>
+
+  <!-- Year Context: annual grid -->
+  <div id="yearView" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Year Context">
+    <div class="yr-hd">
+      <span class="yr-name">Year Context</span>
+      <div class="yr-nav">
+        <button class="cal-btn" id="yrPrev" type="button"><svg class="ic"><use href="#i-chev" /></svg></button>
+        <b id="yrTitle" aria-live="polite"></b>
+        <button class="cal-btn" id="yrNext" type="button"><svg class="ic"><use href="#i-chev" /></svg></button>
+      </div>
+      <div class="yr-tools">
+        <button class="b" id="yrNow" type="button">This year</button>
+        <button class="b" id="yrAdd" type="button" title="Add an entry (N)">+ Add</button>
+        <button class="b" id="yrImp" type="button" title="Merge entries from a JSON or CSV file">Import</button>
+        <button class="b" id="yrJson" type="button" title="Export all entries as JSON"><span class="yr-x">Export </span>JSON</button>
+        <button class="b" id="yrCsv" type="button" title="Export all entries as CSV"><span class="yr-x">Export </span>CSV</button>
+        <button class="peek-close" id="yrClose" type="button" title="Close (Esc)" aria-label="Close"><svg class="ic"><use href="#i-x" /></svg></button>
+      </div>
+    </div>
+    <div class="yr-scroll" id="yrScroll"><div class="yr-grid" id="yrGrid"></div></div>
+  </div>
+
+  <!-- Year Context: entry editor -->
+  <div class="modal-backdrop" id="cxModal" hidden role="dialog" aria-modal="true" aria-label="Context entry">
+    <div class="modal">
+      <form id="cxForm" novalidate>
+        <div class="modal-hd">
+          <div class="hd-main">
+            <div class="hd-kicker" id="cxKicker"></div>
+            <input class="modal-title" id="cxTitle" type="text" autocomplete="off" placeholder="Title" aria-label="Title">
+          </div>
+          <button class="peek-close" id="cxClose" type="button" title="Close (Esc)" aria-label="Close"><svg class="ic"><use href="#i-x" /></svg></button>
+        </div>
+        <div class="cx-body">
+          <div class="cx-two">
+            <label class="cx-f">Start<input class="date-input" id="cxStart" type="date"></label>
+            <label class="cx-f">End<input class="date-input" id="cxEnd" type="date"></label>
+          </div>
+          <div class="cx-f">Category<div class="nm-chips" id="cxCats" role="group" aria-label="Category"></div></div>
+          <div class="cx-f">Repeat<div class="nm-chips" id="cxReps" role="group" aria-label="Repeat"></div></div>
+          <div class="cx-f">Color<div class="cx-sws"><div class="cx-sws" id="cxSws" role="group" aria-label="Color"></div><input id="cxColor" type="color" title="Custom color" aria-label="Custom color"></div></div>
+          <label class="cx-f">Description<textarea id="cxDesc"></textarea></label>
+          <div class="cx-msg" id="cxMsg" aria-live="polite"></div>
+        </div>
+        <div class="modal-ft">
+          <div class="ft-left"><button class="b del" id="cxDel" type="button">Delete</button></div>
+          <button class="b" id="cxCancel" type="button">Cancel</button>
+          <button class="b on" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="cxTip" role="tooltip" hidden></div>
+  <input type="file" id="cxFile" accept=".json,.csv,application/json,text/csv" style="display:none">
 
   <div id="toast" hidden></div>
   <input type="file" id="file" accept=".json,application/json" style="display:none">
@@ -2321,7 +2489,7 @@
     }
     function maybeAutoPlan() {
       if (!CONFIG.autoPlan || document.hidden || query || olDrag || dragState) return;
-      if (!planModal.hidden || !noteModal.hidden || editingNode) return;
+      if (!planModal.hidden || !noteModal.hidden || editingNode || !yearView.hidden || !cxModal.hidden) return;
       const a = document.activeElement;
       if (a && (a._row || (a.tagName === 'INPUT' && a.value))) return;
       const today = todayISO();
@@ -2818,7 +2986,7 @@
         const out = calNoDate ? [noneSpec] : [];
         for (const [iso, list] of cd.days) {
           const isToday = iso === cd.today;
-          out.push({ key: 'day-' + iso, add: S, addDate: iso, day: iso, placeholder: '+Add',
+          out.push({ key: 'day-' + iso, add: S, addDate: iso, day: iso, we: isWeekend(iso), placeholder: '+Add',
             items: [{ head: qdHint(iso), cls: isToday ? 'today' : '', iso }, ...groupBySlot(list, isToday ? cd.overdue : [])],
             done: cd.done.filter(it => it.n.startDate === iso) });
         }
@@ -2855,6 +3023,8 @@
     }
     function renderCalBar() {
       $('calbar').hidden = !calMode;
+      $('calYear').hidden = !calWide();
+      renderStrip();
       if (!calMode || !calData) return;
       const end = addDays(calWeek, 6);
       const part = iso => Number(iso.slice(8)) + ' ' + MONTHS[Number(iso.slice(5, 7)) - 1];
@@ -2873,7 +3043,7 @@
         const has = list.length || (isToday && calData.overdue.length);
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'cal-day' + (iso === calDay && !calNoDate ? ' on' : '') + (isToday ? ' today' : '') + (has ? ' has' : '');
+        b.className = 'cal-day' + (iso === calDay && !calNoDate ? ' on' : '') + (isToday ? ' today' : '') + (has ? ' has' : '') + (isWeekend(iso) ? ' we' : '');
         b.setAttribute('aria-label', dayLabel(iso, calData.today));
         const wd = document.createElement('small');
         wd.textContent = new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short' });
@@ -2906,6 +3076,519 @@
     }
     bindSwipe(cols);
     bindSwipe($('calbar'));
+
+    /* ===== Year Context =====
+       All-day entries with their own storage key. They never enter the task tree (S),
+       so All, Today, No date, Plan, counts and cloud sync do not see them. */
+    const CX_KEY = 'index-context-v1';
+    const CX_CATS = { context: ['Context', '#8b5cf6'], birthday: ['Birthday', '#ec4899'], event: ['Event', '#f59e0b'] };
+    const CX_REPS = { none: 'None', yearly: 'Yearly', monthly: 'Monthly' };
+    const CX_COLORS = ['#8b5cf6', '#ec4899', '#f59e0b', '#ef4444', '#22c55e', '#14b8a6', '#3b82f6', '#94a3b8'];
+    const CX_FIELDS = ['id', 'title', 'description', 'startDate', 'endDate', 'color', 'category', 'repeat'];
+    const CX_DAYS = ['SU', 'M', 'T', 'W', 'R', 'F', 'SA'];
+    const YR_MIN = 1900, YR_MAX = 2200;
+    const yearView = $('yearView'), yrGrid = $('yrGrid'), cxModal = $('cxModal'), cxTip = $('cxTip'), cxStrip = $('cxStrip'),
+      cxTitle = $('cxTitle'), cxStart = $('cxStart'), cxEnd = $('cxEnd'), cxDesc = $('cxDesc'), cxColor = $('cxColor'), cxMsg = $('cxMsg');
+
+    const dayNum = iso => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; };
+    const daysApart = (a, b) => dayNum(b) - dayNum(a);
+    const dowOf = iso => (dayNum(iso) % 7 + 11) % 7;
+    const isWeekend = iso => dowOf(iso) % 6 === 0;
+    const daysIn = (y, m) => new Date(y, m + 1, 0).getDate();
+    const ymd = (y, m, d) => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+
+    function cxProblem(it) {
+      if (!it.title) return 'Enter a title.';
+      if (!it.startDate) return 'Select a valid start date.';
+      if (it.endDate < it.startDate) return 'The end date must be on or after the start date.';
+      const len = daysApart(it.startDate, it.endDate) + 1;
+      if (it.repeat === 'monthly' && len > 28) return 'A monthly entry can be 28 days long at most.';
+      if (it.repeat === 'yearly' && len > 365) return 'A yearly entry can be 365 days long at most.';
+      return '';
+    }
+    function cxClean(r) {
+      if (!r || typeof r !== 'object') return null;
+      const str = v => String(v == null ? '' : v).trim(), low = v => str(v).toLowerCase();
+      const cat = Object.hasOwn(CX_CATS, low(r.category)) ? low(r.category) : 'context';
+      const start = validISO(str(r.startDate)), rawEnd = str(r.endDate);
+      if (rawEnd && !validISO(rawEnd)) return null;
+      const it = {
+        id: str(r.id) || uid() + uid(), title: str(r.title), description: str(r.description),
+        startDate: start, endDate: rawEnd || start,
+        color: /^#[0-9a-f]{6}$/.test(low(r.color)) ? low(r.color) : CX_CATS[cat][1],
+        category: cat, repeat: Object.hasOwn(CX_REPS, low(r.repeat)) ? low(r.repeat) : 'none'
+      };
+      return cxProblem(it) ? null : it;
+    }
+    function cxLoad() {
+      try {
+        const o = JSON.parse(ls.get(CX_KEY));
+        return ((o && Array.isArray(o.items)) ? o.items : []).map(cxClean).filter(Boolean);
+      } catch (e) { return []; }
+    }
+    let cxItems = cxLoad();
+    const cxUndoStack = [];
+    function cxStore() {
+      try { localStorage.setItem(CX_KEY, JSON.stringify({ version: 1, items: cxItems })); return true; }
+      catch (e) { return false; }
+    }
+    function cxCommit(items, msg) {
+      cxUndoStack.push(cxItems);
+      if (cxUndoStack.length > UNDO_MAX) cxUndoStack.shift();
+      cxItems = items;
+      const ok = cxStore();
+      cxRender();
+      if (!ok) { toast('Not saved: browser storage is full or blocked'); return; }
+      const s = document.createElement('span'); s.textContent = msg;
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Undo';
+      b.onclick = () => { hideToastNow(); cxUndo(); };
+      showToast(4500, s, b);
+    }
+    function cxUndo() {
+      if (!cxUndoStack.length) return;
+      cxItems = cxUndoStack.pop();
+      cxStore(); cxRender();
+      toast('Undid the last context change');
+    }
+    addEventListener('storage', e => {
+      if (e.key !== CX_KEY) return;
+      cxItems = cxLoad(); cxUndoStack.length = 0; cxRender();
+    });
+    function cxRender() { renderStrip(); renderYear(); }
+
+    /* Occurrences that touch the range from..to. Short months use their last day. */
+    function cxOccurrences(from, to) {
+      const out = [];
+      for (const it of cxItems) {
+        const len = daysApart(it.startDate, it.endDate);
+        const add = s => { const e = addDays(s, len); if (s <= to && e >= from) out.push({ it, start: s, end: e }); };
+        if (it.repeat === 'none') { add(it.startDate); continue; }
+        const [y, m, d] = it.startDate.split('-').map(Number);
+        const step = it.repeat === 'yearly' ? 12 : 1;
+        const base = y * 12 + m - 1;
+        const [fy, fm] = from.split('-').map(Number), [ty, tm] = to.split('-').map(Number);
+        const k0 = Math.max(0, Math.floor((fy * 12 + fm - 1 - base) / step) - 1);
+        for (let k = k0; base + k * step <= ty * 12 + tm - 1; k++) {
+          const t = base + k * step, yy = Math.floor(t / 12), mm = t % 12;
+          add(ymd(yy, mm, Math.min(d, daysIn(yy, mm))));
+        }
+      }
+      return out.sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end) || a.it.title.localeCompare(b.it.title));
+    }
+    /* Puts segments { a, b } into the first free lane; returns the lane count */
+    function packLanes(segs) {
+      const ends = [];
+      segs.sort((x, y) => x.a - y.a || y.b - x.b);
+      for (const s of segs) {
+        let l = ends.findIndex(e => e < s.a);
+        if (l < 0) l = ends.length;
+        ends[l] = s.b; s.lane = l;
+      }
+      return ends.length;
+    }
+    const cxHits = (x, y) => x.a <= y.b && y.a <= x.b;
+
+    function cxDates(o) {
+      const n = daysApart(o.start, o.end) + 1;
+      return n === 1 ? formatStartDate(o.start) : formatStartDate(o.start) + ' – ' + formatStartDate(o.end) + ' · ' + n + ' days';
+    }
+    function cxButton(o, before, after) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cx-ev' + (before ? ' cl' : '') + (after ? ' cr' : '');
+      b.style.setProperty('--cc', o.it.color);
+      const rep = o.it.repeat !== 'none';
+      b.setAttribute('aria-label', o.it.title + ', ' + cxDates(o) + (rep ? ', repeats ' + o.it.repeat : ''));
+      if (rep) b.append(makeRepeatIcon());
+      const t = mk('span', 'cx-tt'); t.textContent = o.it.title;
+      b.append(t);
+      b.onclick = e => { e.stopPropagation(); openCx(o.it); };
+      b.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') showTip(b, o); });
+      b.addEventListener('pointerleave', hideTip);
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) showTip(b, o); });
+      b.addEventListener('blur', hideTip);
+      return b;
+    }
+    function hideTip() { cxTip.hidden = true; }
+    function showTip(el, o) {
+      if (yrDrag) return;
+      const h = document.createElement('b'), d = document.createElement('div');
+      h.textContent = o.it.title;
+      d.textContent = cxDates(o);
+      cxTip.replaceChildren(h, d);
+      const r = document.createElement('div');
+      r.textContent = CX_CATS[o.it.category][0] + (o.it.repeat === 'none' ? '' : ' · ↻ Repeats ' + o.it.repeat);
+      cxTip.append(r);
+      if (o.it.description) { const p = document.createElement('p'); p.textContent = o.it.description; cxTip.append(p); }
+      cxTip.hidden = false;
+      const b = el.getBoundingClientRect(), w = cxTip.offsetWidth, ht = cxTip.offsetHeight;
+      const right = b.right + 8 + w < innerWidth;
+      let x, y;
+      if (el.closest('#cxStrip')) { x = b.left; y = b.bottom + 6; }
+      else { x = right ? b.right + 8 : b.left - w - 8; y = Math.max(b.top, 56); }
+      cxTip.style.left = Math.max(8, Math.min(x, innerWidth - w - 8)) + 'px';
+      cxTip.style.top = Math.max(8, Math.min(y, innerHeight - ht - 8)) + 'px';
+    }
+
+    /* ----- Weekly strip ----- */
+    function renderStrip() {
+      hideTip();
+      cxStrip.hidden = !calMode;
+      if (!calMode) return;
+      const wide = calWide(), end = addDays(calWeek, 6);
+      const segs = cxOccurrences(calWeek, end).map(o => ({ o,
+        a: Math.max(0, daysApart(calWeek, o.start)), b: Math.min(6, daysApart(calWeek, o.end)),
+        before: o.start < calWeek, after: o.end > end }));
+      const lanes = packLanes(segs);
+      $('cxYear2').hidden = wide;
+      $('cxCount').textContent = !segs.length ? 'Nothing this week. Click a day to add.' : lanes > 4 ? segs.length + ' entries · scroll for more' : '';
+      const inn = $('cxIn'), n = wide && calNoDate ? 8 : 7;
+      const w = wide ? Math.floor(Math.max(220, cols.clientWidth) / n) : 0;
+      inn.style.width = wide ? w * 7 + 'px' : 'calc(100% - 20px)';
+      inn.style.transform = n === 8 ? 'translateX(' + w / 2 + 'px)' : '';
+      const bg = mk('div', 'cx-bg'), grid = mk('div', 'cx-grid');
+      for (let i = 0; i < 7; i++) {
+        const iso = addDays(calWeek, i), b = mkBtn(isWeekend(iso) ? 'we' : '', '', 'Add context on ' + qdHint(iso));
+        b.onclick = () => openCx(null, iso);
+        bg.append(b);
+      }
+      for (const s of segs) {
+        const b = cxButton(s.o, s.before, s.after);
+        b.style.gridColumn = (s.a + 1) + ' / ' + (s.b + 2);
+        b.style.gridRow = String(s.lane + 1);
+        if (s.before) { const c = mk('span', 'cx-go'); c.textContent = '‹'; b.prepend(c); }
+        if (s.after) { const c = mk('span', 'cx-go'); c.textContent = '›'; b.append(c); }
+        grid.append(b);
+      }
+      inn.replaceChildren(bg, grid);
+    }
+
+    /* ----- Annual grid ----- */
+    let yrYear = new Date().getFullYear(), yrMonth = new Date().getMonth(), yrDrag = null, yrTouch = false;
+    function yearDay(iso) { return yrGrid.querySelector('.yr-d[data-iso="' + iso + '"]'); }
+    function renderYear() {
+      hideTip();
+      if (yearView.hidden) return;
+      const phone = isMobile(), today = todayISO(), now = new Date();
+      $('yrTitle').textContent = (phone ? MONTHS[yrMonth] + ' ' : '') + yrYear;
+      const unit = phone ? 'month' : 'year';
+      [['yrPrev', 'Previous '], ['yrNext', 'Next ']].forEach(([id, t]) => { $(id).title = t + unit; $(id).setAttribute('aria-label', t + unit); });
+      $('yrNow').textContent = 'This ' + unit;
+      $('yrNow').hidden = false;
+      $('yrNow').style.display = yrYear === now.getFullYear() && (!phone || yrMonth === now.getMonth()) ? 'none' : '';
+      const occ = cxOccurrences(ymd(yrYear, 0, 1), ymd(yrYear, 11, 31));
+      const frag = document.createDocumentFragment();
+      for (let m = 0; m < 12; m++) {
+        if (phone && m !== yrMonth) continue;
+        const last = daysIn(yrYear, m), first = ymd(yrYear, m, 1), end = ymd(yrYear, m, last);
+        const col = mk('div', 'yr-m'), hd = mk('div', 'yr-mh'), body = mk('div', 'yr-mb'), evs = mk('div', 'yr-evs');
+        hd.textContent = MONTHS[m].toUpperCase();
+        for (let d = 1; d <= last; d++) {
+          const iso = ymd(yrYear, m, d);
+          const c = mk('div', 'yr-d' + (isWeekend(iso) ? ' we' : '') + (iso === today ? ' today' : ''));
+          c.dataset.iso = iso;
+          c.setAttribute('role', 'button');
+          c.setAttribute('aria-label', 'Add on ' + formatStartDate(iso));
+          c.tabIndex = -1;
+          const n = document.createElement('b'), w = document.createElement('small');
+          n.textContent = String(d); w.textContent = CX_DAYS[dowOf(iso)];
+          c.append(n, w); body.append(c);
+        }
+        const segs = occ.filter(o => o.start <= end && o.end >= first).map(o => ({ o,
+          a: o.start < first ? 1 : Number(o.start.slice(8)), b: o.end > end ? last : Number(o.end.slice(8)),
+          before: o.start < first, after: o.end > end }));
+        placeMonth(segs, evs, phone ? last : 31);
+        body.append(evs); col.append(hd, body); frag.append(col);
+      }
+      yrGrid.replaceChildren(frag);
+      const start = yearDay(today) || yrGrid.querySelector('.yr-d');
+      if (start) start.tabIndex = 0;
+    }
+    /* Long spans become slim vertical bars on the left when they share days; short items use the rest of the width */
+    function placeMonth(segs, host, rows) {
+      const long = segs.filter(s => s.b - s.a >= 2), short = segs.filter(s => s.b - s.a < 2);
+      const lanes = packLanes(long);
+      const bar = 'min(17px, ' + 76 / Math.max(1, lanes) + '%)';
+      packLanes(short);
+      const put = (s, cls, left, width) => {
+        const b = cxButton(s.o, s.before, s.after);
+        if (cls) b.classList.add(...cls.split(' '));
+        b.style.top = 'calc(' + (s.a - 1) / rows * 100 + '% + 1px)';
+        b.style.height = 'calc(' + (s.b - s.a + 1) / rows * 100 + '% - 3px)';
+        b.style.left = left; b.style.width = width;
+        host.append(b);
+      };
+      for (const s of long) {
+        const shared = segs.some(x => x !== s && cxHits(x, s));
+        if (shared) put(s, 'vt', 'calc(' + bar + ' * ' + s.lane + ')', 'calc(' + bar + ' - 1px)');
+        else put(s, 'lg', '0', '100%');
+      }
+      for (const s of short) {
+        const off = long.reduce((k, x) => cxHits(x, s) ? Math.max(k, x.lane + 1) : k, 0);
+        /* the whole chain of touching short items shares one lane count, so widths agree */
+        const group = new Set([s]);
+        for (const g of group) for (const x of short) if (cxHits(x, g)) group.add(x);
+        let n = 0, max = 0;
+        for (const g of group) { n = Math.max(n, g.lane + 1); for (const x of long) if (cxHits(x, g)) max = Math.max(max, x.lane + 1); }
+        const gap = '(' + bar + ' * ' + Math.max(off, max) + ')';
+        const cls = (n > 2 || max > 2) ? 'mk' : '';
+        put(s, cls, 'calc(' + gap + ' + (100% - ' + gap + ') * ' + s.lane / n + ')', 'calc((100% - ' + gap + ') / ' + n + ' - 1px)');
+      }
+    }
+    function openYear() {
+      setMenuOpen(false);
+      yrYear = new Date().getFullYear(); yrMonth = new Date().getMonth();
+      yearView.hidden = false;
+      renderYear();
+      $('yrScroll').scrollTop = 0;
+      yearView.focus({ preventScroll: true });
+    }
+    function closeYear() {
+      yrCancelDrag(); hideTip();
+      yearView.hidden = true;
+      renderStrip();
+    }
+    function yearMove(k) {
+      let y = yrYear, m = yrMonth;
+      if (isMobile()) { m += k; if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; } } else y += k;
+      if (y < YR_MIN || y > YR_MAX) return;
+      yrYear = y; yrMonth = m;
+      renderYear();
+    }
+    $('calYear').onclick = $('cxYear2').onclick = openYear;
+    $('yrClose').onclick = closeYear;
+    $('yrPrev').onclick = () => yearMove(-1);
+    $('yrNext').onclick = () => yearMove(1);
+    $('yrNow').onclick = () => { yrYear = new Date().getFullYear(); yrMonth = new Date().getMonth(); renderYear(); };
+    function yearDefaultDay() {
+      const t = todayISO();
+      return yearDay(t) ? t : ymd(yrYear, isMobile() ? yrMonth : 0, 1);
+    }
+    $('yrAdd').onclick = () => openCx(null, yearDefaultDay());
+
+    function yrPaint() {
+      const lo = yrDrag && (yrDrag.a < yrDrag.b ? yrDrag.a : yrDrag.b), hi = yrDrag && (yrDrag.a < yrDrag.b ? yrDrag.b : yrDrag.a);
+      yrGrid.querySelectorAll('.yr-d').forEach(c => c.classList.toggle('pick', !!yrDrag && c.dataset.iso >= lo && c.dataset.iso <= hi));
+    }
+    function yrCancelDrag() { if (yrDrag) { yrDrag = null; yrPaint(); } }
+    yrGrid.addEventListener('pointerdown', e => {
+      yrTouch = e.pointerType === 'touch';
+      const c = e.target.closest('.yr-d');
+      if (!c || yrTouch || e.button) return;
+      e.preventDefault();
+      yrDrag = { a: c.dataset.iso, b: c.dataset.iso, pid: e.pointerId };
+      yrPaint();
+    });
+    addEventListener('pointermove', e => {
+      if (!yrDrag || e.pointerId !== yrDrag.pid) return;
+      const c = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList.contains('yr-d'));
+      if (c && c.dataset.iso !== yrDrag.b) { yrDrag.b = c.dataset.iso; yrPaint(); }
+    });
+    addEventListener('pointerup', e => {
+      if (!yrDrag || e.pointerId !== yrDrag.pid) return;
+      const { a, b } = yrDrag;
+      yrCancelDrag();
+      openCx(null, a < b ? a : b, a < b ? b : a);
+    });
+    addEventListener('pointercancel', yrCancelDrag);
+    addEventListener('blur', yrCancelDrag);
+    yrGrid.addEventListener('click', e => {
+      const c = yrTouch && e.target.closest('.yr-d');
+      if (c) openCx(null, c.dataset.iso);
+    });
+    $('yrScroll').addEventListener('scroll', hideTip, { passive: true });
+
+    /* ----- Entry editor ----- */
+    let cxEdit = null;
+    const cxForm = () => JSON.stringify([cxTitle.value, cxStart.value, cxEnd.value, cxDesc.value, cxEdit.category, cxEdit.repeat, cxEdit.color]);
+    function cxChips(host, map, key) {
+      for (const [v, l] of Object.entries(map)) {
+        const b = mkBtn('chip', Array.isArray(l) ? l[0] : l); b._v = v;
+        b.onclick = () => {
+          if (key === 'category' && cxEdit.color === CX_CATS[cxEdit.category][1]) cxEdit.color = CX_CATS[v][1];
+          if (key === 'category' && v === 'birthday' && cxEdit.isNew) cxEdit.repeat = 'yearly';
+          cxEdit[key] = v; cxPaint();
+        };
+        host.append(b);
+      }
+    }
+    cxChips($('cxCats'), CX_CATS, 'category');
+    cxChips($('cxReps'), CX_REPS, 'repeat');
+    CX_COLORS.forEach((c, i) => {
+      const b = mkBtn('cx-sw', '', 'Color ' + (i + 1)); b._v = c;
+      b.style.setProperty('--cc', c);
+      b.onclick = () => { cxEdit.color = c; cxPaint(); };
+      $('cxSws').append(b);
+    });
+    cxColor.oninput = () => { cxEdit.color = cxColor.value.toLowerCase(); cxPaint(); };
+    function cxSay(text, bad) { cxMsg.textContent = text; cxMsg.classList.toggle('bad', !!bad); }
+    function cxPaint() {
+      [['cxCats', 'category'], ['cxReps', 'repeat'], ['cxSws', 'color']].forEach(([id, k]) => [...$(id).children].forEach(b => {
+        b.classList.toggle('on', b._v === cxEdit[k]); b.setAttribute('aria-pressed', String(b._v === cxEdit[k]));
+      }));
+      cxColor.value = cxEdit.color;
+      const s = validISO(cxStart.value), e = validISO(cxEnd.value) || s;
+      const n = s && e >= s ? daysApart(s, e) + 1 : 0;
+      cxSay((n ? n + (n === 1 ? ' day' : ' days') : '') +
+        (cxEdit.repeat === 'none' ? '' : (n ? ' · ' : '') + 'Repeats ' + cxEdit.repeat + (cxEdit.isNew ? '' : '. Changes apply to the full series.')));
+    }
+    function openCx(item, from, to) {
+      hideTip();
+      cxEdit = item ? { ...item, isNew: false } : { id: uid() + uid(), category: 'context', repeat: 'none', color: CX_CATS.context[1], isNew: true };
+      $('cxKicker').textContent = item ? 'Edit entry' : 'New entry';
+      cxTitle.value = item ? item.title : '';
+      cxStart.value = item ? item.startDate : from;
+      cxEnd.value = item ? item.endDate : (to || from);
+      cxStart._prev = cxStart.value;
+      cxDesc.value = item ? item.description : '';
+      $('cxDel').hidden = !item;
+      $('cxDel').style.display = item ? '' : 'none';
+      cxPaint();
+      cxEdit.was = cxForm();
+      cxModal.hidden = false;
+      if (item && isTouch) cxModal.querySelector('.modal').scrollTop = 0; else { cxTitle.focus(); cxTitle.select(); }
+    }
+    function closeCx() {
+      cxModal.hidden = true; cxEdit = null;
+      if (!yearView.hidden) yearView.focus({ preventScroll: true });
+    }
+    function saveCx() {
+      const s = validISO(cxStart.value);
+      const it = { id: cxEdit.id, title: cxTitle.value.trim(), description: cxDesc.value.trim(), startDate: s,
+        endDate: validISO(cxEnd.value) || s, color: cxEdit.color, category: cxEdit.category, repeat: cxEdit.repeat };
+      const bad = cxProblem(it);
+      if (bad) { cxSay(bad, true); (!it.title ? cxTitle : !s ? cxStart : cxEnd).focus(); return; }
+      if (!cxEdit.isNew && cxForm() === cxEdit.was) { closeCx(); return; }
+      const known = cxItems.some(x => x.id === it.id);
+      closeCx();
+      cxCommit(known ? cxItems.map(x => x.id === it.id ? it : x) : [...cxItems, it], (known ? 'Updated "' : 'Added "') + it.title + '"');
+    }
+    cxTitle.oninput = cxPaint;
+    cxStart.onchange = () => {
+      const s = validISO(cxStart.value), p = validISO(cxStart._prev), e = validISO(cxEnd.value);
+      if (s) { cxEnd.value = p && e >= p ? addDays(s, daysApart(p, e)) : s; cxStart._prev = s; }
+      cxPaint();
+    };
+    cxEnd.onchange = cxPaint;
+    $('cxForm').onsubmit = e => { e.preventDefault(); saveCx(); };
+    $('cxCancel').onclick = $('cxClose').onclick = closeCx;
+    $('cxDel').onclick = () => {
+      const id = cxEdit.id, t = (cxItems.find(x => x.id === id) || cxEdit).title;
+      closeCx();
+      cxCommit(cxItems.filter(x => x.id !== id), 'Deleted "' + t + '"');
+    };
+    let cxDownOn = null;
+    cxModal.addEventListener('pointerdown', e => { cxDownOn = e.target; });
+    cxModal.onclick = e => {
+      if (e.target !== cxModal || cxDownOn !== cxModal) return;
+      if (cxForm() === cxEdit.was) closeCx(); else cxSay('Save or cancel your changes first.', true);
+    };
+
+    /* Keys: returns true when the year view or its editor owns the key press */
+    function cxKeys(e) {
+      const mod = e.metaKey || e.ctrlKey, k = e.key;
+      if (!cxModal.hidden) {
+        if (k === 'Escape') { e.preventDefault(); closeCx(); }
+        else if (mod && k === 'Enter') { e.preventDefault(); saveCx(); }
+        else if (mod && k.toLowerCase() === 's') { e.preventDefault(); saveCx(); }
+        else if (k === 'Tab') cxTrap(e, cxModal);
+        return true;
+      }
+      if (yearView.hidden) return false;
+      if (k === 'Tab') { cxTrap(e, yearView); return true; }
+      if (mod) {
+        if (k.toLowerCase() === 'z' && !e.shiftKey) { e.preventDefault(); cxUndo(); }
+        else if (k.toLowerCase() === 's') { e.preventDefault(); cxExport('json'); }
+        return true;
+      }
+      if (e.altKey) return true;
+      if (k === 'Escape') { e.preventDefault(); if (yrDrag) yrCancelDrag(); else closeYear(); return true; }
+      if (k === 'n') { e.preventDefault(); openCx(null, yearDefaultDay()); return true; }
+      const cell = e.target.closest && e.target.closest('.yr-d');
+      if (cell) {
+        const iso = cell.dataset.iso;
+        if (k === 'Enter' || k === ' ') { e.preventDefault(); openCx(null, iso); return true; }
+        const [y, m, d] = iso.split('-').map(Number);
+        let to = '';
+        if (k === 'ArrowUp' || k === 'ArrowDown') to = addDays(iso, k === 'ArrowUp' ? -1 : 1);
+        else if (k === 'ArrowLeft' || k === 'ArrowRight') {
+          const mm = m - 1 + (k === 'ArrowLeft' ? -1 : 1);
+          if (mm >= 0 && mm < 12) to = ymd(y, mm, Math.min(d, daysIn(y, mm)));
+        } else return true;
+        e.preventDefault();
+        const next = to && yearDay(to);
+        if (next) { cell.tabIndex = -1; next.tabIndex = 0; next.focus(); }
+      } else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); yearMove(k === 'ArrowLeft' ? -1 : 1); }
+      return true;
+    }
+    function cxTrap(e, box) {
+      const f = [...box.querySelectorAll('button, input, textarea, [tabindex="0"]')].filter(x => x.offsetParent);
+      if (!f.length) return;
+      const a = document.activeElement, i = f.indexOf(a), lastOne = f[f.length - 1];
+      if (!box.contains(a) || (e.shiftKey ? i <= 0 : a === lastOne)) { e.preventDefault(); (e.shiftKey ? lastOne : f[0]).focus(); }
+    }
+
+    /* ----- Import and export ----- */
+    function cxExport(kind) {
+      if (!cxItems.length) { toast('No context entries to export'); return; }
+      const q = v => /[",\r\n]|^\s|\s$/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      const text = kind === 'csv'
+        ? '\ufeff' + [CX_FIELDS.join(','), ...cxItems.map(it => CX_FIELDS.map(f => q(it[f])).join(','))].join('\r\n')
+        : JSON.stringify({ app: 'index-context', version: 1, savedAt: new Date().toISOString(), items: cxItems }, null, 2);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text], { type: kind === 'csv' ? 'text/csv' : 'application/json' }));
+      a.download = 'index-context-' + todayISO() + '.' + kind;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Exported ' + cxItems.length + (cxItems.length === 1 ? ' entry' : ' entries'));
+    }
+    function parseCSV(text) {
+      const rows = []; let row = [], cell = '', quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+          if (c !== '"') cell += c;
+          else if (text[i + 1] === '"') { cell += '"'; i++; }
+          else quoted = false;
+        } else if (c === '"' && !cell) quoted = true;
+        else if (c === ',') { row.push(cell); cell = ''; }
+        else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+        else if (c !== '\r') cell += c;
+      }
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      const head = (rows.shift() || []).map(h => CX_FIELDS.find(f => f.toLowerCase() === h.trim().toLowerCase().replace(/[\s_]/g, '')));
+      if (!head.includes('title') || !head.includes('startDate')) throw new Error('CSV needs title and startDate columns');
+      return rows.filter(r => r.some(v => v.trim())).map(r => Object.fromEntries(head.map((f, i) => [f, r[i]]).filter(p => p[0])));
+    }
+    function cxImport(text) {
+      text = text.replace(/^\ufeff/, '').trim();
+      let raw;
+      if (/^[[{]/.test(text)) {
+        const o = JSON.parse(text);
+        if (o && Array.isArray(o.children)) throw new Error('This is a task backup. Use Import in the Menu');
+        raw = Array.isArray(o) ? o : o.items;
+        if (!Array.isArray(raw)) throw new Error('No context entries in this file');
+      } else raw = parseCSV(text);
+      const next = [...cxItems], same = (a, b) => ['title', 'startDate', 'endDate', 'repeat'].every(f => a[f] === b[f]);
+      let added = 0, updated = 0, skipped = 0;
+      for (const r of raw) {
+        const it = cxClean(r);
+        if (!it) { skipped++; continue; }
+        const i = next.findIndex(x => x.id === it.id);
+        if (i >= 0) { if (JSON.stringify(next[i]) !== JSON.stringify(it)) { next[i] = it; updated++; } }
+        else if (!next.some(x => same(x, it))) { next.push(it); added++; }
+      }
+      const msg = added + ' added, ' + updated + ' updated' + (skipped ? ', ' + skipped + ' not valid' : '');
+      if (added || updated) cxCommit(next, msg); else toast(msg);
+    }
+    $('yrImp').onclick = () => $('cxFile').click();
+    $('yrJson').onclick = () => cxExport('json');
+    $('yrCsv').onclick = () => cxExport('csv');
+    $('cxFile').onchange = () => {
+      const f = $('cxFile').files[0];
+      if (!f) return;
+      f.text().then(cxImport).catch(e => toast(e instanceof SyntaxError ? 'This file is not valid JSON' : e.message));
+      $('cxFile').value = '';
+    };
 
     /* ===== Rows in Today and Calendar ===== */
     let dragState = null;
@@ -3348,6 +4031,7 @@
       c.el.style.width = width + 'px';
       c.el.classList.toggle('day', c.day !== undefined);
       c.el.classList.toggle('agenda', !!spec.agenda);
+      c.el.classList.toggle('we', !!spec.we);
       if (!c.inp) c.inp = makeInput(c);
       const before = spec.addTop ? c.ul : c.doneSec;
       if (c.inp.nextElementSibling !== before) c.inner.insertBefore(c.inp, before);
@@ -3413,6 +4097,7 @@
       if (first || window.innerWidth === lastWidth) return;
       lastWidth = window.innerWidth;
       render();
+      renderYear();
     });
     let tm;
     function schedule() { clearTimeout(tm); tm = setTimeout(() => { save(); afterSave(); }, 150); }
@@ -3548,6 +4233,7 @@
 
     /* ===== Global Keys ===== */
     document.addEventListener('keydown', e => {
+      if (cxKeys(e)) { e.stopPropagation(); return; }
       if (!noteModal.hidden || !planModal.hidden) return;
       if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
       const k = e.key.toLowerCase();
@@ -3744,6 +4430,7 @@
       if (calDay === shownDay) { calDay = today; calWeek = mondayOf(today); }
       shownDay = today;
       render();
+      renderYear();
     }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { flush(); return; }
