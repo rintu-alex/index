@@ -186,6 +186,8 @@
       font-size:12.5px; font-weight:500;
     }
     .focus-crumb button:hover { background:var(--hover); color:var(--ink); }
+    .focus-crumb .back { margin-right:6px; padding:4px 12px; border-radius:999px; background:var(--active); color:var(--ink); }
+    @media (max-width: 640px) { .focus-crumb button { min-height:40px; } }
     .focus-crumb .sep { color:var(--dim); font-size:11px; }
     .focus-head {
       display:flex; align-items:center; gap:10px; padding:10px 10px 12px; margin-bottom:6px;
@@ -198,12 +200,12 @@
     }
     .focus-head-title.done { color:var(--done-text); text-decoration:line-through; }
 
-    .ol-row { display:flex; align-items:flex-start; gap:8px; padding:18px 6px 18px calc(var(--d, 0) * var(--indent)); border-bottom:1px solid var(--line); }
+    .ol-row { cursor:pointer; display:flex; align-items:flex-start; gap:8px; padding:18px 6px 18px calc(var(--d, 0) * var(--indent)); border-bottom:1px solid var(--line); }
     .ol-row:hover { background:var(--hover); }
     .ol-row.sel { background:var(--sel); }
     .ol-grip {
       flex:none; width:20px; height:24px; margin-right:-6px; display:grid; place-items:center; border:0; border-radius:6px;
-      background:transparent; color:var(--dim); cursor:grab; opacity:0;
+      background:transparent; color:var(--dim); cursor:grab; opacity:1;
       touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
     }
     .ol-grip:hover { color:var(--ink); background:var(--active); }
@@ -216,10 +218,10 @@
     .ol-ar .ic, .ol-more .ic, .ol-zoom .ic { width:14px; height:14px; }
     .ol-ar .ic { transition:transform .16s var(--ease-spring); }
     .ol-row.open .ol-ar .ic { transform:rotate(90deg); }
-    .ol-main { flex:1; min-width:0; padding:1px 0 1px 4px; cursor:text; }
+    .ol-main { flex:1; min-width:0; padding:1px 0 1px 4px; }
     .ol-t { display:grid; font-size:15px; line-height:22px; }
     .ol-t::after { content:attr(data-v) ' '; visibility:hidden; white-space:pre-wrap; overflow-wrap:anywhere; grid-area:1/1; }
-    .ol-t textarea { grid-area:1/1; width:100%; height:100%; min-width:0; border:0; outline:0; resize:none; overflow:hidden; background:transparent; font:inherit; line-height:inherit; overflow-wrap:anywhere; }
+    .ol-t textarea { cursor:pointer; grid-area:1/1; width:100%; height:100%; min-width:0; border:0; outline:0; resize:none; overflow:hidden; background:transparent; font:inherit; line-height:inherit; overflow-wrap:anywhere; }
     .ol-row.done .ol-t textarea { color:var(--done-text); text-decoration:line-through; }
     .ol-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:6px; }
     .ol-meta:empty { display:none; }
@@ -242,9 +244,8 @@
       transition:stroke-dashoffset .28s var(--ease-spring), stroke .2s var(--ease-spring);
     }
 
-    .ol-more, .ol-zoom { opacity:0; }
+    .ol-more { opacity:0; }
     .ol-row:hover .ol-more, .ol-row.sel .ol-more,
-    .ol-row:hover .ol-zoom, .ol-row.sel .ol-zoom,
     .ol-row:hover .ol-grip, .ol-row.sel .ol-grip { opacity:1; }
     .ol-add { min-height:40px; margin:4px 0 0 46px; font-size:14px; }
     #olBar { position:fixed; left:0; right:0; top:0; z-index:45; display:flex; background:var(--pane-bg); border-top:1px solid var(--line); }
@@ -523,6 +524,10 @@
 
     /* task details */
     #noteModal .modal { width:min(940px, 100%); height:min(86dvh, 760px); max-height:none; }
+    #noteModal .modal-ft { background:color-mix(in srgb, var(--ink) 16%, var(--pane-bg)); border-top-color:color-mix(in srgb, var(--ink) 34%, var(--pane-bg)); }
+    #noteCancel { background:var(--pane-bg); color:var(--ink); }
+    #noteCancel:hover { background:var(--active); }
+    #noteDelete:not(.armed):not(:hover) { background:var(--pane-bg); color:var(--ink); }
     .nm { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 1fr) 328px; overflow:hidden; }
     .nm-notes { order:1; min-height:0; display:flex; flex-direction:column; gap:8px; padding:16px; }
     .nm-side { order:2; min-height:0; overflow-y:auto; display:flex; flex-direction:column; padding:16px 20px 4px; border-left:1px solid var(--line); }
@@ -688,7 +693,12 @@
       .col .dot { width:15px; height:15px; }
       .col .t { font-size:13.5px; }
       .col .d { font-size:11.5px; }
-      .col .ac { display:none; }
+      .col li.row .ac { display:grid; place-items:center; width:24px; height:24px; margin:-2px 0; padding:0; border-radius:6px; opacity:1; }
+      .col li.row .ac:hover { background:var(--active); }
+      .col li.row .ac .ic { width:14px; height:14px; }
+      /* narrow day columns: the button sits at the bottom right, in its own strip below the text */
+      .col.day li.row { min-height:68px; padding-bottom:34px; }
+      .col.day li.row .ac { position:absolute; right:7px; bottom:6px; margin:0; }
       .col input.add-inp { padding:9px 8px; font-size:13.5px; }
       .col .done-hd { padding:4px 8px; }
     }
@@ -821,10 +831,10 @@
       #noteModal .modal { width:100%; height:100%; border-radius:0; }
       #noteModal .modal-hd { padding-top:max(14px, env(safe-area-inset-top)); }
       .nm { display:flex; flex-direction:column; overflow-y:auto; }
-      .nm-side { order:1; flex:none; overflow:visible; border-left:0; border-bottom:1px solid var(--line); padding:14px 14px 0; }
+      .nm-side { order:2; flex:none; overflow:visible; border-left:0; border-top:1px solid var(--line); padding:0 14px 14px; }
       .nm-grid .chip, .nm-date .chip, #startDateInput { min-height:44px; }
-      .nm-notes { order:2; flex:1 0 auto; padding:12px 14px; }
-      .note-ta { min-height:46dvh; }
+      .nm-notes { order:1; flex:1 0 auto; padding:12px 14px; }
+      .note-ta { min-height:30dvh; }
       .nm-chips { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -14px; padding:0 14px; }
       .nm-chips .chip { flex:none; }
     }
@@ -875,7 +885,11 @@
     .yr-nav b { min-width:84px; text-align:center; font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; }
     #yrPrev .ic { transform:rotate(180deg); }
     .yr-tools { display:flex; justify-content:flex-end; align-items:center; gap:2px; }
-    .yr-tools .b { gap:0; white-space:pre; }
+    .yr-more { position:relative; }
+    #yrMore .ic { transform:rotate(90deg); transition:transform .16s var(--ease-spring); }
+    #yrMore[aria-expanded="true"] { background:var(--active); color:var(--ink); }
+    #yrMore[aria-expanded="true"] .ic { transform:rotate(-90deg); }
+    .yr-tools .menu .b { gap:10px; padding:10px; }
     .yr-scroll { flex:1; min-height:0; overflow:auto; padding:0 12px calc(12px + env(safe-area-inset-bottom)); scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 20%, transparent) transparent; }
     .yr-grid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:0 8px; min-width:1080px; min-height:100%; user-select:none; -webkit-user-select:none; }
     .yr-m { min-width:0; display:flex; flex-direction:column; }
@@ -932,13 +946,130 @@
       .yr-d b { width:20px; }
       .yr-d small { font-size:12px; }
       .yr-evs { left:62px; }
-      .yr-x { display:none; }
       .yr-evs .cx-ev { font-size:13px; }
         .cx-grid .cx-ev { margin-left:1px; margin-right:1px; padding:0 3px; font-size:11px; }
       .cx-sw { width:34px; height:34px; }
     }
 
-        /* ===== Motion ===== */
+
+    /* ===== Quick add and Move ===== */
+    #qaFab {
+      --go:linear-gradient(145deg, #7bea8f 0%, #35c763 48%, #12a150 100%);
+      display:grid; position:fixed; right:28px; bottom:28px; z-index:29;
+      width:60px; height:60px; place-items:center; border:0; border-radius:50%; cursor:pointer;
+      background:var(--go); color:#04210f;
+      box-shadow:0 10px 26px rgba(18,161,80,.38), inset 0 1px 0 rgba(255,255,255,.45);
+      transition:transform .24s var(--ease-spring);
+    }
+    #qaFab .ic { width:26px; height:26px; stroke-width:2.4; }
+    #qaFab:active { transform:scale(.92); }
+    #qa { position:fixed; inset:0; z-index:64; padding:calc(8px + env(safe-area-inset-top)) 8px 0; background:var(--modal-bg); }
+    #qa[hidden] { display:none; }
+    #qa.over { z-index:85; } /* above the open task details */
+    .qa-box {
+      width:min(560px, 100%); margin:0 auto; border-radius:24px; background:var(--pane-bg);
+      box-shadow:var(--shadow), inset 0 0 0 1px var(--line); overflow:hidden; animation:qaIn .26s var(--ease-spring) both;
+    }
+    @keyframes qaIn { from { opacity:0; transform:translateY(-14px) scale(.98); } to { opacity:1; transform:none; } }
+    #qa :is(.qa-cap, .qa-tiles, .qa-panel, .qa-list, .qa-ft, .qa-last, #qaDesc)[hidden] { display:none; }
+    .qa-cap { padding:16px 20px 0; font-size:13px; font-weight:500; color:var(--sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .qa-box textarea { display:block; width:100%; border:0; outline:0; resize:none; background:transparent; }
+    .qa-box textarea::placeholder { color:var(--dim); }
+    #qaInp { padding:18px 20px 6px; font-size:20px !important; font-weight:500; line-height:1.35; letter-spacing:-.01em; max-height:140px; }
+    #qaDesc { padding:4px 20px 16px; min-height:68px; max-height:130px; font-size:16px !important; line-height:1.5; }
+    .qa-pick #qaInp { padding-bottom:14px; font-weight:400; }
+    .qa-tiles { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; padding:0 14px 14px; }
+    .qa-tile {
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-width:0; min-height:70px; padding:8px 6px;
+      border:0; border-radius:16px; background:var(--active); color:var(--sub); font-size:13px; font-weight:500; cursor:pointer;
+      transition:background-color .16s var(--ease-spring), transform .16s var(--ease-spring);
+    }
+    .qa-tile svg, .qa-opt svg { width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+    .qa-tile span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .qa-tile:hover { color:var(--ink); }
+    .qa-tile:active, .qa-opt:active { transform:scale(.96); }
+    .qa-tile.set { --t:var(--sc, var(--ring-fill)); background:color-mix(in srgb, var(--t) 16%, transparent); color:color-mix(in srgb, var(--t) 72%, var(--ink)); }
+    .qa-panel { padding:0 14px 14px; animation:riseIn .2s var(--ease-spring) both; }
+    .qa-ph { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:0 0 0 6px; font-size:13.5px; font-weight:600; }
+    .qa-ph button { min-height:44px; padding:0 10px; border:0; background:transparent; color:var(--sub); font-size:13px; font-weight:500; cursor:pointer; }
+    .qa-opts { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+    .qa-opt {
+      position:relative; display:flex; align-items:center; gap:12px; min-width:0; min-height:54px; padding:0 14px; border:0; border-radius:14px;
+      background:var(--active); color:var(--ink); font-size:14.5px; font-weight:500; text-align:left; cursor:pointer; transition:transform .16s var(--ease-spring);
+    }
+    .qa-opt svg { color:var(--sc, var(--ring-fill)); }
+    .qa-opt.on { box-shadow:inset 0 0 0 2px var(--sc, var(--ring-fill)); }
+    .qa-opt input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+    .qa-opt input::-webkit-calendar-picker-indicator { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; cursor:pointer; }
+    .qa-ft { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px 14px; border-top:1px solid var(--line); }
+    .qa-ft button { min-height:46px; border:0; border-radius:999px; cursor:pointer; font-size:15px; }
+    #qaX { padding:0 16px; background:transparent; color:var(--sub); font-weight:500; }
+    #qaGo {
+      display:inline-flex; align-items:center; gap:7px; padding:0 24px 0 18px; font-weight:600; color:#04210f;
+      background:linear-gradient(145deg, #7bea8f 0%, #35c763 48%, #12a150 100%);
+      box-shadow:0 6px 18px rgba(18,161,80,.32), inset 0 1px 0 rgba(255,255,255,.45);
+      transition:transform .16s var(--ease-spring), opacity .2s ease;
+    }
+    #qaGo .ic { width:18px; height:18px; stroke-width:2.5; }
+    #qaGo:active { transform:scale(.95); }
+    #qaGo[hidden] { display:none; }
+    #qaGo:disabled { opacity:.4; box-shadow:none; }
+    .qa-list { max-height:min(36dvh, 330px); overflow-y:auto; overscroll-behavior:contain; padding:0 10px 6px; }
+    .qa-it { display:block; width:100%; min-height:48px; padding:7px 10px; border:0; border-radius:10px; background:transparent; text-align:left; cursor:pointer; }
+    .qa-it.on, .qa-it:active { background:var(--active); }
+    .qa-it b, .qa-it small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .qa-it b { font-size:15px; font-weight:500; }
+    .qa-it small { font-size:11.5px; color:var(--dim); }
+    .qa-none { padding:12px 10px 16px; font-size:13.5px; color:var(--sub); }
+    .qa-last { display:flex; align-items:center; gap:4px; padding:4px 10px 4px 20px; border-top:1px solid var(--line); font-size:13px; color:var(--sub); }
+    .qa-last span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .qa-last button { flex:none; min-height:44px; padding:0 10px; border:0; background:transparent; color:var(--ink); font-size:13px; font-weight:600; cursor:pointer; }
+    #notePath { flex-wrap:nowrap; justify-content:space-between; gap:12px; font-size:13px; line-height:20px; }
+    .np-trail { display:flex; flex-wrap:wrap; align-items:center; flex:1; min-width:0; margin-left:-6px; }
+    .np-trail:empty { display:none; }
+    #notePath .parent-link { max-width:100%; padding:4px 6px; border-radius:6px; font-size:inherit; line-height:inherit; text-decoration:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .np-acts { flex:none; display:flex; align-items:center; gap:6px; margin-left:auto; }
+    .np-acts button { position:relative; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:28px; padding:0 12px; border:0; border-radius:999px; background:var(--active); color:var(--sub); font-size:inherit; font-weight:500; line-height:inherit; white-space:nowrap; cursor:pointer; }
+    .np-acts .ic { width:14px; height:14px; }
+    .np-acts button:hover { color:var(--ink); }
+    @media (max-width: 640px) {
+      #qaFab { right:16px; bottom:calc(77px + env(safe-area-inset-bottom)); }
+      body:has(#olBar:not([hidden])) #qaFab, body:has(#qa:not([hidden])) #qaFab { display:none; }
+      body:has(#toast:not([hidden])) #qaFab { transform:translateY(-58px); }
+      .col { padding-bottom:104px !important; }
+      .col input.add-inp, input.add-inp, #olAdd { display:none; } /* the + button does this on a phone */
+      /* phone: path on one sliding line, then the name, then two full-size buttons */
+      #noteModal .hd-main { display:flex; flex-direction:column; }
+      #notePath:not([hidden]) { display:contents; }
+      .np-trail { flex:none; flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; touch-action:pan-x; scrollbar-width:none; color:var(--dim); }
+      .np-trail::-webkit-scrollbar { display:none; }
+      .np-trail > * { flex:none; }
+      #noteModalTitle { order:1; }
+      .np-acts { order:2; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin:12px 0 0; }
+      #notePath .parent-link { min-width:44px; max-width:60vw; min-height:44px; text-align:left; }
+      .np-acts button { justify-content:center; min-height:44px; font-size:14px; }
+      .np-acts .ic { width:16px; height:16px; }
+    }
+    /* One menu button for each row on a phone */
+    #rowMenu { position:fixed; inset:0; z-index:64; display:flex; align-items:flex-end; justify-content:center; padding:0 8px calc(8px + env(safe-area-inset-bottom)); background:var(--modal-bg); animation:fadeIn .16s ease both; }
+    #rowMenu[hidden] { display:none; }
+    .rm-box { width:min(420px, 100%); padding:8px; border-radius:24px; background:var(--pane-bg); box-shadow:var(--shadow), inset 0 0 0 1px var(--line); animation:riseIn .24s var(--ease-spring) both; }
+    .rm-t { padding:12px 14px 10px; font-size:13px; font-weight:500; color:var(--sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .rm-box button { display:flex; align-items:center; gap:16px; width:100%; min-height:56px; padding:0 14px; border:0; border-radius:16px; background:transparent; color:var(--ink); font-size:16px; font-weight:500; text-align:left; cursor:pointer; }
+    .rm-box button:hover, .rm-box button:active { background:var(--active); }
+    .rm-box svg { width:22px; height:22px; color:var(--ring-fill); }
+    @media (max-width: 640px) {
+      .ol-row .ol-more { display:none; }
+      .ol-row .ol-zoom, .col li.row .ac { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--sub); opacity:1; cursor:pointer; }
+      .ol-row .ol-zoom { margin:-10px 0; }
+      .col li.row .ac { margin:-9px -10px -9px 0; }
+      .ol-row .ol-zoom:active, .col li.row .ac:active { background:var(--active); color:var(--ink); }
+      .ol-row .ol-zoom .ic, .col li.row .ac .ic { width:20px; height:20px; }
+    }
+    @media (min-width: 641px) { #qa { padding-top:14vh; } }
+    @media (max-width: 640px), (hover: none) { .ol-mv { display:none; } }
+
+    /* ===== Motion ===== */
     @media (prefers-reduced-motion: no-preference) {
       .ol-in { position:relative; }
       .tab.on svg { animation:tabPop .42s cubic-bezier(.34,1.5,.64,1); }
@@ -1152,9 +1283,6 @@
           <div class="hd-kicker" id="notePath" hidden></div>
           <input class="modal-title" id="noteModalTitle" type="text" autocomplete="off" spellcheck="false" aria-label="Goal title">
         </div>
-        <button class="peek-close" id="noteClose" type="button" title="Close (Esc)" aria-label="Close">
-          <svg class="ic"><use href="#i-x" /></svg>
-        </button>
       </div>
       <div class="nm">
         <div class="nm-notes">
@@ -1254,10 +1382,15 @@
       </div>
       <div class="yr-tools">
         <button class="b" id="yrNow" type="button">This year</button>
-        <button class="b" id="yrAdd" type="button" title="Add an entry (N)">+ Add</button>
-        <button class="b" id="yrImp" type="button" title="Merge entries from a JSON or CSV file">Import</button>
-        <button class="b" id="yrJson" type="button" title="Export all entries as JSON"><span class="yr-x">Export </span>JSON</button>
-        <button class="b" id="yrCsv" type="button" title="Export all entries as CSV"><span class="yr-x">Export </span>CSV</button>
+        <div class="yr-more" id="yrMoreBox">
+          <button class="b" id="yrMore" type="button" aria-expanded="false" aria-controls="yrMenu">More<svg class="ic"><use href="#i-chev" /></svg></button>
+          <div class="menu" id="yrMenu" hidden>
+            <button class="b" id="yrAdd" type="button" title="Add an entry (N)"><svg viewBox="0 0 24 24"><use href="#i-plus" /></svg><span>Add</span></button>
+            <button class="b" id="yrImp" type="button" title="Merge entries from a JSON or CSV file"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" /></svg><span>Import</span></button>
+            <button class="b" id="yrJson" type="button" title="Export all entries as JSON"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg><span>Export JSON</span></button>
+            <button class="b" id="yrCsv" type="button" title="Export all entries as CSV"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg><span>Export CSV</span></button>
+          </div>
+        </div>
         <button class="peek-close" id="yrClose" type="button" title="Close (Esc)" aria-label="Close"><svg class="ic"><use href="#i-x" /></svg></button>
       </div>
     </div>
@@ -1296,6 +1429,25 @@
   </div>
   <div id="cxTip" role="tooltip" hidden></div>
   <input type="file" id="cxFile" accept=".json,.csv,application/json,text/csv" style="display:none">
+
+  <!-- Quick add and Move -->
+  <button id="qaFab" type="button" aria-label="Add a task"><svg class="ic"><use href="#i-plus" /></svg></button>
+  <div id="qa" hidden role="dialog" aria-modal="true" aria-label="Add or move a task">
+    <div class="qa-box">
+      <div class="qa-cap" id="qaCap" hidden></div>
+      <textarea id="qaInp" rows="1" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" aria-label="Task"></textarea>
+      <textarea id="qaDesc" rows="2" autocapitalize="sentences" placeholder="Add a description" aria-label="Description"></textarea>
+      <div class="qa-list" id="qaList" role="listbox" hidden></div>
+      <div class="qa-tiles" id="qaTiles"></div>
+      <div class="qa-panel" id="qaPanel" hidden></div>
+      <div class="qa-last" id="qaLast" aria-live="polite" hidden></div>
+      <div class="qa-ft">
+        <button id="qaX" type="button">Close</button>
+        <button id="qaGo" type="button"><svg class="ic"><use href="#i-plus" /></svg><span>Add task</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="rowMenu" hidden role="dialog" aria-modal="true" aria-label="Task actions"><div class="rm-box" id="rmBox"></div></div>
 
   <div id="toast" hidden></div>
   <input type="file" id="file" accept=".json,application/json" style="display:none">
@@ -1658,8 +1810,16 @@
     let olFlat = [];
     let olSel = null, olWant = null, olMoving = false, olStruct = false, lastType = 0;
 
+    let focusFrom = null; /* the view to go back to: 'today', 'calendar' or null */
+    function leaveFocus() {
+      const v = focusFrom;
+      if (!v) { focusOnTask(null); return; }
+      focusRootId = focusFrom = null;
+      setView(v);
+    }
     function focusOnTask(id) {
       if (id && !byId.has(id)) return;
+      if (!id) focusFrom = null; else if (!inAll()) focusFrom = focusMode ? 'today' : 'calendar'; else if (!focusRootId) focusFrom = null;
       focusRootId = id || null;
       setViewState('all');
       olHost.scrollTop = 0;
@@ -1824,20 +1984,11 @@
       const ta = document.createElement('textarea');
       ta.rows = 1; ta.spellcheck = false; ta.setAttribute('aria-label', 'Task');
 
-      const prog = mk('span', 'ol-prog');
-      prog.innerHTML =
-        '<svg class="ring-progress" viewBox="0 0 18 18" aria-hidden="true">' +
-          '<circle class="ring-track" cx="9" cy="9" r="7"></circle>' +
-          '<circle class="ring-fill" cx="9" cy="9" r="7"></circle>' +
-        '</svg>';
-      const num = mk('span', 'ol-n');
-      prog.append(num);
-      const ring = prog.querySelector('.ring-progress');
-      const zoom = mkBtn('ol-zoom', ICON.zoom, 'Focus on task'),
-        more = mkBtn('ol-more', ICON.edit, 'Details (Shift + Enter)');
       wrap.append(ta); main.append(wrap, meta);
-      row.append(grip, ar, dot, main, prog, zoom, more);
-      Object.assign(row, { _ar: ar, _dot: dot, _wrap: wrap, _ta: ta, _meta: meta, _prog: prog, _ring: ring, _num: num, _zoom: zoom, _ed: false });
+      const zoom = mkBtn('ol-zoom', ICON.zoom, 'Focus on task');
+      zoom.onclick = () => focusOnTask(row._n.id);
+      row.append(grip, ar, dot, main, zoom);
+      Object.assign(row, { _ar: ar, _dot: dot, _wrap: wrap, _ta: ta, _meta: meta, _ed: false });
 
       ta._row = row;
       const me = () => olFlat[olAt(row.dataset.id)];
@@ -1845,10 +1996,15 @@
       grip.addEventListener('pointerdown', e => pressGrip(e, row, grip));
       ar.onclick = () => setTaskOpen(row._n, !olOpen.has(row._n.id));
       dot.onclick = () => { const e = me(); if (e) toggleTask(e); };
-      zoom.onclick = () => focusOnTask(row._n.id);
-      more.onclick = () => openDetails(row._n);
       meta.onclick = () => openDetails(row._n);
-      main.onclick = e => { if (e.target === main) focusRow(row.dataset.id); };
+      /* A press opens the task. While you type in a name, a press in it only moves the cursor */
+      const typing = () => !ta.value.trim() || (document.activeElement === ta && (row._ed || row._write));
+      ta.addEventListener('mousedown', e => { if (!e.button && !typing()) e.preventDefault(); });
+      ta.addEventListener('click', () => { if (!typing()) openDetails(row._n); });
+      row.addEventListener('click', e => {
+        if (e.target !== row && e.target !== main) return;
+        if (typing()) focusRow(row.dataset.id); else openDetails(row._n);
+      });
 
       ta._typed = () => {
         if (!row._ed) { pushUndo('edit'); row._ed = true; }
@@ -1872,6 +2028,7 @@
             qdClose();
           }
           row._ed = false;
+          row._write = false;
           const changed = ed && commitTokens(n);
           if (editingNode === n) return;
           if (changed || (olFresh.has(n.id) && !n.text.trim())) render();
@@ -1907,6 +2064,7 @@
         const mod = e.ctrlKey || e.metaKey, k = e.key;
         const stop = () => e.preventDefault();
         if (qd && qd.inp === ta && !e.shiftKey && !mod && qdKey(e)) return;
+        if (e.altKey && e.code === 'KeyM') { stop(); openMove(it.n); return; }
         if (k === 'Enter') {
           stop();
           if (mod) toggleTask(it); else if (e.shiftKey) openDetails(it.n); else enterTask(it, ta);
@@ -1946,17 +2104,6 @@
       row._dot.setAttribute('aria-pressed', String(r.done));
       if (row._ta.value !== n.text) row._ta.value = n.text;
       row._wrap.dataset.v = n.text;
-
-      row._prog.style.display = r.total ? '' : 'none';
-      if (r.total) {
-        const ratio = r.dn / r.total;
-        const tier = ratio >= 0.8 ? 'green' : ratio >= 0.4 ? 'amber' : 'red';
-        row._ring.style.setProperty('--pct', String(Math.round(ratio * 100)));
-        row._ring.dataset.tier = tier;
-        row._num.textContent = r.dn + '/' + r.total;
-      } else {
-        row._num.textContent = '';
-      }
 
       const due = isStartDueOrOverdue(n.startDate), isToday = n.startDate === todayISO(), rep = repeatLabel(n), sl = slotMeta(n.timeSlot);
       const sig = [n.startDate, due, isToday, rep, n.timeSlot || '', n.desc].join('|');
@@ -2003,6 +2150,12 @@
       const allBtn = document.createElement('button');
       allBtn.type = 'button'; allBtn.textContent = 'All';
       allBtn.onclick = () => focusOnTask(null);
+      if (focusFrom) {
+        const back = document.createElement('button');
+        back.type = 'button'; back.className = 'back'; back.textContent = '‹ ' + (focusFrom === 'today' ? 'Today' : 'Calendar');
+        back.onclick = leaveFocus;
+        focusCrumb.append(back);
+      }
       focusCrumb.append(allBtn);
 
       const chain = ancestorsOf(root).reverse();
@@ -2270,6 +2423,7 @@
     ['Move in', '<polyline points="3 8 7 12 3 16"/><line x1="21" y1="12" x2="11" y2="12"/><line x1="21" y1="6" x2="11" y2="6"/><line x1="21" y1="18" x2="11" y2="18"/>', indentTask],
     ['Move up', '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>', e => shiftTask(e, -1)],
     ['Move down', '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>', e => shiftTask(e, 1)],
+    ['Move under', '<polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>', e => openMove(e.n)],
     ['Focus', '<circle cx="12" cy="12" r="3"/><path d="M3 12h3M18 12h3M12 3v3M12 18v3"/>', e => focusOnTask(e.n.id)],
     ['Details', '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', e => openDetails(e.n)]
     ].forEach(([label, path, f]) => {
@@ -2340,7 +2494,7 @@
     function planItems() {
       refreshTree();
       const seen = new Set(plannedIds()), today = todayISO();
-      return focusCollect(false).all.filter(it => !(seen.has(it.n.id) && it.n.startDate === today && it.n.timeSlot));
+      return focusCollect(false, true).all.filter(it => !(seen.has(it.n.id) && it.n.startDate === today && it.n.timeSlot));
     }
     function planNodeAt(i) {
       const id = plan && plan.queue[i];
@@ -2538,7 +2692,7 @@
       if (msg) toastUndo(msg);
     }
     function maybeAutoPlan() {
-      if (!CONFIG.autoPlan || document.hidden || query || olDrag || dragState) return;
+      if (!CONFIG.autoPlan || qa || !rowMenu.hidden || document.hidden || query || olDrag || dragState) return;
       if (!planModal.hidden || !noteModal.hidden || editingNode || !yearView.hidden || !cxModal.hidden) return;
       const a = document.activeElement;
       if (a && (a._row || (a.tagName === 'INPUT' && a.value))) return;
@@ -2740,13 +2894,13 @@
     }
     function renderModalParentTrail(node) {
       const chain = ancestorsOf(node).reverse();
-      if (!chain.length) { notePath.hidden = true; notePath.replaceChildren(); return; }
       notePath.hidden = false;
-      notePath.replaceChildren();
+      const trail = mk('div', 'np-trail');
+      notePath.replaceChildren(trail);
       chain.forEach((anc, idx) => {
         if (idx > 0) {
           const sep = document.createElement('span'); sep.textContent = '›';
-          notePath.append(sep);
+          trail.append(sep);
         }
         const btn = document.createElement('button');
         btn.type = 'button'; btn.className = 'parent-link';
@@ -2756,8 +2910,17 @@
           closeNoteModal(true);
           focusOnTask(anc.id);
         };
-        notePath.append(btn);
+        trail.append(btn);
       });
+      const mv = document.createElement('button');
+      mv.type = 'button'; mv.id = 'noteMove'; mv.innerHTML = MOVE_ICON + '<span>Move under</span>';
+      mv.onclick = () => { applyModal(); openMove(byId.get(node.id)); }; /* the search opens above; the details stay open */
+      const fo = mkBtn('', ICON.zoom + '<span>Focus</span>', 'Focus on task');
+      fo.id = 'noteFocus';
+      fo.onclick = () => { closeNoteModal(true); focusOnTask(node.id); };
+      const acts = mk('div', 'np-acts');
+      acts.append(mv, fo);
+      notePath.append(acts);
     }
     function openNoteModal(node) {
       clearTimeout(modalCloseTimer);
@@ -2779,6 +2942,8 @@
       refreshModal();
       modalOpenedAt = Date.now();
       noteModal.hidden = false;
+      const trail = notePath.querySelector('.np-trail');
+      trail.scrollLeft = trail.scrollWidth; /* show the nearest parent first */
       noteArea.scrollTop = 0;
       if (!isMobile()) setTimeout(() => noteArea.focus(), 20);
     }
@@ -2834,7 +2999,7 @@
     $('recMinus').onclick = () => stepRepeat(-1);
     $('recPlus').onclick = () => stepRepeat(1);
     noteCancel.onclick = () => closeNoteModal(false);
-    $('noteClose').onclick = $('noteSave').onclick = () => closeNoteModal(true);
+    $('noteSave').onclick = () => closeNoteModal(true);
     noteModal.addEventListener('pointerdown', e => { nmDownOn = e.target; });
     noteModal.onclick = e => {
       if (e.target === noteModal && nmDownOn === noteModal && Date.now() - modalOpenedAt > 450) closeNoteModal(true);
@@ -2946,7 +3111,7 @@
     }
 
     /* ===== Today ===== */
-    function focusCollect(useQuery) {
+    function focusCollect(useQuery, everything) {
       const act = [], dn = [];
       const today = todayISO();
       (function walk(node) {
@@ -2966,7 +3131,9 @@
         x.sr - y.sr ||
         (x.it.n.startDate || '').localeCompare(y.it.n.startDate || '') ||
         x.i - y.i);
-      const capped = sorted.slice(0, FOCUS_LIMIT);
+      /* Dated tasks always show in Today; tasks without a date only fill it up to the limit. Plan takes everything. */
+      let room = FOCUS_LIMIT - sorted.filter(x => x.it.n.startDate).length;
+      const capped = everything ? sorted : sorted.filter(x => x.it.n.startDate || room-- > 0);
       const all = capped.map((x, k) => {
         const slotId = x.it.n.timeSlot && SLOT_ORDER[x.it.n.timeSlot] !== undefined ? x.it.n.timeSlot : 'unslotted';
         const prevSlotId = k > 0 ? (capped[k - 1].it.n.timeSlot && SLOT_ORDER[capped[k - 1].it.n.timeSlot] !== undefined ? capped[k - 1].it.n.timeSlot : 'unslotted') : null;
@@ -3068,7 +3235,7 @@
       const c = colEls.get('agenda');
       if (!c) return;
       const hd = c.ul.querySelector('li.day-hd[data-iso="' + iso + '"]');
-      const y = hd ? c.el.scrollTop + hd.getBoundingClientRect().top - c.el.getBoundingClientRect().top - 62 : 0;
+      const y = hd ? c.el.scrollTop + hd.getBoundingClientRect().top - c.el.getBoundingClientRect().top - (isMobile() ? 8 : 62) : 0;
       c.el.scrollTo({ top: Math.max(0, y), behavior: RM ? 'auto' : 'smooth' });
     }
     function renderCalBar() {
@@ -3392,7 +3559,23 @@
       $('yrScroll').scrollTop = 0;
       yearView.focus({ preventScroll: true });
     }
+    function setYrMenu(v) {
+      $('yrMenu').hidden = !v;
+      $('yrMore').setAttribute('aria-expanded', String(v));
+    }
+    $('yrMore').onclick = () => { hideTip(); setYrMenu($('yrMenu').hidden); };
+    /* close first, then the chosen action runs */
+    $('yrMenu').addEventListener('click', e => {
+      if (e.target.closest('button')) { setYrMenu(false); $('yrMore').focus({ preventScroll: true }); }
+    }, true);
+    /* a press outside only closes the menu; it does not start an entry on the day below */
+    yearView.addEventListener('pointerdown', e => {
+      if ($('yrMenu').hidden || $('yrMoreBox').contains(e.target)) return;
+      setYrMenu(false); yrTouch = false;
+      e.stopPropagation();
+    }, true);
     function closeYear() {
+      setYrMenu(false);
       yrCancelDrag(); hideTip();
       yearView.hidden = true;
       renderStrip();
@@ -3551,8 +3734,9 @@
         return true;
       }
       if (e.altKey) return true;
+      if (k === 'Escape' && !$('yrMenu').hidden) { e.preventDefault(); setYrMenu(false); $('yrMore').focus({ preventScroll: true }); return true; }
       if (k === 'Escape') { e.preventDefault(); if (yrDrag) yrCancelDrag(); else closeYear(); return true; }
-      if (k === 'n') { e.preventDefault(); openCx(null, yearDefaultDay()); return true; }
+      if (k === 'n') { e.preventDefault(); setYrMenu(false); openCx(null, yearDefaultDay()); return true; }
       const cell = e.target.closest && e.target.closest('.yr-d');
       if (cell) {
         const iso = cell.dataset.iso;
@@ -3732,15 +3916,12 @@
       const pillsRow = mk('div', 'meta-pills');
       pillsRow.style.display = 'flex'; pillsRow.style.flexWrap = 'wrap'; pillsRow.style.alignItems = 'center'; pillsRow.style.gap = '4px';
       pillsRow.append(li._start, li._slotTag);
-      li._n = mk('span', 'n');
-      li._ring = mk('span', 'ring');
-      li._prog = mk('span', 'prog'); li._prog.append(li._ring, li._n);
       li._ctx = mk('div', 'ctx'); li._ctx.hidden = true;
       const body = mk('div', 'body'); body.append(li._ctx, titleRow, li._d, pillsRow);
-      const go = mkBtn('ac', '<svg class="ic" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>', 'Show in All');
-      li.append(li._dot, body, li._prog, go);
+      const go = mkBtn('ac', ICON.zoom, 'Focus on task');
+      li.append(li._dot, body, go);
 
-      go.onclick = e => { e.stopPropagation(); revealTask(li._it.n); };
+      go.onclick = e => { e.stopPropagation(); focusOnTask(li._it.n.id); };
       li._dot.onclick = e => {
         e.stopPropagation();
         if (li._it.ghost) return;
@@ -3753,8 +3934,7 @@
       };
       li.onclick = () => {
         if (li._lp) { li._lp = false; return; }
-        if (focusMode && !isDone(li._it.n)) revealTask(li._it.n);
-        else openNoteModal(li._it.n);
+        openNoteModal(li._it.n);
       };
 
       let lpT = null, lpX = 0, lpY = 0;
@@ -3847,13 +4027,6 @@
       if (li._d.dataset.raw !== dd) {
         li._d.dataset.raw = dd;
         li._d.replaceChildren(renderDescHTML(dd));
-      }
-      li._prog.style.display = r.total ? '' : 'none';
-      if (r.total) {
-        li._n.textContent = r.dn + '/' + r.total;
-        li._ring.style.setProperty('--p', Math.round(r.dn / r.total * 100));
-        const ratio = r.dn / r.total;
-        li._ring.style.setProperty('--ring-fill', ratio >= 0.8 ? '#16a34a' : ratio >= 0.4 ? '#d97706' : '#dc2626');
       }
     }
     function makeDayHeader(it) {
@@ -4061,20 +4234,29 @@
       const inp = document.createElement('input');
       inp.className = 'add-inp';
       inp.addEventListener('input', () => qdUpdate(inp));
-      inp.addEventListener('blur', () => setTimeout(() => { if (qd && qd.inp === inp && !qd.picking) qdClose(); }, 150));
+      inp.enterKeyHint = 'send';
+      const commit = () => {
+        pushUndo('add');
+        const node = { id: uid(), text: inp.value.trim(), desc: '', done: false, children: [] };
+        commitTokens(node);
+        if (!node.startDate && c.addDate) node.startDate = c.addDate;
+        qdClose();
+        c.add.children.push(node);
+        inp.value = '';
+        render();
+        return node;
+      };
+      inp.addEventListener('blur', () => setTimeout(() => {
+        if (qd && qd.inp === inp) { if (qd.picking) return; qdClose(); }
+        /* the iPhone tick closes the keyboard: save the task too */
+        if (isTouch && !document.hidden && document.activeElement !== inp && inp.value.trim()) toastUndo('Added "' + commit().text + '"');
+      }, 150));
       inp.addEventListener('keydown', e => {
         e.stopPropagation();
         if (e.isComposing) return;
         if (qd && qd.inp === inp && qdKey(e)) return;
         if (e.key === 'Enter' && inp.value.trim()) {
-          pushUndo('add');
-          const node = { id: uid(), text: inp.value.trim(), desc: '', done: false, children: [] };
-          commitTokens(node);
-          if (!node.startDate && c.addDate) node.startDate = c.addDate;
-          qdClose();
-          c.add.children.push(node);
-          inp.value = '';
-          render();
+          commit();
         } else if (e.key === 'Escape') inp.blur();
       });
       return inp;
@@ -4330,6 +4512,341 @@
       showToast(4500, span, b);
     }
 
+    /* ===== Quick add and Move =====
+       One box, two uses. Add: type, press return, type the next one.
+       Pick: the same field becomes a search for the parent task, so the keyboard stays open. */
+    const QA_RECENT = 'index-recent-parents';
+    const MOVE_ICON = '<svg class="ic" viewBox="0 0 24 24"><polyline points="15 10 20 15 15 20"></polyline><path d="M4 4v7a4 4 0 0 0 4 4h12"></path></svg>';
+    const qaEl = $('qa'), qaInp = $('qaInp'), qaGo = $('qaGo'), qaList = $('qaList'), qaCap = $('qaCap'),
+      qaDesc = $('qaDesc'), qaTiles = $('qaTiles'), qaPanel = $('qaPanel'), qaX = $('qaX'), qaLast = $('qaLast');
+    const CAL_ICON = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>';
+    const QA_ICON = {
+      under: '<svg viewBox="0 0 24 24"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>',
+      date: CAL_ICON + '</svg>',
+      today: CAL_ICON + '<circle cx="12" cy="16" r="1.6"/></svg>',
+      tomorrow: CAL_ICON + '<polyline points="10.5 13.5 13.5 16 10.5 18.5"/></svg>',
+      week: CAL_ICON + '<polyline points="8 13.5 11 16 8 18.5"/><polyline points="13 13.5 16 16 13 18.5"/></svg>',
+      pick: CAL_ICON + '<line x1="12" y1="13" x2="12" y2="19"/><line x1="9" y1="16" x2="15" y2="16"/></svg>',
+      time: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>'
+    };
+    const qaGrow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+    let qa = null;
+    const qaRecent = () => { try { return (JSON.parse(ls.get(QA_RECENT)) || []).filter(id => byId.has(id)); } catch (e) { return []; } };
+    const qaRemember = id => { if (id) ls.set(QA_RECENT, JSON.stringify([id, ...qaRecent().filter(x => x !== id)].slice(0, 8))); };
+
+    /* Tasks that can be a parent, best match first */
+    function parentMatches(q, movingId) {
+      const moving = movingId ? byId.get(movingId) : null, now = moving && parentOf.get(movingId);
+      const words = q.toLowerCase().split(/\s+/).filter(Boolean), recent = qaRecent(), out = [];
+      let i = 0;
+      for (const n of byId.values()) {
+        i++;
+        if (!n.text.trim() || isDone(n) || n === moving || n === now) continue;
+        const up = ancestorsOf(n);
+        if (moving && up.includes(moving)) continue;
+        const t = n.text.toLowerCase(), hay = t + ' ' + pathText(n).toLowerCase();
+        if (!words.every(w => hay.includes(w))) continue;
+        const r = recent.indexOf(n.id);
+        let s = r >= 0 ? 8 - r : 0;
+        if (words.length) {
+          if (t.startsWith(words[0])) s += 60;
+          else if (words.every(w => (' ' + t).includes(' ' + w))) s += 40;
+          else if (words.every(w => t.includes(w))) s += 20;
+        } else s += (r >= 0 ? 50 : 0) + (n.children.length ? 10 : 0);
+        out.push({ n, s: s - up.length, i });
+      }
+      return out.sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 30).map(x => x.n);
+    }
+    /* " /kit" at the end of the text searches for a parent without leaving the text */
+    const qaSlash = () => qa && !qa.pick ? qaInp.value.match(/(^|\s)\/([^/]*)$/) : null;
+
+    function openQuickAdd() {
+      setMenuOpen(false);
+      const today = todayISO();
+      qa = { pick: false, moving: null, parent: focusRootId && inAll() ? focusRootId : null, slot: '', stash: '', idx: 0, last: null, opts: [], dating: false, panel: '',
+        date: focusMode ? today : calMode && !calNoDate ? calDay : '' };
+      qaShow('');
+    }
+    function openMove(n) {
+      if (!n) return;
+      if (!n.text.trim()) { toast('Type the task name first'); return; }
+      setMenuOpen(false);
+      qa = { pick: true, moving: n.id, parent: null, date: '', slot: '', stash: '', idx: 0, last: null, opts: [], dating: false, panel: '' };
+      qaShow('');
+    }
+    function qaShow(v) {
+      hideToastNow();
+      qaEl.classList.toggle('over', !!editingNode);
+      qaInp.value = v; qaDesc.value = '';
+      qaEl.hidden = false;
+      qaPaint();
+      qaInp.focus({ preventScroll: true }); /* in the same tap, or iPhone keeps the keyboard closed */
+    }
+    function qaClose() {
+      qdClose(); qa = null; qaEl.hidden = true; qaInp.blur(); qaDesc.blur();
+      if (editingNode && $('noteMove')) $('noteMove').focus({ preventScroll: true });
+    }
+
+    function qaTile(key, label, set, slot) {
+      const b = mkBtn('qa-tile' + (set ? ' set' : ''), slot ? '<svg viewBox="0 0 24 24">' + slotMeta(slot).svg + '</svg>' : QA_ICON[key]), s = document.createElement('span');
+      if (slot) b.dataset.slot = slot;
+      s.textContent = label; b.append(s);
+      b.onclick = () => {
+        if (key === 'under') { qa.pick = true; qa.idx = 0; qa.stash = qaInp.value; qaInp.value = ''; if (document.activeElement !== qaInp) qaInp.focus({ preventScroll: true }); }
+        else qa.panel = key;
+        qaPaint();
+      };
+      return b;
+    }
+    function qaOpt(label, icon, on, f) {
+      const b = mkBtn('qa-opt' + (on ? ' on' : ''), icon), s = document.createElement('span');
+      s.textContent = label; b.append(s);
+      b.setAttribute('aria-pressed', String(!!on));
+      if (f) b.onclick = () => { f(); qa.panel = ''; qaPaint(); };
+      return b;
+    }
+    /* One option at a time: the choices for the date or for the time of day */
+    function qaPaintPanel() {
+      const hd = mk('div', 'qa-ph'), t = document.createElement('span'), box = mk('div', 'qa-opts');
+      const isDate = qa.panel === 'date', has = isDate ? qa.date : qa.slot;
+      t.textContent = isDate ? 'Select a date' : 'Select a time of day';
+      const clr = mkBtn('', has ? (isDate ? 'No date' : 'Any time') : 'Back');
+      clr.onclick = () => { if (isDate) qa.date = ''; else qa.slot = ''; qa.panel = ''; qaPaint(); };
+      hd.append(t, clr);
+      if (isDate) {
+        const days = [['Today', 'today', todayISO()], ['Tomorrow', 'tomorrow', isoPlusDays(1)], ['In a week', 'week', isoPlusDays(7)]];
+        const other = qa.date && !days.some(d => d[2] === qa.date);
+        const pick = qaOpt(other ? qdHint(qa.date) : 'Other date', QA_ICON.pick, other), di = document.createElement('input');
+        di.type = 'date'; di.value = qa.date; di.setAttribute('aria-label', 'Select a date');
+        di.onpointerdown = () => { qa.dating = true; };
+        di.onclick = e => e.stopPropagation(); /* the browser opens its own calendar */
+        di.onchange = () => {
+          if (!qa) return;
+          qa.date = validISO(di.value);
+          if (!qa.date) return;
+          if (isTouch) { /* iPhone sends a change for each tap in its calendar: show the date and keep the calendar open */
+            pick.querySelector('span').textContent = qdHint(qa.date);
+            [...box.children].forEach(b => b.classList.toggle('on', b === pick));
+            clr.textContent = 'Done';
+            clr.onclick = () => { qa.panel = ''; qaPaint(); };
+            return;
+          }
+          qa.dating = false; qa.panel = ''; qaPaint(); qaInp.focus({ preventScroll: true });
+        };
+        di.onblur = () => { if (qa) { qa.dating = false; if (qa.date === di.value && di.value) qa.panel = ''; qaPaint(); } };
+        pick.append(di);
+        box.append(...days.map(d => qaOpt(d[0], QA_ICON[d[1]], qa.date === d[2], () => { qa.date = d[2]; })), pick);
+      } else box.append(...TIME_SLOTS.map(s => {
+        const b = qaOpt(s.label, '<svg viewBox="0 0 24 24">' + s.svg + '</svg>', qa.slot === s.id, () => { qa.slot = s.id; });
+        b.dataset.slot = s.id;
+        return b;
+      }));
+      qaPanel.replaceChildren(hd, box);
+    }
+    function qaPaint() {
+      if (qa.parent && !byId.has(qa.parent)) qa.parent = null;
+      const slash = qaSlash(), search = qa.pick || !!slash;
+      const moving = qa.moving && byId.get(qa.moving);
+      qaCap.hidden = !qa.pick;
+      qaCap.textContent = moving ? 'Move "' + moving.text + '" under:' : 'Put "' + (qa.stash.trim() || 'new task') + '" under:';
+      qaInp.placeholder = qa.pick ? 'Search tasks' : 'Add a task';
+      qaEl.classList.toggle('qa-pick', qa.pick);
+      qaX.textContent = qa.pick || qaInp.value.trim() || qaDesc.value.trim() ? 'Cancel' : 'Close';
+      qaGo.hidden = search;
+      qaGo.disabled = !qaInp.value.trim() && !qaDesc.value.trim();
+      qaDesc.hidden = search; qaList.hidden = !search;
+      qaTiles.hidden = search || !!qa.panel; qaPanel.hidden = search || !qa.panel;
+      qaLast.hidden = search || !!qa.panel || !qa.last;
+      qaGrow(qaInp); if (!search) qaGrow(qaDesc);
+      if (search) {
+        const q = (slash ? slash[2] : qaInp.value).trim();
+        qa.opts = parentMatches(q, qa.moving);
+        const canTop = !q && (moving ? parentOf.get(moving.id) !== S : !!qa.parent);
+        if (canTop) qa.opts.unshift(null);
+        qa.idx = Math.max(0, Math.min(qa.idx, qa.opts.length - 1));
+        qaList.replaceChildren(...qa.opts.map((n, i) => {
+          const b = mkBtn('qa-it' + (i === qa.idx ? ' on' : ''), ''), t = document.createElement('b');
+          b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(i === qa.idx));
+          t.textContent = n ? n.text : 'Top level (no parent)';
+          b.append(t);
+          const path = n && pathText(n);
+          if (path) { const s = document.createElement('small'); s.textContent = path; b.append(s); }
+          b.onclick = () => qaChoose(n);
+          return b;
+        }));
+        if (!qa.opts.length) { const d = mk('div', 'qa-none'); d.textContent = 'No task matches "' + q + '"'; qaList.append(d); }
+        return;
+      }
+      if (qa.panel) { qaPaintPanel(); return; }
+      const today = todayISO(), sl = slotMeta(qa.slot);
+      qaTiles.replaceChildren(
+        qaTile('under', qa.parent ? byId.get(qa.parent).text : 'Under', !!qa.parent),
+        qaTile('date', !qa.date ? 'Date' : qa.date === today ? 'Today' : qa.date === isoPlusDays(1) ? 'Tomorrow' : qdHint(qa.date), !!qa.date),
+        qaTile('time', sl ? sl.label : 'Time', !!sl, qa.slot));
+      if (qa.last) {
+        const n = byId.get(qa.last), s = document.createElement('span');
+        if (!n) { qa.last = null; qaLast.hidden = true; return; }
+        const p = parentOf.get(n.id);
+        s.textContent = '✓ ' + n.text + (p && p !== S ? '  ›  ' + p.text : '');
+        const mv = mkBtn('', 'Move'), un = mkBtn('', 'Undo');
+        mv.onclick = () => { qa.pick = true; qa.moving = n.id; qa.idx = 0; qa.stash = qaInp.value; qaInp.value = ''; qaPaint(); };
+        un.onclick = () => { undo(); hideToastNow(); qa.last = null; qaPaint(); };
+        qaLast.replaceChildren(s, mv, un);
+      }
+    }
+    /* Redraw and keep each list where it was */
+    function qaRender() {
+      const at = [...colEls.values()].map(c => [c.el, c.el.scrollTop]);
+      render();
+      at.forEach(([el, y]) => { el.scrollTop = y; });
+    }
+    function moveUnder(id, target) {
+      const n = byId.get(id), to = target || S;
+      if (!n || to === n || parentOf.get(id) === to || (to !== S && ancestorsOf(to).includes(n))) return false;
+      pushUndo('move'); olStruct = true;
+      moveTask(n, to, to.children.length);
+      if (to !== S) { olOpen.add(to.id); saveOpen(); qaRemember(to.id); }
+      olSel = id;
+      qaRender();
+      return true;
+    }
+    function qaChoose(n) {
+      if (qa.moving) {
+        const id = qa.moving, ok = moveUnder(id, n);
+        if (editingNode && editingNode.id === id) { /* the move started from the task details: show the new path there */
+          if (ok) {
+            if (nmUndo) undoStack.pop(); /* edits and moves in one visit are one undo step, and Cancel reverts them */
+            nmUndo = true;
+            editingNode = byId.get(id) || editingNode;
+            renderModalParentTrail(editingNode);
+            const trail = notePath.querySelector('.np-trail');
+            trail.scrollLeft = trail.scrollWidth;
+          }
+          qaClose();
+          return;
+        }
+        if (qa.last) { qaBack(); return; } /* the move started from the add box: continue to add */
+        qaClose();
+        const row = olRows.get(id);
+        if (ok && inAll() && row) { showRow(row); flashRow(row); }
+        if (ok) toastUndo(n ? 'Moved under "' + n.text + '"' : 'Moved to the top level');
+        return;
+      }
+      qa.parent = n ? n.id : null;
+      if (n) qaRemember(n.id);
+      if (qa.pick) qaBack();
+      else { qaInp.value = qaInp.value.replace(/(^|\s)\/[^/]*$/, '$1'); qa.idx = 0; qaPaint(); qaInp.focus({ preventScroll: true }); }
+    }
+    function qaBack() {
+      if (!qa.stash && qa.moving && !qa.last) { qaClose(); return; }
+      qa.pick = false; qa.moving = null; qa.idx = 0;
+      qaInp.value = qa.stash; qa.stash = '';
+      qaPaint();
+    }
+    /* Returns the new task, or null when the field is empty */
+    function qaCommit() {
+      let text = qaInp.value.trim(), desc = qaDesc.value.trim();
+      if (!text && !desc) return null;
+      if (!text) { const l = desc.split('\n'); text = l.shift().trim(); desc = l.join('\n').trim(); } /* no title: use the first line */
+      const p = (qa.parent && byId.get(qa.parent)) || S;
+      const n = { id: uid(), text, desc, done: false, children: [] };
+      commitTokens(n);
+      if (!n.startDate && qa.date) n.startDate = qa.date;
+      if (!n.timeSlot && qa.slot) n.timeSlot = qa.slot;
+      qdClose();
+      pushUndo('add'); olStruct = true;
+      p.children.push(n);
+      if (p !== S) { reopen(p); olOpen.add(p.id); saveOpen(); qaRemember(p.id); }
+      qaInp.value = qaDesc.value = ''; qa.panel = '';
+      qa.last = n.id;
+      qaRender();
+      return n;
+    }
+    function qaDone() {
+      const n = qa.pick ? null : qaCommit();
+      qaClose();
+      if (n) toastUndo('Added "' + n.text + '"');
+    }
+    qaInp.addEventListener('input', () => { if (qaInp.value.includes('\n')) qaInp.value = qaInp.value.replace(/\s*\n\s*/g, ' '); lastType = Date.now(); qa.idx = 0; qaPaint(); if (qa.pick) qdClose(); else qdUpdate(qaInp); });
+    qaInp.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.isComposing || !qa) return;
+      if (qd && qd.inp === qaInp && qdKey(e)) return;
+      const search = !qaList.hidden, k = e.key;
+      if (search && (k === 'ArrowDown' || k === 'ArrowUp') && qa.opts.length) {
+        e.preventDefault();
+        qa.idx = (qa.idx + (k === 'ArrowDown' ? 1 : qa.opts.length - 1)) % qa.opts.length;
+        qaPaint();
+        qaList.children[qa.idx].scrollIntoView({ block: 'nearest' });
+      } else if (k === 'Enter') {
+        e.preventDefault();
+        if (search && qa.opts.length) {
+          qaChoose(qa.opts[qa.idx]); /* "Buy tiles /kit" + return sets the parent; the next return saves */
+        } else if (!qa.pick) { qaCommit(); qaPaint(); }
+      } else if (k === 'Escape') {
+        e.preventDefault();
+        if (qa.pick && (!qa.moving || qa.last)) qaBack();
+        else if (qa.panel) { qa.panel = ''; qaPaint(); }
+        else qaClose();
+      }
+    });
+    /* The iPhone tick only closes the keyboard, so here it also saves the task */
+    qaDesc.addEventListener('input', () => { lastType = Date.now(); qaGrow(qaDesc); qaGo.disabled = !qaInp.value.trim() && !qaDesc.value.trim(); });
+    qaDesc.addEventListener('keydown', e => {
+      e.stopPropagation();
+      if (e.isComposing || !qa) return;
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); qaGo.click(); }
+      else if (e.key === 'Escape') { e.preventDefault(); qaClose(); }
+    });
+    [qaInp, qaDesc].forEach(el => el.addEventListener('blur', () => setTimeout(() => {
+      if (!qa || qa.pick || qaSlash() || qa.dating || document.hidden || (!isTouch && !document.hasFocus())) return;
+      const a = document.activeElement;
+      if (qaEl.contains(a) || (qd && qd.picking)) return;
+      qaDone();
+    }, 120)));
+    qaGo.onclick = () => {
+      if (qaCommit()) qaPaint();
+      qaInp.focus({ preventScroll: true });
+    };
+    qaX.onclick = () => { if (qa.pick && (!qa.moving || qa.last)) qaBack(); else qaClose(); };
+    qaEl.onclick = e => { if (e.target === qaEl && qa) qaDone(); };
+    ['pointerdown', 'mousedown'].forEach(ev => qaEl.addEventListener(ev, e => { if (!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) e.preventDefault(); }));
+    $('qaFab').onclick = openQuickAdd;
+    document.addEventListener('keydown', e => {
+      if (e.key.toLowerCase() !== 'q' || e.metaKey || e.ctrlKey || e.altKey || qa || !noteModal.hidden || !planModal.hidden || !yearView.hidden || !cxModal.hidden) return;
+      if (e.target.closest && e.target.closest('input, textarea, select')) return;
+      e.preventDefault(); openQuickAdd();
+    });
+
+    /* One menu button for each row on a phone */
+    const DOTS_ICON = '<svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg>';
+    const rowMenu = $('rowMenu');
+    function closeRowMenu() { rowMenu.hidden = true; }
+    function openRowMenu(id, withFocus) {
+      const n = byId.get(id);
+      if (!n) return;
+      const t = mk('div', 'rm-t');
+      t.textContent = n.text || 'Task';
+      const acts = [['Move under', MOVE_ICON, openMove], ['Details', ICON.edit, openDetails]];
+      if (withFocus) {
+        acts[1][1] = barSvg('<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/>');
+        acts.splice(1, 0, ['Focus on task', ICON.zoom, x => focusOnTask(x.id)],
+          ['Edit name', ICON.edit, x => { focusRow(x.id); const r = olRows.get(x.id); if (r) r._write = true; }]);
+      }
+      $('rmBox').replaceChildren(t, ...acts.map(([label, icon, f]) => {
+        const b = mkBtn('', icon), s = document.createElement('span');
+        s.textContent = label; b.append(s);
+        b.onclick = () => { closeRowMenu(); const now = byId.get(id); if (now) f(now); };
+        return b;
+      }));
+      rowMenu.hidden = false;
+    }
+    rowMenu.onclick = e => { if (e.target === rowMenu) closeRowMenu(); };
+    document.addEventListener('keydown', e => {
+      if (rowMenu.hidden || e.key !== 'Escape') return;
+      e.preventDefault(); e.stopPropagation(); closeRowMenu();
+    }, true);
+
     /* ===== Global Keys ===== */
     document.addEventListener('keydown', e => {
       if (cxKeys(e)) { e.stopPropagation(); return; }
@@ -4351,7 +4868,7 @@
       if (e.key === '/') { e.preventDefault(); focusSearch(); return; }
       if (e.key === 'Escape') {
         if (query) { clearSearch(); return; }
-        if (focusRootId) { focusOnTask(null); return; }
+        if (focusRootId) { leaveFocus(); return; }
       }
       if (calMode) {
         if (e.key === 'ArrowLeft') { e.preventDefault(); calMove(-1); }
@@ -4393,7 +4910,7 @@
     function setVersion(v) { version = v; ls.set(SY.verStore, v); }
     function setDirty(v) { dirty = v; ls.set(SY.dirtyStore, v ? '1' : '0'); }
     function stampChanged(t) { changedAt = t; ls.set(SY.stampStore, t); }
-    function userBusy() { return !!(editingNode || plan || olDrag || dragState) || Date.now() - lastType < 3000; }
+    function userBusy() { return !!(qa || !rowMenu.hidden || editingNode || plan || olDrag || dragState) || Date.now() - lastType < 3000; }
 
     function paintChip() {
       const key = sstate === 'ok' ? ((syncing || dirty || cxSyncing) ? 'saving' : cxFail ? 'error' : 'ok') : sstate;
