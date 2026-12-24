@@ -1110,6 +1110,16 @@
         #noteModal .modal-hd, #planModal .modal-hd { touch-action:none; }
       }
     }
+
+/* Keep the row still when you press a control in it */
+li.row:has(.dot:active, .ac:active, a:active) { transform:none; }
+
+/* Larger click area around every circle */
+.dot::before { content:''; position:absolute; inset:-12px -8px; }
+.dot:active::before { inset:-20px; }
+
+
+    
     
   </style>
 </head>
