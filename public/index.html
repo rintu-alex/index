@@ -162,7 +162,11 @@
 
     /* ===== Outline ===== */
     #cols[hidden], #outline[hidden], #olBar[hidden] { display:none !important; }
-    #outline { --indent:26px; flex:1; min-height:0; overflow-y:auto; padding:22px 12px 40vh; }
+
+    
+    #outline { --indent:26px; flex:1; min-height:0; overflow-y:auto; padding:22px 12px 40vh; scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--ink) 20%, transparent) transparent; }
+
+    
     .ol-in { max-width:850px; margin:0 auto; }
     .ol-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:18px; }
     .ol-top button, .ol-add {
@@ -687,7 +691,11 @@
       .find-box:not(:focus-within):not(:has(#findBtn.on)) input { width:0; padding:0; }
       .find-box:focus-within input, .find-box:has(#findBtn.on) input { width:180px; }
 
-      body.focus-on .col { border-left:1px solid var(--line); border-right:1px solid var(--line); }
+      body.focus-on .col { border:0; }
+      body.focus-on .in { max-width:850px; margin:0 auto; }
+
+
+      
       .col li.row { padding:24px 12px; gap:10px; }
       .col.day li.row { padding:18px 12px; gap:8px; }
       .col .dot { width:15px; height:15px; }
@@ -3133,9 +3141,16 @@ function planItems() {
         x.sr - y.sr ||
         (x.it.n.startDate || '').localeCompare(y.it.n.startDate || '') ||
         x.i - y.i);
-      /* Dated tasks always show in Today; tasks without a date only fill it up to the limit. Plan takes everything. */
-      let room = FOCUS_LIMIT - sorted.filter(x => x.it.n.startDate).length;
-      const capped = everything ? sorted : sorted.filter(x => x.it.n.startDate || room-- > 0);
+
+      
+      /* Today shows FOCUS_LIMIT tasks at a time: oldest date first, then today, then no date. Plan takes everything. */
+      const dateKey = x => x.it.n.startDate || '9999-12-31';
+      const picked = new Set([...sorted].sort((x, y) => dateKey(x).localeCompare(dateKey(y))).slice(0, FOCUS_LIMIT));
+      const capped = everything ? sorted : sorted.filter(x => picked.has(x));
+
+
+
+      
       const all = capped.map((x, k) => {
         const slotId = x.it.n.timeSlot && SLOT_ORDER[x.it.n.timeSlot] !== undefined ? x.it.n.timeSlot : 'unslotted';
         const prevSlotId = k > 0 ? (capped[k - 1].it.n.timeSlot && SLOT_ORDER[capped[k - 1].it.n.timeSlot] !== undefined ? capped[k - 1].it.n.timeSlot : 'unslotted') : null;
@@ -4336,7 +4351,12 @@ function planItems() {
       const animate = !first;
       const sp = calMode ? calSpecs() : focusSpecs();
       const avail = Math.max(220, cols.clientWidth || window.innerWidth);
-      const width = calMode ? Math.floor(avail / sp.length) : Math.min(850, avail);
+
+      
+      const width = Math.floor(avail / sp.length);
+
+
+      
       const keep = new Set(sp.map(s => s.key));
       for (const [k, c] of colEls) if (!keep.has(k)) { colEls.delete(k); c.el.remove(); }
       let prevEl = null;
