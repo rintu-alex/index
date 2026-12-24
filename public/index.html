@@ -3133,6 +3133,25 @@ function planItems() {
         x.sr - y.sr ||
         (x.it.n.startDate || '').localeCompare(y.it.n.startDate || '') ||
         x.i - y.i);
+      /* Strict cap of 7 in Today (including dated/overdue tasks); Plan still sees everything. */
+      const capped = everything ? sorted : sorted.slice(0, FOCUS_LIMIT);
+      const all = capped.map((x, k) => {
+        const slotId = x.it.n.timeSlot && SLOT_ORDER[x.it.n.timeSlot] !== undefined ? x.it.n.timeSlot : 'unslotted';
+        const prevSlotId = k > 0 ? (capped[k - 1].it.n.timeSlot && SLOT_ORDER[capped[k - 1].it.n.timeSlot] !== undefined ? capped[k - 1].it.n.timeSlot : 'unslotted') : null;
+        return { ...x.it, slotGroup: slotId !== prevSlotId ? slotId : null };
+      });
+      return { all, totalActive: sorted.length, dn };
+    }
+        
+      })(S);
+      const slotRank = it => {
+        const s = it.n.timeSlot;
+        return SLOT_ORDER[s] !== undefined ? SLOT_ORDER[s] : TIME_SLOTS.length;
+      };
+      const sorted = act.map((it, i) => ({ it, i, sr: slotRank(it) })).sort((x, y) =>
+        x.sr - y.sr ||
+        (x.it.n.startDate || '').localeCompare(y.it.n.startDate || '') ||
+        x.i - y.i);
       /* Dated tasks always show in Today; tasks without a date only fill it up to the limit. Plan takes everything. */
       let room = FOCUS_LIMIT - sorted.filter(x => x.it.n.startDate).length;
       const capped = everything ? sorted : sorted.filter(x => x.it.n.startDate || room-- > 0);
@@ -3143,11 +3162,19 @@ function planItems() {
       });
       return { all, totalActive: sorted.length, dn };
     }
+
+    
     function focusSpecs() {
       const { all, totalActive, dn } = focusCollect(true);
       return [{ key: 'focus', add: S, addTop: true, items: all, done: dn, more: totalActive - all.length, placeholder: '+Add' }];
     }
 
+
+
+
+
+
+    
     /* ===== Calendar ===== */
     function calCollect() {
       const today = todayISO(), end = addDays(calWeek, 6);
