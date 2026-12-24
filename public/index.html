@@ -2489,13 +2489,15 @@
     function markPlanned(id, on) {
       const ids = plannedIds().filter(x => x !== id);
       if (on) ids.push(id);
-      ls.set(PLAN_IDS, JSON.stringify({ day: todayISO(), ids }));
-    }
-    function planItems() {
-      refreshTree();
-      const seen = new Set(plannedIds()), today = todayISO();
-      return focusCollect(false, true).all.filter(it => !(seen.has(it.n.id) && it.n.startDate === today && it.n.timeSlot));
-    }
+      ls.set(PLAN_IDS, JSON.stringify({ day: todayISO(), ids }));  
+    }   
+function planItems() {
+  refreshTree();
+  const today = todayISO();
+  /* Overdue first, then today, then no date */
+  const rank = it => !it.n.startDate ? 2 : it.n.startDate < today ? 0 : 1;
+  return focusCollect(false, true).all.sort((a, b) => rank(a) - rank(b));
+}    
     function planNodeAt(i) {
       const id = plan && plan.queue[i];
       const n = id && byId.get(id);
