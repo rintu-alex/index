@@ -1741,7 +1741,7 @@
     const FKEY = 'index-focus';
     const PLAN_DAY = 'index-plan-day';
     const PLAN_IDS = 'index-plan-ids';
-    let focusMode = ls.get(FKEY) === '1' || ls.get(PLAN_DAY) === todayISO();
+    let focusMode = true;  
     let calMode = false;
     let calWeek = mondayOf(todayISO());
     let calDay = todayISO();
