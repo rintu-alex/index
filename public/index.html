@@ -4522,7 +4522,40 @@
         transform: scale(.96);
       }
 
+
+      
+      .nx {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nx-snz {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--ink);
+      }
+
+      .nx button.nx-all {
+        border-color: transparent;
+        background: none;
+        color: var(--sub);
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .nx button.nx-all:hover {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
       .nx button:focus-visible {
+
+
+
+
+        
         outline: 2px solid var(--ring-fill);
         outline-offset: 2px;
       }
@@ -7166,20 +7199,37 @@
                           w = day.waiting;
                         el.hidden = !!query || (day.open.length > 0 && !k && !w);
                         if (el.hidden) return;
-                        const line = (text, label, f) => {
-                          const t = document.createElement('span');
-                          t.textContent = text;
-                          if (!f) return [t];
+
+
+                        
+                          const rows = [];
+                        if (k) {
+                          const row = document.createElement('div'),
+                            t = document.createElement('span'),
+                            b = document.createElement('button');
+                          row.className = 'nx-snz';
+                          t.textContent = k + ' snoozed';
+                          b.type = 'button';
+                          b.textContent = 'Bring back';
+                          b.onclick = wakeAll;
+                          row.append(t, b);
+                          rows.push(row);
+                        }
+                        if (w) {
                           const b = document.createElement('button');
                           b.type = 'button';
-                          b.textContent = label;
-                          b.onclick = f;
-                          return [t, b];
-                        };
-                        el.replaceChildren(
-                          ...(w ? line(w + ' more waiting', 'See all', () => setView('all')) : []),
-                          ...(k ? line(k + ' snoozed', 'Bring back', wakeAll) : []),
-                          ...(!w && !k ? line('All clear') : []));
+                          b.className = 'nx-all';
+                          b.textContent = 'See ' + w + ' more waiting';
+                          b.onclick = () => setView('all');
+                          rows.push(b);
+                        }
+                        if (!rows.length) rows.push('All clear');
+                        el.replaceChildren(...rows);
+
+
+
+
+                        
                       }
                       /* ===== Menu ===== */
                       function setMenuOpen(open) {
