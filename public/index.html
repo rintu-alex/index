@@ -5876,8 +5876,13 @@
         ta.setAttribute('aria-label', 'Task');
         wrap.append(ta);
         main.append(wrap, meta);
-        const zoom = mkBtn('ol-zoom', ICON.zoom, 'Focus on task');
-        zoom.onclick = () => focusOnTask(row._n.id);
+
+        
+        const zoom = mkBtn('ol-zoom', ICON.edit, 'Open details');
+        zoom.onclick = () => openDetails(row._n);
+
+
+        
         row.append(grip, ar, dot, main, zoom);
         Object.assign(row, {
           _ar: ar,
@@ -5895,20 +5900,34 @@
           const e = me();
           if (e) toggleTask(e);
         };
-        meta.onclick = () => openDetails(row._n);
+
+
+        
+        meta.onclick = () => focusOnTask(row._n.id);
+
+
+        
         /* A press opens the task. While you type in a name, a press in it only moves the cursor */
         const typing = () => !ta.value.trim() || (document.activeElement === ta && (row._ed || row._write));
         ta.addEventListener('mousedown', e => {
           if (!e.button && !typing()) e.preventDefault();
         });
+
+
+        
         ta.addEventListener('click', () => {
-          if (!typing()) openDetails(row._n);
+          if (!typing()) focusOnTask(row._n.id);
         });
         row.addEventListener('click', e => {
           if (e.target !== row && e.target !== main) return;
           if (typing()) focusRow(row.dataset.id);
-          else openDetails(row._n);
+          else focusOnTask(row._n.id);
         });
+
+
+
+
+        
         ta._typed = () => {
           if (!row._ed) {
             pushUndo('edit');
@@ -6136,7 +6155,18 @@
           render();
         };
         focusHeadTitle.classList.toggle('done', done);
-        focusHeadTitle.textContent = root.text || 'Task';
+
+
+        
+         focusHeadTitle.textContent = root.text || 'Task';
+        focusHeadTitle.style.cursor = 'pointer';
+        focusHeadTitle.title = 'Open details';
+        focusHeadTitle.onclick = () => openDetails(root);
+
+
+
+
+        
       }
 
       function doneRoots() {
@@ -8932,12 +8962,18 @@
         li._ctx.hidden = true;
         const body = mk('div', 'body');
         body.append(li._ctx, titleRow, li._d, pillsRow);
-        const go = mkBtn('ac', ICON.zoom, 'Focus on task');
+
+
+        
+        const go = mkBtn('ac', ICON.edit, 'Open details');
         li.append(li._dot, body, go);
         go.onclick = e => {
           e.stopPropagation();
-          focusOnTask(li._it.n.id);
+          openNoteModal(li._it.n);
         };
+
+
+        
         li._dot.onclick = e => {
           e.stopPropagation();
           if (li._it.ghost) return;
@@ -8957,13 +8993,20 @@
           render();
           if (nowDone) toastUndo('Done: "' + (n.text || 'task') + '"');
         };
+
+
+        
         li.onclick = () => {
           if (li._lp) {
             li._lp = false;
             return;
           }
-          openNoteModal(li._it.n);
+          focusOnTask(li._it.n.id);
         };
+
+
+
+        
         let lpT = null,
           lpX = 0,
           lpY = 0;
