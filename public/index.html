@@ -10923,7 +10923,24 @@
         ft = setTimeout(push, SY.delayMs);
       }
 
+
+      
+      addEventListener('storage', e => {
+        if (e.key === SY.verStore) version = e.newValue === null ? null : Number(e.newValue);
+        if (e.key === SY.dirtyStore) dirty = e.newValue === '1';
+        if (e.key === SY.stampStore) changedAt = Number(e.newValue) || 0;
+        if (e.key !== KEY || !e.newValue) return;
+        S.children = cleanList(JSON.parse(e.newValue).children);
+        lastSig = JSON.stringify(S.children);
+        undoStack.length = 0;
+        render();
+      });
+
       function askKey() {
+
+
+
+        
         const k = prompt("Let's link this device! Paste your sync key and your tasks will follow you everywhere.", '');
         if (k === null) return;
         if (k.trim() !== syncKey) ls.set(CX_BASE, null);
@@ -10981,10 +10998,34 @@
         pull();
       }, SY.pollMs);
       /* ===== Start ===== */
+
+
+      
+      /* ===== Open a task in a new window (computer only) ===== */
+      document.addEventListener('click', e => {
+        if (!(e.ctrlKey || e.metaKey) || !matchMedia('(hover: hover) and (min-width: 641px)').matches) return;
+        if (e.target.closest('button, a')) return;
+        const row = e.target.closest('.ol-row, li.row');
+        if (!row) return;
+        e.preventDefault();
+        e.stopPropagation();
+        save();
+        window.open(location.pathname + location.search + '#task=' + row.dataset.id, '_blank', 'noopener,popup,width=900,height=800');
+      }, true);
+
+      /* ===== Start ===== */
       placeBar();
       render();
       paintChip();
-      pull().then(maybeAutoPlan);
+      const linked = location.hash.match(/^#task=(.+)$/);
+      if (linked && byId.has(linked[1])) {
+        setViewState('all');
+        focusOnTask(linked[1]);
+        pull();
+      } else pull().then(maybeAutoPlan);
+
+
+      
     </script>
 
     <script>
