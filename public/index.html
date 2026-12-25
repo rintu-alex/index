@@ -668,9 +668,30 @@
         border-bottom: 1px solid var(--hair);
       }
 
+
+      
       .focus-head[hidden] {
         display: none;
       }
+
+      .focus-head {
+        flex-wrap: wrap;
+      }
+
+      .focus-desc {
+        flex-basis: 100%;
+        padding-left: 28px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--sub);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+
+
+
+      
 
       .focus-head-title {
         flex: 1;
@@ -4862,8 +4883,15 @@
         <nav class="focus-crumb" id="focusCrumb" aria-label="Focus hierarchy" hidden></nav>
         <div class="focus-head" id="focusHead" hidden>
           <button class="dot" id="focusHeadDot" type="button" aria-label="Toggle focused task complete"></button>
+
+
+          
           <div class="focus-head-title" id="focusHeadTitle"></div>
+          <div class="focus-desc" id="focusDesc" hidden></div>
         </div>
+
+
+        
         <div class="ol-top">
           <button id="olExpand" type="button"><svg class="ic">
               <use href="#i-expand" />
@@ -6158,7 +6186,15 @@
 
 
         
-         focusHeadTitle.textContent = root.text || 'Task';
+        focusHeadTitle.textContent = root.text || 'Task';
+        const focusDesc = $('focusDesc');
+        focusDesc.hidden = !root.desc;
+        focusDesc.replaceChildren(renderDescHTML(root.desc || ''));
+        focusDesc.onclick = () => openDetails(root);
+
+
+
+        
         focusHeadTitle.style.cursor = 'pointer';
         focusHeadTitle.title = 'Open details';
         focusHeadTitle.onclick = () => openDetails(root);
