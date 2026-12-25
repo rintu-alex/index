@@ -4704,9 +4704,108 @@
         inset: -12px -8px;
       }
 
+
       .dot:active::before {
         inset: -20px;
       }
+
+      /* ===== Clean task pop-up ===== */
+      @media (min-width: 641px) {
+        #noteModal .modal {
+          width: min(580px, 100%);
+          height: auto;
+          max-height: min(90dvh, 760px);
+        }
+      }
+
+      #noteModal .modal-hd {
+        border-bottom: 0;
+        padding: 16px 20px 4px;
+      }
+
+      #noteModal .nm {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        overflow-y: auto;
+      }
+
+      #noteModal .nm-notes {
+        flex: none;
+        padding: 10px 20px;
+      }
+
+      #noteModal .note-ta {
+        flex: none;
+        field-sizing: content;
+        min-height: 130px;
+        max-height: 40dvh;
+      }
+
+      #noteModal .nm-count:empty {
+        display: none;
+      }
+
+      #noteModal .nm-side {
+        flex: none;
+        overflow: visible;
+        border: 0;
+        padding: 0 20px 8px;
+      }
+
+      #noteModal .nm-quick {
+        margin-bottom: 8px;
+      }
+
+      #noteModal .nm-sec {
+        display: block;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      #noteModal summary.nm-h {
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      #noteModal summary::-webkit-details-marker {
+        display: none;
+      }
+
+      #noteModal summary b {
+        margin-right: auto;
+      }
+
+      #noteModal summary::after {
+        content: '›';
+        font-size: 18px;
+        color: var(--dim);
+        transition: transform .2s var(--ease-spring);
+      }
+
+      #noteModal details[open] summary::after {
+        transform: rotate(90deg);
+      }
+
+      #noteModal .nm-sec>div {
+        margin-bottom: 12px;
+      }
+
+      #noteModal .modal-ft {
+        background: transparent;
+        border-top-color: var(--line);
+      }
+
+      #noteComplete {
+        background: color-mix(in srgb, var(--ring-fill) 18%, transparent);
+        color: color-mix(in srgb, var(--ring-fill) 70%, var(--ink));
+      }
+
+
+      
     </style>
   </head>
 
@@ -4916,25 +5015,29 @@
             <input class="modal-title" id="noteModalTitle" type="text" autocomplete="off" spellcheck="false" aria-label="Goal title">
           </div>
         </div>
+
+
+
+        
         <div class="nm">
           <div class="nm-notes">
-            <textarea id="noteArea" class="note-ta" aria-label="Notes" placeholder="Write as much as you want. Start a line with &quot;- &quot; for a list."></textarea>
+            <textarea id="noteArea" class="note-ta" aria-label="Notes" placeholder="Add notes"></textarea>
             <div class="nm-links" id="noteLinks"></div>
             <div class="nm-count" id="noteCount"></div>
           </div>
           <div class="nm-side">
             <input class="nm-quick" id="noteQuick" type="text" autocomplete="off" placeholder="friday · 25 dec · every 2 weeks" aria-label="Type a date or a repeat, then press Enter">
-            <div class="nm-sec">
-              <div class="nm-h"><b>Date</b><small id="dateHint"></small></div>
+            <details class="nm-sec" name="nm-opt">
+              <summary class="nm-h"><b>Date</b><small id="dateHint"></small></summary>
               <div class="nm-grid" id="dateChips"></div>
               <div class="nm-date" id="dateRow"><input type="date" id="startDateInput" class="date-input" aria-label="Start date"></div>
-            </div>
-            <div class="nm-sec">
-              <div class="nm-h"><b>Time of day</b><small id="slotHint"></small></div>
+            </details>
+            <details class="nm-sec" name="nm-opt">
+              <summary class="nm-h"><b>Time of day</b><small id="slotHint"></small></summary>
               <div class="slot-row" id="slotChips" role="group" aria-label="Time of day"></div>
-            </div>
-            <div class="nm-sec">
-              <div class="nm-h"><b>Repeat</b><small id="recHint"></small></div>
+            </details>
+            <details class="nm-sec" name="nm-opt">
+              <summary class="nm-h"><b>Repeat</b><small id="recHint"></small></summary>
               <div class="nm-grid" id="repChips"></div>
               <div class="nm-every" id="recEvery" hidden>
                 <span>Every</span>
@@ -4953,9 +5056,16 @@
                 </div>
                 <span id="recUnit"></span>
               </div>
-            </div>
+            </details>
           </div>
         </div>
+
+
+
+
+
+
+        
         <div class="modal-ft">
           <div class="ft-left">
             <button class="b" id="noteCancel" type="button">Cancel</button>
@@ -4964,7 +5074,14 @@
                 <use href="#i-trash" />
               </svg><span></span></button>
           </div>
+
+
+          
+          <button class="b" id="noteComplete" type="button">Complete</button>
           <button class="b on" id="noteSave" type="button">Done</button>
+
+
+          
         </div>
       </div>
     </div>
@@ -7414,9 +7531,17 @@
         clearTimeout(modalCloseTimer);
         disarmDelete();
         indexTree();
+
+        
         nmUndo = false;
         nmSnapshot = JSON.stringify(S.children);
         noteModal.hidden = true;
+        noteModal.querySelectorAll('details').forEach(d => d.open = false);
+        $('noteComplete').textContent = node.done ? 'Reopen' : 'Complete';
+
+
+
+        
         noteModal.classList.remove('closing');
         editingNode = node;
         renderModalParentTrail(node);
@@ -7499,7 +7624,24 @@
       }
       $('recMinus').onclick = () => stepRepeat(-1);
       $('recPlus').onclick = () => stepRepeat(1);
+
+      
       noteCancel.onclick = () => closeNoteModal(false);
+      $('noteComplete').onclick = () => {
+        if (!editingNode) return;
+        const id = editingNode.id;
+        closeNoteModal(true);
+        const node = byId.get(id);
+        if (!node) return;
+        pushUndo('complete');
+        const nowDone = tick(node);
+        if (nowDone && focusRootId === id) leaveFocus();
+        else render();
+        if (nowDone) toastUndo('Done: "' + (node.text || 'task') + '"');
+      };
+
+
+      
       $('noteSave').onclick = () => closeNoteModal(true);
       noteModal.addEventListener('pointerdown', e => {
         nmDownOn = e.target;
