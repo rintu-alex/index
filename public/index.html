@@ -7131,7 +7131,11 @@
                           });
                         }
                         const heads = ['overdue', 'today', 'next', 'next'];
-                        const open = [...due, ...next];
+
+                        
+                       const open = [...due, ...next].slice(0, FOCUS_LIMIT);
+                        
+                  
                         return {
                           open: open.map((it, i) => ({
                             ...it,
