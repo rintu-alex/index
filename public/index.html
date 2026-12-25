@@ -1086,6 +1086,10 @@
         --sc: light-dark(#dc2626, #f87171);
       }
 
+      [data-slot="next"] {
+        --sc: var(--dim);
+      }
+
       /* Time-of-day group headers in Today */
       li.slot-hd {
         display: flex;
@@ -4487,6 +4491,7 @@
 
       .nx {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
         gap: 14px;
@@ -5591,7 +5596,8 @@
         deleteArmMs: 4000,
         dragOpenMs: 650
       };
-      const FOCUS_LIMIT = 5; /* tasks in Today */
+      const FOCUS_LIMIT = 5; /* tasks in Now when nothing is due */
+      const STEP_LIMIT = 2; /* undated steps of one goal at a time */
       const CAL_WIDE = 1000;
       const EASE = 'cubic-bezier(.22,1,.36,1)';
       const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -5762,7 +5768,6 @@
           if (typeof n.repeatFrom === 'string' && validISO(n.repeatFrom)) out.repeatFrom = n.repeatFrom;
         }
         if (typeof n.startDate === 'string' && validISO(n.startDate)) out.startDate = n.startDate;
-        if (typeof n.planDay === 'string' && validISO(n.planDay)) out.planDay = n.planDay; /* chosen for this day */
         if (typeof n.laterDay === 'string' && validISO(n.laterDay)) out.laterDay = n.laterDay; /* moved to Later on this day */
         if (SLOT_ORDER[n.timeSlot] !== undefined) out.timeSlot = n.timeSlot;
         if (Array.isArray(n.images) && n.images.length) out.images = n.images.map(String);
@@ -6078,14 +6083,7 @@
 
       function updateFocusBadge() {
         const el = $('focusBadge');
-        const today = todayISO();
-        let k = 0;
-        (function walk(node) {
-          for (const c of node.children) {
-            if (!isDone(c) && c.startDate && c.startDate <= today) k++;
-            walk(c);
-          }
-        })(S);
+        const k = dayPlan().due; /* the same tasks that the list shows */
         el.hidden = !k;
         el.textContent = String(k);
         focusBtn.title = k ? 'Now: ' + k + ' due today or overdue' : 'Now';
@@ -7032,13 +7030,11 @@
                       }
                       if (window.visualViewport)['resize', 'scroll'].forEach(ev => visualViewport.addEventListener(ev, placeBar));
                       /* ===== Smart order =====
-                         A task takes the earliest date of itself and the tasks above it. The open tasks that share
-                         a parent's date are spread evenly over the days left, so the first ones come up in time. */
+                         1. Overdue, then due today: every task with its own date, and the next STEP_LIMIT undated steps of a parent that is due.
+                         2. While any of those is open, only one more step shows, from the goal that is most behind.
+                         3. When they are clear, the list fills to FOCUS_LIMIT: nearest deadline first, in groups set by the pace.
+                         A parent comes up to be closed when all its sub-tasks are done. */
                       const daysTo = iso => daysApart(todayISO(), iso);
-                      const isPlanned = n => {
-                        const t = todayISO();
-                        return n.planDay === t || ancestorsOf(n).some(a => a.planDay === t);
-                      };
 
                       function deadlineOf(n) {
                         let from = n.startDate ? n : null;
@@ -7047,18 +7043,11 @@
                         return from;
                       }
 
-                      function whyText(n, from, left) {
-                        if (!from) return pathText(n) ? pathText(n) + ' · No deadline' : 'No deadline';
-                        const d = daysTo(from.startDate);
-                        const when = d < 0 ? 'verdue by ' + -d + (d === -1 ? ' day' : ' days') : d === 0 ? 'ue today' : d === 1 ? 'ue tomorrow' : 'ue in ' + d + ' days';
-                        if (from === n) return (d < 0 ? 'O' : 'D') + when;
-                        return (from.text || 'Parent task') + ': ' + (d < 0 ? 'o' : 'd') + when + (left > 1 ? ' · ' + left + ' tasks left' : '');
-                      }
-
-                      function rankToday() {
+                      /* Every task that can come up. Level: 0 overdue, 1 due today, 2 a later deadline, 3 no deadline */
+                      function rankToday(later = []) {
                         const today = todayISO(),
-                          out = [],
-                          groups = new Map();
+                          soon = addDays(today, 1),
+                          out = [];
                         (function walk(node) {
                           for (const c of node.children) {
                             if (isDone(c)) continue;
@@ -7066,90 +7055,127 @@
                               walk(c); /* its open sub-tasks stand for it */
                               continue;
                             }
-                            const from = deadlineOf(c),
-                              due = from && from.startDate <= today;
-                            if (c.children.length && !due) continue;
-                            const it = {
+                            const close = c.children.length > 0,
+                              own = !!c.startDate && c.startDate <= today,
+                              from = own ? c : deadlineOf(c),
+                              late = !!from && from.startDate <= today;
+                            if (!close && (c.startDate > soon && !late || c.repeat && c.startDate > today)) {
+                                later.push(c); /* it waits for its own date */
+                                continue;
+                              }
+                            const up = ancestorsOf(c);
+                            out.push({
                               n: c,
                               parent: node,
                               from,
-                              at: 1,
+                              own,
+                              close,
+                              group: from || up[up.length - 1] || c,
+                              level: !from ? 3 : from.startDate < today ? 0 : late ? 1 : 2,
                               i: out.length
-                            };
-                            if (from && from !== c) {
-                              if (!groups.has(from)) groups.set(from, []);
-                              groups.get(from).push(it);
-                            }
-                            if (c.startDate > today && !due) continue; /* a task with its own future date waits for that date */
-                            out.push(it);
+                            });
                           }
                         })(S);
-                        for (const list of groups.values()) list.forEach((it, k) => {
-                          it.at = k + 1;
-                          it.left = list.length;
-                        });
-                        for (const it of out) {
-                          const d = it.from ? daysTo(it.from.startDate) : 0;
-                          it.hot = !!it.from && d <= 1;
-                          it.why = whyText(it.n, it.from, it.left);
-                          /* 0 overdue, 1 due today, 2 a parent's future deadline, 3 no deadline */
-                          it.level = !it.from ? 3 : d < 0 ? 0 : d === 0 ? 1 : 2;
-                          /* the day this task must be done to stay on pace for the parent's deadline */
-                          it.score = it.level === 2 ? it.at * (d + 1) / it.left : 0;
-                        }
-                        return out.sort((a, b) => a.level - b.level || a.score - b.score || (a.from && b.from ? a.from.startDate.localeCompare(b.from.startDate) : 0) || a.i - b.i);
+                        return out.sort((a, b) => a.level - b.level || b.own - a.own || (a.from ? a.from.startDate.localeCompare(b.from.startDate) : 0) || a.i - b.i);
                       }
-                      /* Today always shows five tasks. The ones on screen keep their place; the next best task fills each gap. */
+
+                      /* Put the steps of each goal together, and find how many a day keep the goal on time */
+                      function goalGroups(list) {
+                        const groups = new Map();
+                        for (const it of list) {
+                          if (!groups.has(it.group)) groups.set(it.group, []);
+                          groups.get(it.group).push(it);
+                        }
+                        return [...groups.values()].map(items => ({
+                          items,
+                          pace: items[0].from ? items.length / (Math.max(0, daysTo(items[0].from.startDate)) + 1) : 0
+                        }));
+                      }
+
+                      /* Mark the last step that shows with the number of steps that wait behind it */
+                      function takeSteps(g, k) {
+                        const out = g.items.slice(0, k).map(it => ({
+                          ...it
+                        }));
+                        if (out.length && g.items[0].from) out[out.length - 1].behind = g.items.length - out.length;
+                        return out;
+                      }
+
                       function dayPlan() {
                         const t = todayISO(),
-                          ranked = rankToday(),
-                          awake = ranked.filter(it => it.n.laterDay !== t);
-                        const open = [...awake.filter(it => isPlanned(it.n)), ...awake.filter(it => !isPlanned(it.n))].slice(0, FOCUS_LIMIT);
+                          later = [],
+                          ranked = rankToday(later),
+                          awake = ranked.filter(it => it.n.laterDay !== t),
+                          due = [];
+                        for (const level of [0, 1]) {
+                          const list = awake.filter(it => it.level === level);
+                          due.push(...list.filter(it => it.own));
+                          for (const g of goalGroups(list.filter(it => !it.own))) due.push(...takeSteps(g, STEP_LIMIT));
+                        }
+                        const goals = goalGroups(awake.filter(it => it.level > 1));
+                        let next = [];
+                        if (due.length) {
+                          const behind = goals.filter(g => g.pace >= 1).sort((a, b) => b.pace - a.pace)[0];
+                          if (behind) next = takeSteps(behind, 1);
+                        } else {
+                          let room = FOCUS_LIMIT;
+                          const take = goals.map(g => {
+                            const k = Math.min(room, g.items.length, Math.max(STEP_LIMIT, Math.ceil(g.pace)));
+                            room -= k;
+                            return k;
+                          });
+                          goals.forEach((g, i) => {
+                            const more = Math.min(room, g.items.length - take[i]);
+                            room -= more;
+                            next.push(...takeSteps(g, take[i] + more));
+                          });
+                        }
+                        const heads = ['overdue', 'today', 'next', 'next'];
+                        const open = [...due, ...next];
                         return {
-                          open,
+                          open: open.map((it, i) => ({
+                            ...it,
+                            slotGroup: i && heads[open[i - 1].level] === heads[it.level] ? null : heads[it.level]
+                          })),
+                          due: due.length,
+                          waiting: awake.length - open.length + later.length,
                           snoozed: ranked.filter(it => it.n.laterDay === t)
                         };
                       }
 
-                      /* Fix the tasks on screen, so that a change to one does not move the others */
-                      function lockDay() {
-                        const t = todayISO(),
-                          open = dayPlan().open;
-                        for (const it of open) ancestorsOf(it.n).forEach(a => delete a.planDay);
-                        for (const it of open) it.n.planDay = t;
-                      }
-
                       function snooze(n) {
                         pushUndo('snooze');
-                        lockDay();
-                        delete n.planDay;
                         n.laterDay = todayISO();
                         render();
-                        toastUndo('Snoozed');
+                        toastUndo('Snoozed until tomorrow');
                       }
 
                       function wakeAll() {
                         pushUndo('wake');
-                        const day = dayPlan();
-                        day.open.forEach(it => delete it.n.planDay); /* rank everything again */
-                        day.snoozed.forEach(it => delete it.n.laterDay);
+                        dayPlan().snoozed.forEach(it => delete it.n.laterDay);
                         render();
                       }
+
+                      /* The line under the list: nothing is out of sight without a count */
                       function paintSnoozed(el, day) {
-                        const k = day.snoozed.length;
-                        el.hidden = !!query || day.open.length > (k ? 1 : 0); /* choose from the other tasks first */
+                        const k = day.snoozed.length,
+                          w = day.waiting;
+                        el.hidden = !!query || (day.open.length > 0 && !k && !w);
                         if (el.hidden) return;
-                        const t = document.createElement('span'),
-                          b = document.createElement('button');
-                        t.textContent = k ? k + ' snoozed' : 'All clear';
-                        if (!k) {
-                          el.replaceChildren(t);
-                          return;
-                        }
-                        b.type = 'button';
-                        b.textContent = 'Bring back';
-                        b.onclick = wakeAll;
-                        el.replaceChildren(t, b);
+                        const line = (text, label, f) => {
+                          const t = document.createElement('span');
+                          t.textContent = text;
+                          if (!f) return [t];
+                          const b = document.createElement('button');
+                          b.type = 'button';
+                          b.textContent = label;
+                          b.onclick = f;
+                          return [t, b];
+                        };
+                        el.replaceChildren(
+                          ...(w ? line(w + ' more waiting', 'See all', () => setView('all')) : []),
+                          ...(k ? line(k + ' snoozed', 'Bring back', wakeAll) : []),
+                          ...(!w && !k ? line('All clear') : []));
                       }
                       /* ===== Menu ===== */
                       function setMenuOpen(open) {
@@ -7733,7 +7759,6 @@
                             nmTicked = null;
                           } else if (n.done) reopen(n);
                           else {
-                            if (focusMode) lockDay();
                             nmTicked = {
                               rep: !!n.repeat,
                               date: n.startDate,
@@ -8300,7 +8325,7 @@
                             key: 'focus',
                             add: S,
                             addTop: true,
-                            /* a search looks at every task that can come up, not only the five */
+                            /* a search looks at every task that can come up, not only the ones on screen */
                             items: query ? rankToday().filter(it => matchesQuery(it.n)) : dayPlan().open,
                             done,
                             placeholder: '+Add'
@@ -9578,10 +9603,8 @@
                           li._dot.onclick = e => {
                             e.stopPropagation();
                             if (li._it.ghost) return;
-                            const n = li._it.n,
-                              mine = focusMode && !isDone(n);
+                            const n = li._it.n;
                             pushUndo('toggle');
-                            if (mine) lockDay();
                             if (!RM) li._dot.animate([{
                               transform: 'scale(.86)'
                             }, {
@@ -9727,8 +9750,12 @@
                           }
                           const today = todayISO();
                           const hideDate = it.ghost || (focusMode && n.startDate === today) || (calMode && n.startDate >= today);
-                          const dueBy = focusMode && !n.startDate && it.from ? it.from.startDate : ''; /* the parent's deadline */
-                          const shown = hideDate ? '' : dueBy ? (dueBy === today ? 'Due today' : 'Due ' + formatStartDate(dueBy)) : formatStartDate(n.startDate);
+                          const dueBy = focusMode && !r.done && it.from && it.from !== n ? it.from.startDate : ''; /* the parent's deadline */
+                          const shown = [
+                            focusMode && it.close && !r.done ? 'All steps done: close it or add a step' : '',
+                            hideDate ? '' : dueBy ? (dueBy === today ? 'Due today' : 'Due ' + formatStartDate(dueBy)) : formatStartDate(n.startDate),
+                            focusMode && it.behind ? it.behind + ' more after this' : ''
+                          ].filter(Boolean).join(' · ');
                           li._start.hidden = !shown;
                           li._start.textContent = shown;
                           li._start.classList.toggle('due', !!shown && isStartDueOrOverdue(dueBy || n.startDate));
@@ -9760,7 +9787,7 @@
                           const h = document.createElement('li');
                           h.className = 'slot-hd';
                           h.dataset.slot = slotId;
-                          h.textContent = slotId === 'overdue' ? 'Overdue' : 'Today';
+                          h.textContent = slotId === 'overdue' ? 'Overdue' : slotId === 'next' ? 'Next steps' : 'Today';
                           return h;
                         }
 
@@ -10899,10 +10926,6 @@
                           commitTokens(n);
                           if (!n.startDate && qa.date) n.startDate = qa.date;
                           if (!n.timeSlot && qa.slot) n.timeSlot = qa.slot;
-                          if (n.startDate === todayISO()) {
-                            lockDay();
-                            n.planDay = n.startDate; /* a task added for today joins your list */
-                          }
                           qdClose();
                           pushUndo('add');
                           olStruct = true;
