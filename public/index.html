@@ -5325,6 +5325,12 @@
         <div class="focus-head" id="focusHead" hidden>
           <button class="dot" id="focusHeadDot" type="button" aria-label="Toggle focused task complete"></button>
           <div class="focus-head-title" id="focusHeadTitle"></div>
+          <span class="start-pill" id="focusDate" style="margin-top:0" hidden></span>
+          
+          
+          
+          
+          
           <div class="focus-desc" id="focusDesc" hidden></div>
         </div>
         <div class="ol-top">
@@ -6661,7 +6667,22 @@
           render();
         };
         focusHeadTitle.classList.toggle('done', done);
+        
+        
+        
+        
+        
+        
+        
         focusHeadTitle.textContent = root.text || 'Task';
+        const focusDate = $('focusDate');
+focusDate.hidden = !root.startDate;
+focusDate.textContent = root.startDate === todayISO() ? 'Today' : formatStartDate(root.startDate);
+focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
+        
+        
+        
+        
         const prevFocusProg = focusHead.querySelector('.ol-prog');
         if (prevFocusProg) prevFocusProg.remove();
         if (root.children.length) focusHeadTitle.after(buildSubtaskProgress(root));
@@ -7140,7 +7161,7 @@
                           ranked = rankToday(later),
                           awake = ranked.filter(it => it.n.laterDay !== t),
                           due = [];
-                        for (const level of [0, 1]) {
+                        for (const level of [1, 0]) {
                           const list = awake.filter(it => it.level === level);
                           due.push(...list.filter(it => it.own));
                           for (const g of goalGroups(list.filter(it => !it.own))) due.push(...takeSteps(g, STEP_LIMIT));
