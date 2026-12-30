@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <style>
       :root {
-        color-scheme: light;
+color-scheme: light;
+        --fs: .92;
         --ink: #111;
         --sub: #666;
         --dim: #8a8a8a;
@@ -91,7 +92,7 @@
       body {
         display: flex;
         flex-direction: column;
-        font: 400 15.5px/1.4 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font: 400 calc(15.5px * var(--fs))/1.4 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         font-optical-sizing: auto;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -3788,7 +3789,10 @@
 
       #qaInp {
         padding: 18px 20px 6px;
-        font-size: 20px !important;
+        
+       font-size: 18px !important;
+
+        
         font-weight: 500;
         line-height: 1.35;
         letter-spacing: -.01em;
