@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <style>
       :root {
-color-scheme: light;
+        color-scheme: light;
         --fs: .92;
         --ink: #111;
         --sub: #666;
@@ -142,7 +142,7 @@ color-scheme: light;
         border: 0;
         background: transparent;
         color: var(--sub);
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         font-weight: 500;
         padding: 5px 8px;
         border-radius: 999px;
@@ -256,7 +256,7 @@ color-scheme: light;
         align-items: center;
         gap: 6px;
         white-space: nowrap;
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         font-weight: 500;
         color: var(--sub);
         background: transparent;
@@ -355,7 +355,7 @@ color-scheme: light;
         outline: 0;
         background: transparent;
         color: var(--ink);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         line-height: 1.2;
         padding: 6px 6px 6px 0;
         transition: width .26s var(--ease-spring);
@@ -377,7 +377,7 @@ color-scheme: light;
         border: 0;
         background: transparent;
         color: var(--dim);
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         padding: 0 8px 0 2px;
         cursor: pointer;
       }
@@ -425,7 +425,7 @@ color-scheme: light;
         background: transparent;
         border-radius: 5px;
         padding: 4px 9px;
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         cursor: pointer;
       }
 
@@ -452,7 +452,7 @@ color-scheme: light;
         color: var(--sub);
         cursor: pointer;
         white-space: nowrap;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         font-weight: 500;
         transition: background-color .16s var(--ease-spring), color .16s var(--ease-spring);
       }
@@ -491,7 +491,7 @@ color-scheme: light;
         border-radius: 999px;
         background: var(--due-bg);
         color: var(--due-fg);
-        font-size: 10.5px;
+        font-size: calc(10.5px * var(--fs));
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         display: inline-flex;
@@ -546,7 +546,7 @@ color-scheme: light;
         border: 0;
         background: transparent;
         color: var(--sub);
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         font-weight: 500;
         min-height: 34px;
         padding: 0 10px;
@@ -578,7 +578,7 @@ color-scheme: light;
         gap: 4px;
         margin-bottom: 8px;
         padding: 4px 2px;
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         color: var(--sub);
       }
 
@@ -593,7 +593,7 @@ color-scheme: light;
         padding: 4px 7px;
         border-radius: 6px;
         cursor: pointer;
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         font-weight: 500;
       }
 
@@ -618,7 +618,7 @@ color-scheme: light;
 
       .focus-crumb .sep {
         color: var(--dim);
-        font-size: 11px;
+        font-size: calc(11px * var(--fs));
       }
 
       .focus-head {
@@ -641,7 +641,7 @@ color-scheme: light;
       .focus-desc {
         flex-basis: 100%;
         padding-left: 28px;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         line-height: 1.55;
         color: var(--sub);
         white-space: pre-wrap;
@@ -652,7 +652,7 @@ color-scheme: light;
       .focus-head-title {
         flex: 1;
         min-width: 0;
-        font-size: 20px;
+        font-size: calc(20px * var(--fs));
         font-weight: 600;
         letter-spacing: -.015em;
         overflow-wrap: anywhere;
@@ -758,7 +758,7 @@ color-scheme: light;
 
       .ol-t {
         display: grid;
-        font-size: 15px;
+        font-size: calc(15px * var(--fs));
         line-height: 22px;
       }
 
@@ -820,7 +820,7 @@ color-scheme: light;
 
       .ol-n {
         flex: none;
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         line-height: 24px;
         color: var(--dim);
         font-variant-numeric: tabular-nums;
@@ -870,7 +870,7 @@ color-scheme: light;
       }
 
       .ol-count {
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         line-height: 1;
         color: var(--sub);
         font-variant-numeric: tabular-nums;
@@ -907,7 +907,7 @@ color-scheme: light;
       .ol-add {
         min-height: 40px;
         margin: 4px 0 0 46px;
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
       }
 
       #olBar {
@@ -988,7 +988,7 @@ color-scheme: light;
         pointer-events: none;
         background: var(--ink);
         color: var(--bg);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 500;
         box-shadow: var(--shadow);
         overflow: hidden;
@@ -1056,7 +1056,7 @@ color-scheme: light;
 
       .focus-more {
         padding: 8px 12px;
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         color: var(--dim);
         font-variant-numeric: tabular-nums;
       }
@@ -1099,7 +1099,7 @@ color-scheme: light;
         margin: 36px 12px 0;
         padding: 0 0 8px;
         border-bottom: 1px solid var(--line);
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-weight: 600;
         letter-spacing: .03em;
         text-transform: uppercase;
@@ -1138,7 +1138,7 @@ color-scheme: light;
         margin-left: 4px;
         padding: 1.5px 7px;
         border-radius: 30px;
-        font-size: 10.5px;
+        font-size: calc(10.5px * var(--fs));
         font-weight: 600;
         line-height: 1.35;
         background: color-mix(in srgb, var(--sc) 15%, transparent);
@@ -1185,7 +1185,7 @@ color-scheme: light;
         border: 0;
         background: transparent;
         color: var(--sub);
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         font-weight: 600;
         padding: 8px 0;
         cursor: pointer;
@@ -1213,7 +1213,7 @@ color-scheme: light;
         background: transparent;
         color: var(--sub);
         border-radius: 999px;
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-weight: 500;
         padding: 3px 10px;
         cursor: pointer;
@@ -1398,11 +1398,11 @@ color-scheme: light;
 
       .t {
         overflow-wrap: anywhere;
-        font-size: 14.5px;
+        font-size: calc(14.5px * var(--fs));
       }
 
       .ctx {
-        font-size: 11px;
+        font-size: calc(11px * var(--fs));
         line-height: 1.3;
         color: var(--dim);
         margin-bottom: 2px;
@@ -1416,7 +1416,7 @@ color-scheme: light;
         align-items: center;
         gap: 4px;
         margin-bottom: 4px;
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
       }
 
       .ctx.trail .far {
@@ -1445,7 +1445,7 @@ color-scheme: light;
         align-items: center;
         gap: 6px;
         margin-left: 6px;
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         color: var(--sub);
         font-variant-numeric: tabular-nums;
       }
@@ -1490,7 +1490,7 @@ color-scheme: light;
         display: inline-flex;
         align-items: center;
         gap: 3px;
-        font-size: 10.5px;
+        font-size: calc(10.5px * var(--fs));
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         padding: 1px 6px;
@@ -1516,7 +1516,7 @@ color-scheme: light;
       }
 
       .d {
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         line-height: 1.4;
         margin-top: 2px;
         color: var(--sub);
@@ -1549,7 +1549,7 @@ color-scheme: light;
         background: var(--active);
         color: var(--ink);
         text-decoration: none;
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-weight: 500;
         line-height: 1.55;
         white-space: nowrap;
@@ -1584,7 +1584,7 @@ color-scheme: light;
         margin-top: 5px;
         padding: 1.5px 7px;
         border-radius: 30px;
-        font-size: 10.5px;
+        font-size: calc(10.5px * var(--fs));
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         line-height: 1.35;
@@ -1626,7 +1626,7 @@ color-scheme: light;
         flex: none;
         margin-top: 2px;
         color: var(--dim);
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
@@ -1655,7 +1655,7 @@ color-scheme: light;
         color: var(--dim);
         cursor: pointer;
         padding: 2px 4px;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         user-select: none;
         border: 0;
         background: transparent;
@@ -1695,7 +1695,7 @@ color-scheme: light;
       }
 
       .cal-title {
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         margin-right: auto;
@@ -1713,7 +1713,7 @@ color-scheme: light;
         border-radius: 999px;
         background: transparent;
         color: var(--sub);
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         font-weight: 500;
         cursor: pointer;
       }
@@ -1768,12 +1768,12 @@ color-scheme: light;
       }
 
       .cal-day small {
-        font-size: 10.5px;
+        font-size: calc(10.5px * var(--fs));
         color: var(--dim);
       }
 
       .cal-day b {
-        font-size: 15px;
+        font-size: calc(15px * var(--fs));
         font-weight: 500;
       }
 
@@ -1808,7 +1808,7 @@ color-scheme: light;
         margin: 12px 6px 4px;
         padding: 6px;
         border-bottom: 1px solid var(--line);
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         font-weight: 600;
         color: var(--sub);
         cursor: pointer;
@@ -1953,7 +1953,7 @@ color-scheme: light;
         flex-wrap: wrap;
         align-items: center;
         gap: 4px;
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         font-weight: 500;
         color: var(--dim);
         margin-bottom: 2px;
@@ -1967,7 +1967,7 @@ color-scheme: light;
         border: 0;
         background: transparent;
         color: var(--sub);
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         font-weight: 500;
         padding: 1px 5px;
         border-radius: 5px;
@@ -1984,7 +1984,7 @@ color-scheme: light;
       .modal-title {
         display: block;
         width: 100%;
-        font-size: 20px;
+        font-size: calc(20px * var(--fs));
         font-weight: 600;
         letter-spacing: -.01em;
         overflow: hidden;
@@ -2100,7 +2100,7 @@ color-scheme: light;
         border: 0;
         background: var(--hover);
         color: var(--ink);
-        font-size: 15.5px;
+        font-size: calc(15.5px * var(--fs));
         line-height: 1.65;
         outline: none;
       }
@@ -2126,7 +2126,7 @@ color-scheme: light;
       }
 
       .nm-count {
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         color: var(--dim);
         min-height: 16px;
       }
@@ -2174,12 +2174,12 @@ color-scheme: light;
       }
 
       .nm-h b {
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 600;
       }
 
       .nm-h small {
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         color: var(--sub);
       }
 
@@ -2203,7 +2203,7 @@ color-scheme: light;
         color: var(--sub);
         border-radius: 999px;
         padding: 4px 11px;
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         font-weight: 500;
         cursor: pointer;
       }
@@ -2242,7 +2242,7 @@ color-scheme: light;
         border-radius: 12px;
         background: color-mix(in srgb, var(--sc) 11%, transparent);
         color: var(--sub);
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-weight: 500;
         line-height: 1.2;
         cursor: pointer;
@@ -2289,7 +2289,7 @@ color-scheme: light;
         outline: 0;
         background: var(--bg);
         padding: 8px 11px;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
       }
 
       .nm-quick:focus {
@@ -2308,7 +2308,7 @@ color-scheme: light;
         display: flex;
         align-items: center;
         gap: 8px;
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         color: var(--sub);
       }
 
@@ -2335,7 +2335,7 @@ color-scheme: light;
         min-width: 0;
         min-height: 36px;
         padding: 4px 10px;
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
       }
 
       .stepper {
@@ -2408,7 +2408,7 @@ color-scheme: light;
         background: transparent;
         color: var(--ink);
         padding: 9px 10px;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         cursor: pointer;
         text-align: left;
         min-height: 38px;
@@ -2416,7 +2416,7 @@ color-scheme: light;
 
       .qd-item small {
         color: var(--dim);
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-variant-numeric: tabular-nums;
       }
 
@@ -2428,7 +2428,7 @@ color-scheme: light;
       .qd-item .date-input {
         width: 138px;
         padding: 4px 6px;
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
       }
 
       /* toast */
@@ -2443,7 +2443,7 @@ color-scheme: light;
         gap: 12px;
         padding: 9px 16px;
         border-radius: 8px;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         font-weight: 500;
         background: var(--ink);
         color: var(--bg);
@@ -2490,7 +2490,7 @@ color-scheme: light;
         color: inherit;
         text-decoration: underline;
         cursor: pointer;
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 600;
       }
 
@@ -2620,11 +2620,11 @@ color-scheme: light;
         }
 
         .col .t {
-          font-size: 13.5px;
+          font-size: calc(13.5px * var(--fs));
         }
 
         .col .d {
-          font-size: 11.5px;
+          font-size: calc(11.5px * var(--fs));
         }
 
         .col li.row .ac {
@@ -2712,7 +2712,7 @@ color-scheme: light;
         }
 
         .brand {
-          font-size: 18px;
+          font-size: calc(18px * var(--fs));
         }
 
 
@@ -2727,7 +2727,7 @@ color-scheme: light;
           gap: 2px;
           padding: 0;
           border-radius: 16px;
-          font-size: 11px;
+          font-size: calc(11px * var(--fs));
         }
 
         .tab svg {
@@ -2805,7 +2805,7 @@ color-scheme: light;
 
         .menu .b {
           min-height: 48px;
-          font-size: 15px;
+          font-size: calc(15px * var(--fs));
         }
 
         .menu .b svg {
@@ -2933,11 +2933,11 @@ color-scheme: light;
         }
 
         .t {
-          font-size: 15.5px;
+          font-size: calc(15.5px * var(--fs));
         }
 
         .d {
-          font-size: 13px;
+          font-size: calc(13px * var(--fs));
         }
 
         .ac {
@@ -2950,12 +2950,12 @@ color-scheme: light;
         }
 
         .done-tg {
-          font-size: 13.5px;
+          font-size: calc(13.5px * var(--fs));
           padding: 14px 0;
         }
 
         .done-clr {
-          font-size: 12.5px;
+          font-size: calc(12.5px * var(--fs));
           padding: 10px 12px;
         }
 
@@ -2984,7 +2984,7 @@ color-scheme: light;
         }
 
         li.day-hd {
-          font-size: 13.5px;
+          font-size: calc(13.5px * var(--fs));
           min-height: 44px;
         }
 
@@ -3007,7 +3007,7 @@ color-scheme: light;
         .modal-ft .b {
           min-height: 44px;
           padding: 8px 14px;
-          font-size: 14px;
+          font-size: calc(14px * var(--fs));
         }
 
         .peek-close {
@@ -3026,12 +3026,12 @@ color-scheme: light;
 
         .chip {
           padding: 10px 14px;
-          font-size: 13px;
+          font-size: calc(13px * var(--fs));
         }
 
         .slot-pill {
           min-height: 64px;
-          font-size: 13px;
+          font-size: calc(13px * var(--fs));
         }
 
 
@@ -3151,7 +3151,7 @@ color-scheme: light;
         padding: 0 6px;
         background: color-mix(in srgb, var(--cc) 30%, var(--bg));
         color: var(--ink);
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-weight: 500;
         line-height: 1.25;
       }
@@ -3295,7 +3295,7 @@ color-scheme: light;
 
       .yr-name {
         font-weight: 600;
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
       }
 
       .yr-nav {
@@ -3307,7 +3307,7 @@ color-scheme: light;
       .yr-nav b {
         min-width: 84px;
         text-align: center;
-        font-size: 20px;
+        font-size: calc(20px * var(--fs));
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
@@ -3378,7 +3378,7 @@ color-scheme: light;
         flex: none;
         padding: 5px 0;
         text-align: center;
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         font-weight: 500;
         letter-spacing: .03em;
         background: var(--bg);
@@ -3399,7 +3399,7 @@ color-scheme: light;
         padding-left: 4px;
         border-bottom: 1px solid var(--hair);
         cursor: pointer;
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         font-variant-numeric: tabular-nums;
       }
 
@@ -3409,7 +3409,7 @@ color-scheme: light;
       }
 
       .yr-d small {
-        font-size: 10px;
+        font-size: calc(10px * var(--fs));
         color: var(--dim);
       }
 
@@ -3444,7 +3444,7 @@ color-scheme: light;
       .yr-evs .cx-ev {
         position: absolute;
         pointer-events: auto;
-        font-size: 11px;
+        font-size: calc(11px * var(--fs));
         padding: 0 4px;
       }
 
@@ -3466,7 +3466,7 @@ color-scheme: light;
         writing-mode: vertical-rl;
         align-items: center;
         padding: 4px 0;
-        font-size: 10.5px;
+        font-size: calc(10.5px * var(--fs));
         line-height: 1;
       }
 
@@ -3506,7 +3506,7 @@ color-scheme: light;
         background: var(--sel);
         border: 1px solid var(--hair);
         box-shadow: var(--shadow);
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         color: var(--sub);
         pointer-events: none;
       }
@@ -3518,7 +3518,7 @@ color-scheme: light;
       #cxTip b {
         display: block;
         color: var(--ink);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 600;
         overflow-wrap: anywhere;
       }
@@ -3563,7 +3563,7 @@ color-scheme: light;
         flex-direction: column;
         gap: 6px;
         min-width: 0;
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         font-weight: 600;
       }
 
@@ -3582,7 +3582,7 @@ color-scheme: light;
         padding: 10px 12px;
         background: var(--hover);
         font-weight: 400;
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         line-height: 1.5;
       }
 
@@ -3623,7 +3623,7 @@ color-scheme: light;
 
       .cx-msg {
         min-height: 16px;
-        font-size: 12px;
+        font-size: calc(12px * var(--fs));
         color: var(--sub);
       }
 
@@ -3658,7 +3658,7 @@ color-scheme: light;
         }
 
         .yr-d {
-          font-size: 14px;
+          font-size: calc(14px * var(--fs));
           gap: 8px;
         }
 
@@ -3667,7 +3667,7 @@ color-scheme: light;
         }
 
         .yr-d small {
-          font-size: 12px;
+          font-size: calc(12px * var(--fs));
         }
 
         .yr-evs {
@@ -3675,14 +3675,14 @@ color-scheme: light;
         }
 
         .yr-evs .cx-ev {
-          font-size: 13px;
+          font-size: calc(13px * var(--fs));
         }
 
         .cx-grid .cx-ev {
           margin-left: 1px;
           margin-right: 1px;
           padding: 0 3px;
-          font-size: 11px;
+          font-size: calc(11px * var(--fs));
         }
 
         .cx-sw {
@@ -3766,7 +3766,7 @@ color-scheme: light;
 
       .qa-cap {
         padding: 16px 20px 0;
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 500;
         color: var(--sub);
         overflow: hidden;
@@ -3789,10 +3789,7 @@ color-scheme: light;
 
       #qaInp {
         padding: 18px 20px 6px;
-        
-       font-size: 18px !important;
-
-        
+        font-size: 18px !important;
         font-weight: 500;
         line-height: 1.35;
         letter-spacing: -.01em;
@@ -3832,7 +3829,7 @@ color-scheme: light;
         border-radius: 16px;
         background: var(--active);
         color: var(--sub);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 500;
         cursor: pointer;
         transition: background-color .16s var(--ease-spring), transform .16s var(--ease-spring);
@@ -3883,7 +3880,7 @@ color-scheme: light;
         justify-content: space-between;
         min-height: 44px;
         padding: 0 0 0 6px;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         font-weight: 600;
       }
 
@@ -3893,7 +3890,7 @@ color-scheme: light;
         border: 0;
         background: transparent;
         color: var(--sub);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 500;
         cursor: pointer;
       }
@@ -3916,7 +3913,7 @@ color-scheme: light;
         border-radius: 14px;
         background: var(--active);
         color: var(--ink);
-        font-size: 14.5px;
+        font-size: calc(14.5px * var(--fs));
         font-weight: 500;
         text-align: left;
         cursor: pointer;
@@ -3964,7 +3961,7 @@ color-scheme: light;
         border: 0;
         border-radius: 999px;
         cursor: pointer;
-        font-size: 15px;
+        font-size: calc(15px * var(--fs));
       }
 
       #qaX {
@@ -4038,18 +4035,18 @@ color-scheme: light;
       }
 
       .qa-it b {
-        font-size: 15px;
+        font-size: calc(15px * var(--fs));
         font-weight: 500;
       }
 
       .qa-it small {
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         color: var(--dim);
       }
 
       .qa-none {
         padding: 12px 10px 16px;
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         color: var(--sub);
       }
 
@@ -4059,7 +4056,7 @@ color-scheme: light;
         gap: 4px;
         padding: 4px 10px 4px 20px;
         border-top: 1px solid var(--line);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         color: var(--sub);
       }
 
@@ -4078,7 +4075,7 @@ color-scheme: light;
         border: 0;
         background: transparent;
         color: var(--ink);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 600;
         cursor: pointer;
       }
@@ -4087,7 +4084,7 @@ color-scheme: light;
         flex-wrap: nowrap;
         justify-content: space-between;
         gap: 12px;
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         line-height: 20px;
       }
 
@@ -4226,7 +4223,7 @@ color-scheme: light;
         .np-acts button {
           justify-content: center;
           min-height: 44px;
-          font-size: 14px;
+          font-size: calc(14px * var(--fs));
         }
 
         .np-acts .ic {
@@ -4263,7 +4260,7 @@ color-scheme: light;
 
       .rm-t {
         padding: 12px 14px 10px;
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 500;
         color: var(--sub);
         overflow: hidden;
@@ -4501,7 +4498,7 @@ color-scheme: light;
         gap: 14px;
         margin: 28px 0 32px;
         padding: 0 12px;
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         color: var(--sub);
       }
 
@@ -4512,7 +4509,7 @@ color-scheme: light;
         border-radius: 999px;
         background: var(--active);
         color: var(--ink);
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         font-weight: 500;
         cursor: pointer;
         transition: transform .16s var(--ease-spring), border-color .16s var(--ease-spring);
@@ -4544,7 +4541,7 @@ color-scheme: light;
         border-color: transparent;
         background: none;
         color: var(--sub);
-        font-size: 13px;
+        font-size: calc(13px * var(--fs));
         font-weight: 400;
       }
 
@@ -4670,7 +4667,7 @@ color-scheme: light;
 
       #noteModal summary::after {
         content: '›';
-        font-size: 18px;
+        font-size: calc(18px * var(--fs));
         color: var(--dim);
         transition: transform .2s var(--ease-spring);
       }
@@ -4858,7 +4855,7 @@ color-scheme: light;
         border-radius: 14px;
         background: var(--active);
         color: var(--sub);
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         font-weight: 500;
         text-align: left;
         cursor: pointer;
@@ -4931,7 +4928,7 @@ color-scheme: light;
         border-radius: 12px;
         background: color-mix(in srgb, var(--ring-fill) 16%, transparent);
         color: color-mix(in srgb, var(--ring-fill) 68%, var(--ink));
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         font-weight: 500;
         text-align: left;
         cursor: pointer;
@@ -4957,7 +4954,7 @@ color-scheme: light;
         border-radius: 10px;
         background: transparent;
         color: var(--ink);
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         text-align: left;
         cursor: pointer;
       }
@@ -4978,7 +4975,7 @@ color-scheme: light;
       }
 
       .sc-q small {
-        font-size: 12.5px;
+        font-size: calc(12.5px * var(--fs));
         color: var(--sub);
       }
 
@@ -5002,7 +4999,7 @@ color-scheme: light;
       .sc-hd b {
         flex: 1;
         padding-left: 8px;
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
         font-weight: 600;
       }
 
@@ -5020,7 +5017,7 @@ color-scheme: light;
       .sc-grid i {
         height: 24px;
         font-style: normal;
-        font-size: 11.5px;
+        font-size: calc(11.5px * var(--fs));
         line-height: 24px;
         color: var(--dim);
       }
@@ -5033,7 +5030,7 @@ color-scheme: light;
         border-radius: 50%;
         background: transparent;
         color: var(--ink);
-        font-size: 13.5px;
+        font-size: calc(13.5px * var(--fs));
         font-variant-numeric: tabular-nums;
         cursor: pointer;
       }
@@ -5107,9 +5104,21 @@ color-scheme: light;
         gap: 2px 8px;
       }
 
+      #recFrom {
+        margin-top: 8px;
+      }
+
+      #fromDone {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        accent-color: var(--ring-fill);
+        cursor: pointer;
+      }
+
       #scReps .nm-every {
         padding: 10px 10px 2px;
-        font-size: 14px;
+        font-size: calc(14px * var(--fs));
       }
 
       :is(.sc-btn, .sc-q, .sc-o, .sc-rep, .sc-d, .sc-hit):focus-visible {
@@ -5144,7 +5153,704 @@ color-scheme: light;
         .sc-d {
           width: 42px;
           height: 42px;
-          font-size: 15px;
+          font-size: calc(15px * var(--fs));
+        }
+      }
+
+      /* ===== Timeline ===== */
+      #tlView {
+        --tl-n: 340px;
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        outline: 0;
+        animation: fadeIn .22s var(--ease-spring) both;
+      }
+
+      #tlView[hidden],
+      #tlView [hidden] {
+        display: none;
+      }
+
+      .tl-hd {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+        padding: 14px 20px;
+      }
+
+      .tl-path {
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+
+      .tl-path nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px;
+        font-size: calc(12px * var(--fs, 1));
+        color: var(--dim);
+      }
+
+      .tl-path h2 {
+        font-size: calc(19px * var(--fs, 1));
+        font-weight: 600;
+      }
+
+      .tl-path p {
+        font-size: calc(13px * var(--fs, 1));
+        color: var(--sub);
+      }
+
+      .tl-sum {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+        margin-top: 4px;
+        font-size: calc(13px * var(--fs, 1));
+        color: var(--sub);
+      }
+
+      .tl-chip,
+      .tl-b {
+        min-height: 28px;
+        padding: 2px 11px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--active);
+        color: var(--ink);
+        font-size: calc(13px * var(--fs, 1));
+        cursor: pointer;
+      }
+
+      .tl-b {
+        min-height: 36px;
+        border-radius: 11px;
+        color: var(--sub);
+      }
+
+      .tl-chip:hover,
+      .tl-b:hover {
+        background: var(--hair);
+        color: var(--ink);
+      }
+
+      .tl-chip.over {
+        background: color-mix(in srgb, var(--due-bg) 16%, transparent);
+        color: light-dark(#b91c1c, #f98f8f);
+      }
+
+      .tl-chip.late {
+        background: color-mix(in srgb, #f59e0b 18%, transparent);
+        color: light-dark(#92400e, #fbbf24);
+      }
+
+      .tl-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .tl-r:hover .tl-n,
+      .tl-r:hover .tl-t {
+        background: var(--hover);
+      }
+
+      .tl-head:hover .tl-n,
+      .tl-head:hover .tl-t {
+        background: var(--bg);
+      }
+
+      .tl-r.hit .tl-n,
+      .tl-r.hit .tl-t {
+        background: color-mix(in srgb, var(--ring-fill) 16%, var(--bg));
+      }
+
+      .tl-n,
+      .tl-t {
+        transition: background-color .2s ease;
+      }
+
+      .tl-key b {
+        margin-right: auto;
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      .tl-lv {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 12px;
+        background: var(--hover);
+      }
+
+      .tl-lv button {
+        min-height: 34px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--sub);
+        font-size: calc(13px * var(--fs, 1));
+        cursor: pointer;
+      }
+
+      .tl-lv button.on {
+        background: var(--active);
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      .tl-sc {
+        flex: 1;
+        min-height: 0;
+        overflow: auto;
+        border-top: 1px solid var(--line);
+      }
+
+      .tl-in {
+        position: relative;
+        min-width: 100%;
+        padding-bottom: 40px;
+      }
+
+      .tl-r {
+        display: flex;
+        min-height: 42px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tl-n {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        width: var(--tl-n);
+        padding: 0 8px 0 calc(8px + var(--lv, 0) * 18px);
+        background: var(--bg);
+        border-right: 1px solid var(--line);
+      }
+
+      .tl-n .tg {
+        flex: none;
+        width: 28px;
+        height: 32px;
+        border: 0;
+        background: transparent;
+        color: var(--sub);
+        cursor: pointer;
+      }
+
+      .tl-n .tg .ic {
+        width: 13px;
+        height: 13px;
+        transition: transform .2s var(--ease-spring);
+      }
+
+      .tl-n .tg[aria-expanded="true"] .ic {
+        transform: rotate(90deg);
+      }
+
+      .tl-n .nm-b {
+        flex: 1;
+        min-width: 0;
+        min-height: 36px;
+        padding: 0 4px;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        font-size: calc(14px * var(--fs, 1));
+        text-align: left;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .tl-r.par .nm-b {
+        font-weight: 600;
+      }
+
+      .tl-r.done .nm-b {
+        color: var(--done-text);
+        text-decoration: line-through;
+      }
+
+      .tl-n small {
+        flex: none;
+        font-size: calc(11.5px * var(--fs, 1));
+        color: var(--dim);
+      }
+
+      .tl-t {
+        position: relative;
+        flex: none;
+      }
+
+      .tl-head {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        min-height: 58px;
+        background: var(--bg);
+      }
+
+      .tl-head .tl-t em {
+        position: absolute;
+        top: 39px;
+        padding: 0 6px;
+        border-radius: 5px;
+        transform: translateX(-50%);
+        font-size: calc(11.5px * var(--fs, 1));
+        font-style: normal;
+        font-weight: 600;
+        line-height: 17px;
+        white-space: nowrap;
+      }
+
+      .tl-head .tl-t em:empty {
+        display: none;
+      }
+
+      .tl-head em.now {
+        background: light-dark(#dc2626, #f87171);
+        color: light-dark(#fff, #2a0606);
+      }
+
+      .tl-head em.goal {
+        background: var(--ring-fill);
+        color: #04210f;
+      }
+
+      .tl-head .tl-n {
+        z-index: 6;
+        font-size: calc(12px * var(--fs, 1));
+        color: var(--dim);
+      }
+
+      .tl-head .tl-t span {
+        position: absolute;
+        top: 20px;
+        padding-left: 4px;
+        font-size: calc(11.5px * var(--fs, 1));
+        color: var(--dim);
+        white-space: nowrap;
+      }
+
+      .tl-head .tl-t b {
+        position: absolute;
+        top: 3px;
+        padding-left: 4px;
+        font-size: calc(12px * var(--fs, 1));
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .tl-v {
+        position: absolute;
+        top: 58px;
+        bottom: 0;
+        width: 0;
+        border-left: 1px solid var(--line);
+        pointer-events: none;
+      }
+
+      .tl-v.now {
+        border-left: 1.5px solid light-dark(#dc2626, #f87171);
+        z-index: 1;
+      }
+
+      .tl-v.goal {
+        border-left: 1.5px dashed var(--ring-fill);
+        z-index: 1;
+      }
+
+      .tl-bar {
+        position: absolute;
+        top: calc(50% - 4px);
+        height: 8px;
+        border-radius: 4px;
+        background: color-mix(in srgb, var(--ink) 20%, var(--bg));
+        pointer-events: none;
+      }
+
+      .tl-bar i {
+        position: absolute;
+        top: 1px;
+        width: 6px;
+        height: 6px;
+        margin-left: -3px;
+        border-radius: 50%;
+        background: var(--sub);
+      }
+
+      .tl-bar i.over {
+        background: light-dark(#dc2626, #f87171);
+      }
+
+      .tl-bar i.late {
+        background: light-dark(#d97706, #fbbf24);
+      }
+
+      .tl-bar i.ok {
+        background: var(--ring-fill);
+      }
+
+      .tl-dot {
+        position: absolute;
+        z-index: 2;
+        top: calc(50% - 16px);
+        width: 32px;
+        height: 32px;
+        margin-left: -16px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .tl-dot::before {
+        content: '';
+        position: absolute;
+        inset: 9px;
+        border-radius: 50%;
+        background: light-dark(#555, #c4c4c4);
+      }
+
+      .tl-dot.par::before {
+        inset: 10px;
+        border-radius: 2px;
+        transform: rotate(45deg);
+      }
+
+      .tl-dot.late::before {
+        background: light-dark(#d97706, #fbbf24);
+      }
+
+      .tl-dot.over::before {
+        background: light-dark(#dc2626, #f87171);
+      }
+
+      .tl-dot.ok::before,
+      .tl-dot.root::before {
+        background: var(--ring-fill);
+      }
+
+      .tl-dot span {
+        position: absolute;
+        left: 28px;
+        top: 7px;
+        padding: 0 4px;
+        border-radius: 4px;
+        font-size: calc(12px * var(--fs, 1));
+        line-height: 18px;
+        color: var(--sub);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .tl-dot.drag {
+        cursor: grabbing;
+        z-index: 4;
+      }
+
+      .tl-dot.drag span {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .tl-set {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        background: transparent;
+        cursor: copy;
+      }
+
+      .tl-set i {
+        position: absolute;
+        top: calc(50% - 7px);
+        width: 14px;
+        height: 14px;
+        margin-left: -7px;
+        border: 1.5px dashed var(--sub);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .tl-set em {
+        position: absolute;
+        top: calc(50% - 9px);
+        margin-left: 14px;
+        font-size: calc(12px * var(--fs, 1));
+        font-style: normal;
+        line-height: 18px;
+        color: var(--dim);
+        white-space: nowrap;
+        pointer-events: none;
+      }
+
+      .tl-rep {
+        position: absolute;
+        top: calc(50% - 4px);
+        width: 8px;
+        height: 8px;
+        margin-left: -4px;
+        border: 1.5px solid var(--dim);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .tl-rl {
+        position: absolute;
+        top: calc(50% - 1px);
+        height: 0;
+        border-top: 2px dotted var(--dim);
+        pointer-events: none;
+      }
+
+      .tl-r.rep {
+        min-height: 54px;
+      }
+
+      .tl-dot.rep span {
+        left: 6px;
+        top: 26px;
+      }
+
+      .tl-gap {
+        flex: none;
+        width: 28px;
+      }
+
+      .tl-n .dot {
+        margin: 0 8px 0 2px;
+      }
+
+      .tl-empty {
+        position: sticky;
+        left: calc(var(--tl-n) + 12px);
+        display: inline-block;
+        margin: 11px 12px;
+        font-size: calc(12.5px * var(--fs, 1));
+        color: var(--dim);
+      }
+
+      .tl-set span {
+        position: sticky;
+        z-index: 1;
+        padding-right: 6px;
+        background: var(--bg);
+        left: calc(var(--tl-n) + 12px);
+        float: left;
+        margin-left: 12px;
+        font-size: calc(12.5px * var(--fs, 1));
+        color: var(--dim);
+        pointer-events: none;
+      }
+
+      .tl-key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        font-size: calc(12px * var(--fs, 1));
+        color: var(--sub);
+      }
+
+      .tl-key i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 6px;
+        border-radius: 50%;
+      }
+
+      .tl-key i.ring {
+        border: 1.5px solid var(--dim);
+      }
+
+      .tl-key i.dash {
+        width: 12px;
+        height: 12px;
+        border: 1.5px dashed var(--sub);
+        vertical-align: -2px;
+      }
+
+      #tlView button:focus-visible {
+        outline: 2px solid var(--ring-fill);
+        outline-offset: -2px;
+      }
+
+      @media (max-width: 640px) {
+        #tlView {
+          --tl-n: 0px;
+        }
+
+        .tl-hd {
+          padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+        }
+
+        .tl-path {
+          order: 1;
+          flex-basis: calc(100% - 60px);
+        }
+
+        #tlClose {
+          order: 2;
+          align-self: flex-start;
+        }
+
+        .tl-tools {
+          order: 3;
+          flex: 1 1 100%;
+        }
+
+        .tl-lv {
+          order: -1;
+          flex: 1 1 100%;
+        }
+
+        .tl-lv button {
+          flex: 1;
+          min-height: 40px;
+          padding: 0 4px;
+        }
+
+        .tl-chip,
+        .tl-b {
+          min-height: 36px;
+        }
+
+        .tl-r {
+          flex-direction: column;
+        }
+
+        .tl-n {
+          width: 100vw;
+          min-height: 44px;
+          padding: 0 14px 0 calc(6px + var(--lv, 0) * 16px);
+          border-right: 0;
+        }
+
+        .tl-n .tg {
+          width: 32px;
+          height: 44px;
+        }
+
+        .tl-n .nm-b {
+          min-height: 44px;
+          font-size: calc(15px * var(--fs, 1));
+        }
+
+        .tl-t {
+          height: 36px;
+          margin-top: -4px;
+        }
+
+        .tl-r.rep .tl-t {
+          height: 50px;
+        }
+
+        .tl-head .tl-n {
+          display: none;
+        }
+
+        .tl-head .tl-t {
+          height: 58px;
+          margin: 0;
+        }
+
+        .tl-empty {
+          margin: 6px 14px;
+        }
+
+        .tl-key b {
+          flex: 1 1 100%;
+        }
+
+        .np-acts:has(#noteTime) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .tl-sum {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+
+        .tl-sum>* {
+          flex: none;
+        }
+
+        .tl-path {
+          min-width: 0;
+        }
+      }
+
+      /* ===== Task side panel ===== */
+      #noteModal {
+        grid-template-rows: minmax(0, 1fr);
+        place-items: stretch end;
+        padding: 0;
+        overflow: hidden;
+        background: rgba(0, 0, 0, .28);
+        backdrop-filter: none;
+      }
+
+      #noteModal .modal {
+        width: min(520px, 100%);
+        height: 100%;
+        max-height: none;
+        border-radius: 0;
+        border-left: 1px solid var(--line);
+        animation: panelIn .38s var(--ease-spring) both;
+      }
+
+      #noteModal.closing {
+        animation-duration: .24s;
+      }
+
+      #noteModal.closing .modal {
+        animation: panelOut .24s var(--ease-exit) both;
+      }
+
+      @media (max-width: 640px) {
+        #noteModal .modal {
+          width: 100%;
+          border-left: 0;
+        }
+      }
+
+      @keyframes panelIn {
+        from {
+          transform: translateX(100%);
+        }
+
+        to {
+          transform: none;
+        }
+      }
+
+      @keyframes panelOut {
+        from {
+          transform: none;
+        }
+
+        to {
+          transform: translateX(100%);
         }
       }
     </style>
@@ -5344,6 +6050,10 @@ color-scheme: light;
             </svg>
             <span>Expand all</span>
           </button>
+          <button id="olTime" type="button">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M4 6h8M8 12h9M13 18h7"/></svg>
+            <span>Timeline</span>
+          </button>
           <button id="olDone" type="button" hidden></button>
           <button id="olClear" type="button" hidden>
             <svg class="ic">
@@ -5357,7 +6067,31 @@ color-scheme: light;
       </div>
     </div>
     <div id="olBar" hidden></div>
-    <!-- Task details pop-up -->
+    <!-- Timeline: a task outline against its dates -->
+    <div id="tlView" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="Timeline">
+      <div class="tl-hd">
+        <div class="tl-path">
+          <nav id="tlNav" aria-label="Parents"></nav>
+          <h2 id="tlTitle"></h2>
+          <div class="tl-sum" id="tlSum" aria-live="polite"></div>
+        </div>
+        <div class="tl-tools">
+          <button class="tl-b" id="tlDoneB" type="button"></button>
+          <button class="tl-b" id="tlNow" type="button">Today</button>
+          <div class="tl-lv" id="tlLv" role="group" aria-label="Detail to show"></div>
+        </div>
+        <button class="peek-close" id="tlClose" type="button" title="Close the timeline" aria-label="Close the timeline">
+          <svg class="ic">
+            <use href="#i-x" />
+          </svg>
+        </button>
+      </div>
+      <div class="tl-sc" id="tlSc">
+        <div class="tl-in" id="tlIn"></div>
+      </div>
+      <div class="tl-key" id="tlKey"></div>
+    </div>
+    <!-- Task details side panel -->
     <div class="modal-backdrop" id="noteModal" hidden role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
       <div class="modal">
         <div class="modal-hd">
@@ -5436,6 +6170,12 @@ color-scheme: light;
                     </button>
                   </div>
                   <span id="recUnit"></span>
+                </div>
+                <div id="recFrom" hidden>
+                  <label class="sc-o">
+                    <input type="checkbox" id="fromDone">
+                    <span>Repeat from date of completion</span>
+                  </label>
                 </div>
               </div>
             </div>
@@ -5770,13 +6510,16 @@ color-scheme: light;
 
       function setNodeDate(n, iso) {
         const old = n.startDate || '';
-        if (n.repeat && old && old !== iso && !n.repeatFrom) n.repeatFrom = old;
+        if (n.repeat && !n.repeatDone && old && old !== iso && !n.repeatFrom) n.repeatFrom = old;
         if (iso) n.startDate = iso;
         else delete n.startDate;
       }
 
       function advanceRepeat(n) {
-        n.startDate = nextRepeatDate(n, n.repeatFrom || n.startDate || todayISO());
+        if (n.repeatDone) {
+          n.startDate = addRepeatStep(todayISO(), n.repeat, n.every);
+          delete n.repeatDay;
+        } else n.startDate = nextRepeatDate(n, n.repeatFrom || n.startDate || todayISO());
         delete n.repeatFrom;
         n.done = false;
       }
@@ -5793,6 +6536,7 @@ color-scheme: light;
         };
         const w = names[n.repeat];
         if (!w) return '';
+        if (n.repeatDone) return e + ' ' + w[1] + ' after done';
         return e === 1 ? w[0] : 'Every ' + e + ' ' + w[1];
       }
       /* ===== Data ===== */
@@ -5807,6 +6551,7 @@ color-scheme: light;
         if (REPEAT_KINDS.includes(n.repeat)) {
           out.repeat = n.repeat;
           out.every = Math.max(1, Math.floor(Number(n.every) || 1));
+          if (n.repeatDone === true && n.repeat !== 'weekdays') out.repeatDone = true;
           if (Number(n.repeatDay) > 0) out.repeatDay = Math.floor(Number(n.repeatDay));
           if (typeof n.repeatFrom === 'string' && validISO(n.repeatFrom)) out.repeatFrom = n.repeatFrom;
         }
@@ -5934,6 +6679,7 @@ color-scheme: light;
         let total = 0,
           done = 0;
         for (const c of n.children) {
+          if (c.repeat) continue; /* a repeating step never finishes, so it is not part of the progress */
           total += 1;
           if (isDone(c)) done += 1;
         }
@@ -5987,6 +6733,7 @@ color-scheme: light;
           el.append(mk('i', ''), document.createElement('em'));
           el.firstChild.append(document.createElement('b'));
         }
+        el.style.display = total ? '' : 'none';
         el.title = (p.text || 'Parent task') + ': ' + done + ' of ' + total + ' done';
         el.firstChild.firstChild.style.width = pct + '%';
         el.lastChild.textContent = done + '/' + total;
@@ -6262,6 +7009,8 @@ color-scheme: light;
         if (date) setNodeDate(n, date);
         if (rep) {
           if (!n.startDate) n.startDate = todayISO();
+          if (rep === 'weekdays') delete n.repeatDone;
+          else if (!n.repeat || n.repeat === 'weekdays') n.repeatDone = true;
           n.repeat = rep;
           n.every = 1;
           n.repeatDay = Number(n.startDate.slice(8));
@@ -6600,7 +7349,7 @@ color-scheme: light;
         if (row._sig === sig) return;
         row._sig = sig;
         row._meta.replaceChildren();
-        row._prog.replaceChildren(...(n.children.length ? [buildSubtaskProgress(n)] : []));
+        row._prog.replaceChildren(...(sub.total ? [buildSubtaskProgress(n)] : []));
         if (n.startDate) {
           const s = mk('span', 'start-pill' + (due ? ' due' : ''));
           s.textContent = isToday ? 'Today' : formatStartDate(n.startDate);
@@ -6689,7 +7438,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
         
         const prevFocusProg = focusHead.querySelector('.ol-prog');
         if (prevFocusProg) prevFocusProg.remove();
-        if (root.children.length) focusHeadTitle.after(buildSubtaskProgress(root));
+        if (subtaskStats(root).total) focusHeadTitle.after(buildSubtaskProgress(root));
         const focusDesc = $('focusDesc');
         focusDesc.hidden = !root.desc;
         focusDesc.classList.add('md');
@@ -7298,7 +8047,8 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         recEvery = $('recEvery'),
                         recCount = $('recCount'),
                         recUnit = $('recUnit');
-                      let nmRepeat = '',
+                      let nmDone = false,
+                        nmRepeat = '',
                         nmMonth = '',
                         nmTicked = null; /* the state before you pressed the checkbox */
                       let nmTimer = null,
@@ -7308,6 +8058,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                       let modalCloseTimer = null,
                         modalOpenedAt = 0;
                       function setModalRepeat(freq, every) {
+                        if (freq && (!nmRepeat || nmRepeat === 'weekdays')) nmDone = true; /* a new repeat counts from completion */
                         nmRepeat = freq;
                         recCount.value = String(every || 1);
                         if (freq && !validISO(startDateInput.value)) startDateInput.value = todayISO();
@@ -7346,6 +8097,22 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         if (freq === 'yearly') return (n > 1 ? 'Every ' + n + ' years' : 'Every year') + ' on ' + p.d + ' ' + MONTHS[p.m - 1];
                         return 'Does not repeat';
                       }
+
+                      const countsFromDone = () => nmDone && !!nmRepeat && nmRepeat !== 'weekdays';
+
+                      function chosenWords(n, iso) {
+                        if (!countsFromDone()) return repeatWords(nmRepeat, n, iso);
+                        return n + ' ' + REPEAT_WORDS[nmRepeat][n > 1 ? 1 : 0] + ' after completion';
+                      }
+
+                      function paintFrom() {
+                        $('recFrom').hidden = !nmRepeat || nmRepeat === 'weekdays';
+                        $('fromDone').checked = countsFromDone();
+                      }
+                      $('fromDone').onchange = () => {
+                        nmDone = $('fromDone').checked;
+                        refreshModal();
+                      };
 
                       function pickDate(iso) {
                         startDateInput.value = iso;
@@ -7425,7 +8192,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                       /* The date that the next repeats count from */
                       function repeatBase(iso, n) {
                         const e = editingNode;
-                        const kept = e && e.repeatFrom && iso === e.startDate && nmRepeat === e.repeat && n === (e.every || 1);
+                        const kept = !countsFromDone() && e && e.repeatFrom && iso === e.startDate && nmRepeat === e.repeat && n === (e.every || 1);
                         return kept ? e.repeatFrom : (iso || todayISO());
                       }
 
@@ -7460,10 +8227,12 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         $('scMonth').textContent = MONTHS[m - 1] + ' ' + y;
                         const reps = new Set();
                         if (nmRepeat && iso) {
-                          const day = Number(repeatBase(iso, n).slice(8));
-                          let x = addRepeatStep(repeatBase(iso, n), nmRepeat, n, day);
+                          /* a late task that repeats from completion counts from today at the earliest */
+                          const from = countsFromDone() && iso < today ? today : repeatBase(iso, n),
+                            day = Number(from.slice(8));
+                          let x = addRepeatStep(from, nmRepeat, n, day);
                           for (let i = 0; x <= last && i < 9000; i++) {
-                            if (x > iso && x >= first) reps.add(x);
+                            if (x > iso && x > today && x >= first) reps.add(x);
                             x = addRepeatStep(x, nmRepeat, n, day);
                           }
                         }
@@ -7641,13 +8410,14 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         const n = Math.max(1, Math.floor(Number(recCount.value) || 1));
                         recEvery.hidden = !nmRepeat || nmRepeat === 'weekdays';
                         recUnit.textContent = nmRepeat ? REPEAT_WORDS[nmRepeat][n > 1 ? 1 : 0] : '';
-                        recHint.textContent = nmRepeat ? repeatWords(nmRepeat, n, iso) : 'Repeat';
+                        recHint.textContent = nmRepeat ? chosenWords(n, iso) : 'Repeat';
                         $('scRep').classList.toggle('on', !!nmRepeat);
+                        paintFrom();
                         $('scTxt').textContent = iso ? dateWords(iso) : 'Add date';
                         $('scBtn').classList.toggle('set', !!iso);
                         $('scBtn').classList.toggle('late', !!iso && iso < todayISO());
                         $('scRepTxt').hidden = !nmRepeat;
-                        if (nmRepeat) $('scRepTxt').replaceChildren(makeRepeatIcon(), repeatWords(nmRepeat, n, iso));
+                        if (nmRepeat) $('scRepTxt').replaceChildren(makeRepeatIcon(), chosenWords(n, iso));
                         $('scClear').hidden = !iso;
                         paintSched();
                         const text = noteArea.value,
@@ -7672,7 +8442,8 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         const start = validISO(startDateInput.value) || (rep ? todayISO() : '');
                         const oldStart = n.startDate || '',
                           oldRep = n.repeat || '';
-                        const timing = rep !== oldRep || ev !== (n.every || 1) || start !== oldStart;
+                        const fromDone = countsFromDone();
+                        const timing = fromDone !== !!n.repeatDone || rep !== oldRep || ev !== (n.every || 1) || start !== oldStart;
                         if (text === n.text && desc === (n.desc || '') && !timing) return;
                         if (!nmUndo) {
                           olStep('update task');
@@ -7683,13 +8454,20 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         if (timing) {
                           delete n.repeatFrom;
                           if (rep) {
-                            if (!oldRep || start !== oldStart) n.repeatDay = Number(start.slice(8));
+                            if (fromDone) {
+                              n.repeatDone = true;
+                              delete n.repeatDay;
+                            } else {
+                              if (!oldRep || n.repeatDone || start !== oldStart) n.repeatDay = Number(start.slice(8));
+                              delete n.repeatDone;
+                            }
                             n.repeat = rep;
                             n.every = ev;
                             n.done = false;
                           } else {
                             delete n.repeat;
                             delete n.every;
+                            delete n.repeatDone;
                             delete n.repeatDay;
                           }
                           if (start) n.startDate = start;
@@ -7734,7 +8512,18 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                             closeNoteModal(true);
                             focusOnTask(node.id);
                           };
-                          const acts = mk('div', 'np-acts'); acts.append(mv, fo); notePath.append(acts);
+                          const acts = mk('div', 'np-acts'); acts.append(mv, fo);
+                          const up = parentOf.get(node.id),
+                            tlRoot = node.children.length ? node : up && up !== S ? up : null;
+                          if (tlRoot) {
+                            const tl = mkBtn('', '<svg class="ic" viewBox="0 0 24 24"><path d="M4 6h8M8 12h9M13 18h7"/></svg><span>Timeline</span>', 'See the steps against their dates');
+                            tl.id = 'noteTime';
+                            tl.onclick = () => {
+                              closeNoteModal(true);
+                              openTl(tlRoot.id);
+                            };
+                            acts.append(tl);
+                          } notePath.append(acts);
                         }
 
                         function openNoteModal(node) {
@@ -7752,6 +8541,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           startDateInput.value = node.startDate || '';
                           nmRepeat = REPEAT_KINDS.includes(node.repeat) ? node.repeat : '';
                           recCount.value = String(node.every || 1);
+                          nmDone = !!node.repeatDone;
                           noteQuick.value = '';
                           noteQuick.classList.remove('bad');
                           nmTicked = null;
@@ -7795,7 +8585,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           modalCloseTimer = setTimeout(() => {
                             noteModal.hidden = true;
                             noteModal.classList.remove('closing');
-                          }, 140);
+                          }, 240);
                         }
                         [noteArea, noteModalTitle, recCount].forEach(el => {
                           el.oninput = refreshModal;
@@ -8436,14 +9226,16 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                                   if (current && d < today) overdue.push(it);
                                   else if (days.has(d)) days.get(d).push(it);
                                   if (c.repeat) {
-                                    let x = addRepeatStep(c.repeatFrom || d, c.repeat, c.every, c.repeatDay);
+                                    const late = c.repeatDone && d < today,
+                                      day = late ? 0 : c.repeatDay;
+                                    let x = addRepeatStep(late ? today : c.repeatFrom || d, c.repeat, c.every, day);
                                     for (let i = 0; x <= end && i < 4000; i++) {
                                       if (x > today && x > d && days.has(x)) days.get(x).push({
                                         ...it,
                                         ghost: true,
                                         key: c.id + '@' + x
                                       });
-                                      x = addRepeatStep(x, c.repeat, c.every, c.repeatDay);
+                                      x = addRepeatStep(x, c.repeat, c.every, day);
                                     }
                                   }
                                 }
@@ -9049,6 +9841,491 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                             const cls = (n > 2 || max > 2) ? 'mk' : '';
                             put(s, cls, 'calc(' + gap + ' + (100% - ' + gap + ') * ' + s.lane / n + ')', 'calc((100% - ' + gap + ') / ' + n + ' - 1px)');
                           }
+                        }
+
+                        /* ===== Timeline =====
+                           Rows are the outline, columns are days. A bar covers the dates of all steps below a parent. */
+                        const tlView = $('tlView'),
+                          tlSc = $('tlSc');
+                        let tlRoot = '',
+                          tlDepth = 1,
+                          tlDrag = null,
+                          tlGeo = null,
+                          tlBack = null,
+                          tlDoneOn = false,
+                          tlSeen = {};
+                        const tlOpen = new Map(); /* rows opened or closed by hand */
+                        const tlNode = () => tlRoot ? byId.get(tlRoot) : S;
+                        const tlDay = d => partsOf(d).d + ' ' + MONTHS[partsOf(d).m - 1];
+
+                        const ldText = d => partsOf(d).wd.slice(0, 3) + ', ' + tlDay(d) + (partsOf(d).y === new Date().getFullYear() ? '' : ' ' + partsOf(d).y);
+
+                        /* a press on "2 overdue" goes to the next of those rows */
+                        function tlFind(ids, key) {
+                          const id = ids[(tlSeen[key] = ((tlSeen[key] === undefined ? -1 : tlSeen[key]) + 1) % ids.length)],
+                            n = byId.get(id);
+                          if (!n) return;
+                          for (const a of ancestorsOf(n)) tlOpen.set(a.id, true);
+                          renderTl();
+                          const row = [...$('tlIn').querySelectorAll('.tl-r')].find(x => x.dataset.r === id);
+                          if (!row) return;
+                          row.classList.add('hit');
+                          row.scrollIntoView({
+                            block: 'center',
+                            inline: 'nearest'
+                          });
+                          const d = n.startDate || tlLimit(n);
+                          tlScroll(d && d >= tlGeo.from && d <= tlGeo.to ? d : todayISO());
+                          setTimeout(() => row.classList.remove('hit'), 1600);
+                        }
+
+                        /* brings a day into the visible part of the calendar */
+                        function tlScroll(d, smooth) {
+                          tlSc.scrollTo({
+                            left: Math.max(0, (daysApart(tlGeo.from, d) + .5) * tlGeo.dw - (tlSc.clientWidth - tlGeo.nameW) * .3),
+                            behavior: smooth && !RM ? 'smooth' : 'auto'
+                          });
+                        }
+
+                        function openTl(id) {
+                          tlRoot = id || '';
+                          tlSeen = {};
+                          tlDepth = isMobile() || !id ? 1 : 2;
+                          tlOpen.clear();
+                          tlBack = document.activeElement;
+                          tlView.hidden = false;
+                          renderTl(true);
+                          tlView.focus({
+                            preventScroll: true
+                          });
+                        }
+
+                        function closeTl() {
+                          tlView.hidden = true;
+                          tlDrag = null;
+                          if (tlBack && tlBack.isConnected) tlBack.focus({
+                            preventScroll: true
+                          });
+                        }
+
+                        /* the deadline above a task: its nearest parent that has a date */
+                        function tlLimit(n) {
+                          const a = ancestorsOf(n).find(a => a.startDate);
+                          return a ? a.startDate : '';
+                        }
+                        const tlState = n => isDone(n) ? 'ok' : n.startDate < todayISO() ? 'over' : !n.repeat && tlLimit(n) && n.startDate > tlLimit(n) ? 'late' : '';
+
+                        function tlBelow(n) {
+                          const out = [];
+                          (function walk(list) {
+                            for (const c of list) {
+                              out.push(c);
+                              walk(c.children);
+                            }
+                          })(n.children);
+                          return out;
+                        }
+
+                        function tlMove(n, iso) {
+                          if (n.startDate === iso) return;
+                          olStep('move');
+                          setNodeDate(n, iso);
+                          render();
+                          toastUndo((n.text || 'Task') + ': ' + tlDay(iso));
+                        }
+
+                        /* the checkbox works as in the list: a repeating task moves to its next date */
+                        function tlTick(id) {
+                          const n = byId.get(id);
+                          if (!n) return;
+                          olStep('toggle');
+                          const done = tick(n);
+                          render();
+                          if (done) toastUndo('Done: "' + (n.text || 'task') + '"');
+                          const b = [...$('tlIn').querySelectorAll('.dot')].find(b => b.dataset.c === id);
+                          if (b) b.focus({
+                            preventScroll: true
+                          });
+                        }
+
+                        /* later dates of a repeating task, up to the date of its goal */
+                        function tlRepeats(n, end) {
+                          const out = [],
+                            today = todayISO(),
+                            late = n.repeatDone && n.startDate < today,
+                            day = late ? 0 : n.repeatDay;
+                          let x = addRepeatStep(late ? today : n.repeatFrom || n.startDate, n.repeat, n.every, day);
+                          for (let i = 0; x <= end && i < 800; i++) {
+                            if (x > today && x > n.startDate) out.push(x);
+                            x = addRepeatStep(x, n.repeat, n.every, day);
+                          }
+                          return out;
+                        }
+
+                        function renderTl(first) {
+                          if (tlView.hidden || tlDrag) return;
+                          const root = tlNode();
+                          if (!root) {
+                            closeTl();
+                            return;
+                          }
+                          const all = root === S,
+                            today = todayISO(),
+                            below = tlBelow(root);
+                          /* title and the way up */
+                          $('tlTitle').textContent = all ? 'All goals' : root.text || 'Goal';
+                          const ups = all ? [] : [S, ...ancestorsOf(root).reverse()];
+                          $('tlNav').replaceChildren(...ups.flatMap(a => {
+                            const b = mkBtn('parent-link', ''),
+                              i = mk('span', '');
+                            b.textContent = a === S ? 'All goals' : a.text || 'Goal';
+                            b.onclick = () => {
+                              tlRoot = a === S ? '' : a.id;
+                              tlDepth = 1;
+                              tlOpen.clear();
+                              renderTl(true);
+                            };
+                            i.textContent = '›';
+                            return [b, i];
+                          }));
+                          const open = below.filter(n => !isDone(n)),
+                            late = open.filter(n => n.startDate && tlState(n) === 'late'),
+                            over = open.filter(n => n.startDate && tlState(n) === 'over'),
+                            none = open.filter(n => !n.startDate && !n.children.length);
+                          const sum = [],
+                            chip = (list, cls, t) => {
+                              if (!list.length) return;
+                              const b = mkBtn('tl-chip ' + cls, '', 'Show the next one');
+                              b.textContent = list.length + ' ' + t;
+                              b.onclick = () => tlFind(list.map(n => n.id), cls);
+                              sum.push(b);
+                            };
+                          if (!all && root.startDate) {
+                            const g = mk('span', '');
+                            g.textContent = 'Goal date: ' + ldText(root.startDate);
+                            sum.push(g);
+                          }
+                          chip(over, 'over', 'overdue');
+                          chip(late, 'late', 'after the goal date');
+                          chip(none, 'none', none.length === 1 ? 'has no date' : 'have no date');
+                          if (!over.length && !late.length && !none.length) {
+                            const g = mk('span', '');
+                            g.textContent = open.length ? '✓ Every step is on time' : below.length ? '✓ Every step is complete' : all ? 'No tasks yet' : 'This task has no steps yet';
+                            sum.push(g);
+                          }
+                          $('tlSum').replaceChildren(...sum);
+                          const dn = below.filter(isDone).length;
+                          $('tlDoneB').hidden = !dn;
+                          $('tlDoneB').textContent = (tlDoneOn ? 'Hide' : 'Show') + ' completed (' + dn + ')';
+                          /* levels */
+                          $('tlLv').replaceChildren(...[
+                            [1, 'Overview'],
+                            [2, 'Steps'],
+                            [99, 'Everything']
+                          ].map(([k, t]) => {
+                            const b = mkBtn(k === tlDepth && !tlOpen.size ? 'on' : '', '');
+                            b.textContent = t;
+                            b.dataset.k = k;
+                            b.setAttribute('aria-pressed', String(k === tlDepth && !tlOpen.size));
+                            b.onclick = () => {
+                              tlDepth = k;
+                              tlOpen.clear();
+                              renderTl();
+                              $('tlLv').querySelector('[data-k="' + k + '"]').focus();
+                            };
+                            return b;
+                          }));
+                          /* range: whole weeks around every date below the root */
+                          const dates = [today, ...(root.startDate ? [root.startDate] : []), ...below.filter(n => n.startDate && (tlDoneOn || !isDone(n))).map(n => n.startDate)].sort();
+                          const from = mondayOf(addDays(dates[0], -3)),
+                            to = addDays(mondayOf(addDays(dates[dates.length - 1], 14)), 6),
+                            days = daysApart(from, to) + 1;
+                          const nameW = isMobile() ? 0 : 340,
+                            avail = Math.max(120, tlSc.clientWidth - nameW - 2),
+                            dw = Math.min(40, Math.max(isMobile() ? 10 : 7, avail / days)),
+                            width = Math.max(avail, Math.round(days * dw));
+                          tlGeo = {
+                            from,
+                            to,
+                            days,
+                            dw,
+                            nameW
+                          };
+                          $('tlNow').hidden = width <= avail + 1;
+                          const mid = d => (daysApart(from, d) + .5) * dw;
+                          const head = mk('div', 'tl-r tl-head'),
+                            hn = mk('div', 'tl-n'),
+                            ht = mk('div', 'tl-t');
+                          hn.textContent = 'Task';
+                          ht.style.width = width + 'px';
+                          head.append(hn, ht);
+                          const lines = [],
+                            line = (x, c) => {
+                              const v = mk('div', 'tl-v ' + c);
+                              v.style.left = nameW + x + 'px';
+                              lines.push(v);
+                            };
+                          for (let d = from, i = 0; d <= to; d = addDays(d, 1), i++) {
+                            const p = partsOf(d);
+                            if (p.d === 1 || !i) {
+                              const next = daysApart(d, toISO(new Date(p.y, p.m, 1)));
+                              if (i || next * dw > 64) {
+                                const b = mk('b', '');
+                                b.textContent = MONTHS[p.m - 1] + (p.m === 1 || !i ? ' ' + p.y : '');
+                                b.style.left = i * dw + 'px';
+                                ht.append(b);
+                              }
+                              if (dw * 7 < 28 && i) line(i * dw, '');
+                            }
+                            if (dw * 7 >= 28 && i % 7 === 0) {
+                              const s = mk('span', '');
+                              s.textContent = String(p.d);
+                              s.style.left = i * dw + 'px';
+                              ht.append(s);
+                              if (i) line(i * dw, '');
+                            }
+                          }
+                          const flag = (d, t, c) => {
+                            const f = mk('em', c);
+                            f.textContent = t;
+                            f.style.left = mid(d) + 'px';
+                            ht.append(f);
+                            line(mid(d), c);
+                          };
+                          flag(today, 'Today', 'now');
+                          if (!all && root.startDate) flag(root.startDate, Math.abs(daysApart(today, root.startDate)) * dw < 56 ? '' : 'Goal', 'goal');
+                          /* rows */
+                          const rows = [],
+                            dot = (n, lv) => {
+                              const b = mk('button', 'tl-dot ' + (lv === 0 && !all ? 'root par ' : n.children.length ? 'par ' : '') + (n.repeat ? 'rep ' : '') + tlState(n)),
+                                s = mk('span', '');
+                              b.type = 'button';
+                              b.dataset.id = n.id;
+                              b.style.left = mid(n.startDate) + 'px';
+                              s.textContent = tlDay(n.startDate) + (n.repeat ? ' · ↻ ' + repeatLabel(n) : '');
+                              b.setAttribute('aria-label', (n.text || 'Task') + ', ' + formatStartDate(n.startDate) + '. Press the left or right arrow key to move it by one day.');
+                              b.append(s);
+                              return b;
+                            };
+                          (function add(n, lv) {
+                            const isRoot = n === root,
+                              kids = n.children,
+                              shown = isRoot || (tlOpen.has(n.id) ? tlOpen.get(n.id) : lv < tlDepth);
+                            if (n !== S) {
+                              const row = mk('div', 'tl-r' + (kids.length ? ' par' : '') + (n.repeat && n.startDate ? ' rep' : '') + (isDone(n) ? ' done' : '')),
+                                nm = mk('div', 'tl-n' + (isDone(n) ? ' done' : '')),
+                                t = mk('div', 'tl-t');
+                              nm.style.setProperty('--lv', all ? lv - 1 : lv);
+                              t.style.width = width + 'px';
+                              if (kids.some(c => tlDoneOn || !isDone(c)) && !isRoot) {
+                                const g = mkBtn('tg', '<svg class="ic"><use href="#i-chev"/></svg>', (shown ? 'Hide' : 'Show') + ' the steps of ' + (n.text || 'this task'));
+                                g.dataset.t = n.id;
+                                g.setAttribute('aria-expanded', String(shown));
+                                g.onclick = () => {
+                                  tlOpen.set(n.id, !shown);
+                                  renderTl();
+                                  $('tlIn').querySelector('[data-t="' + n.id + '"]').focus();
+                                };
+                                nm.append(g);
+                              } else if (!isRoot) {
+                                const g = mk('span', '');
+                                g.className = 'tl-gap';
+                                nm.append(g);
+                              }
+                              const ck = mkBtn('dot', '', (isDone(n) ? 'Mark incomplete: ' : n.repeat ? 'Done for now, move to the next date: ' : 'Mark complete: ') + (n.text || 'task'));
+                              ck.dataset.c = n.id;
+                              ck.setAttribute('aria-pressed', String(isDone(n)));
+                              ck.onclick = () => tlTick(n.id);
+                              nm.append(ck);
+                              const b = mkBtn('nm-b', '');
+                              b.textContent = n.text || 'Task';
+                              b.title = n.text || '';
+                              b.onclick = () => openNoteModal(byId.get(n.id));
+                              nm.append(b);
+                              if (kids.length) {
+                                const c = mk('small', ''),
+                                  i = subtaskStats(n);
+                                const nd = shown ? 0 : tlBelow(n).filter(x => !x.startDate && !x.children.length && !isDone(x)).length;
+                                c.textContent = (nd ? nd + ' no date' : '') + (nd && i.total ? ' · ' : '') + (i.total ? i.done + ' of ' + i.total + ' done' : '');
+                                nm.append(c);
+                                const ds = tlBelow(n).filter(x => x.startDate && (tlDoneOn || !isDone(x))),
+                                  span = [...ds.map(x => x.startDate), ...(n.startDate ? [n.startDate] : [])].sort();
+                                if (span.length) {
+                                  const bar = mk('div', 'tl-bar'),
+                                    a = mid(span[0]),
+                                    z = mid(span[span.length - 1]);
+                                  bar.style.left = a - 4 + 'px';
+                                  bar.style.width = z - a + 8 + 'px';
+                                  if (!shown)
+                                    for (const x of ds) {
+                                      const m = mk('i', tlState(x));
+                                      m.style.left = mid(x.startDate) - a + 4 + 'px';
+                                      bar.append(m);
+                                    }
+                                  t.append(bar);
+                                }
+                              }
+                              if (n.repeat && n.startDate && !isDone(n)) {
+                                const lim = tlLimit(n) || (all ? '' : root.startDate) || to;
+                                const later = tlRepeats(n, lim < to ? lim : to);
+                                if (later.length > 1 && daysApart(later[0], later[1]) * dw < 14) {
+                                  /* close repeats, such as daily, are one dotted line */
+                                  const m = mk('i', 'tl-rl');
+                                  m.style.left = mid(later[0]) + 'px';
+                                  m.style.width = mid(later[later.length - 1]) - mid(later[0]) + 'px';
+                                  t.append(m);
+                                } else for (const x of later) {
+                                  const m = mk('i', 'tl-rep');
+                                  m.style.left = mid(x) + 'px';
+                                  t.append(m);
+                                }
+                              }
+                              if (kids.length && !n.startDate && !t.children.length) {
+                                const e = mk('span', 'tl-empty');
+                                e.textContent = 'No dates in these steps';
+                                t.append(e);
+                              }
+                              if (n.startDate) {
+                                const b = dot(n, lv),
+                                  bar = t.querySelector('.tl-bar');
+                                /* the date text goes after the bar, so it does not cover a late step */
+                                if (bar) b.firstElementChild.style.left = Math.max(28, parseFloat(bar.style.left) + parseFloat(bar.style.width) - mid(n.startDate) + 22) + 'px';
+                                t.append(b);
+                              }
+                              else if (!kids.length && !isDone(n)) {
+                                const p = mkBtn('tl-set', '<span>+ Press a day to set a date</span>', 'Set a date for ' + (n.text || 'this task'));
+                                p.onclick = e => {
+                                  if (!e.detail) {
+                                    openNoteModal(byId.get(n.id));
+                                    return;
+                                  }
+                                  const x = e.clientX - p.getBoundingClientRect().left;
+                                  tlMove(byId.get(n.id), addDays(tlGeo.from, Math.max(0, Math.min(tlGeo.days - 1, Math.floor(x / tlGeo.dw)))));
+                                };
+                                const by = tlLimit(n);
+                                if (by && by >= from && by <= to) {
+                                  const h = mk('i', ''),
+                                    l = mk('em', '');
+                                  h.style.left = l.style.left = mid(by) + 'px';
+                                  l.textContent = 'by ' + tlDay(by);
+                                  p.append(h, l);
+                                }
+                                t.append(p);
+                              }
+                              row.dataset.r = n.id;
+                              row.append(nm, t);
+                              rows.push(row);
+                            }
+                            if (shown)
+                              for (const c of kids)
+                                if (tlDoneOn || !isDone(c)) add(c, lv + 1);
+                          })(root, 0);
+                          const at = document.activeElement && document.activeElement.classList.contains('tl-dot') ? document.activeElement.dataset.id : '';
+                          $('tlIn').style.width = nameW + width + 'px';
+                          $('tlIn').replaceChildren(...lines, head, ...rows);
+                          if (at) {
+                            const b = [...$('tlIn').querySelectorAll('.tl-dot')].find(b => b.dataset.id === at);
+                            if (b) b.focus({
+                              preventScroll: true
+                            });
+                          }
+                          if (first === true) {
+                            tlSc.scrollTop = 0;
+                            tlScroll(today);
+                          }
+                          const has = q => !!$('tlIn').querySelector(q),
+                            hint = mk('b', '');
+                          hint.textContent = !below.length ? 'Add steps to this task to see them here.' : has('.tl-dot') ? 'Drag a dot to change its date. Press a name to open the task.' : 'Press a name to open the task.';
+                          $('tlKey').replaceChildren(hint, ...[
+                            [has('.tl-dot.over, .tl-bar .over'), 'light-dark(#dc2626, #f87171)', 'Overdue'],
+                            [has('.tl-dot.late, .tl-bar .late'), 'light-dark(#d97706, #fbbf24)', 'After the goal date'],
+                            [has('.tl-set i'), '', 'No date yet: due with its goal', 'dash'],
+                            [has('.tl-rep, .tl-rl'), '', 'Later repeat', 'ring']
+                          ].filter(x => x[0]).map(([, c, t, k]) => {
+                            const s = mk('span', ''),
+                              i = mk('i', k || '');
+                            i.style.background = c;
+                            s.append(i, t);
+                            return s;
+                          }));
+                        }
+                        /* drag a dot to change its date; a press without a move opens the task */
+                        $('tlIn').addEventListener('pointerdown', e => {
+                          const b = e.target.closest('.tl-dot');
+                          if (!b || e.button) return;
+                          tlDrag = {
+                            b,
+                            id: e.pointerId,
+                            x: e.clientX,
+                            sc: tlSc.scrollLeft,
+                            from: byId.get(b.dataset.id).startDate,
+                            to: byId.get(b.dataset.id).startDate,
+                            moved: false
+                          };
+                          b.setPointerCapture(e.pointerId);
+                        });
+                        $('tlIn').addEventListener('pointermove', e => {
+                          const g = tlDrag;
+                          if (!g || e.pointerId !== g.id) return;
+                          const dx = e.clientX - g.x + tlSc.scrollLeft - g.sc;
+                          if (!g.moved && Math.abs(dx) < 5) return;
+                          g.moved = true;
+                          const k = daysApart(tlGeo.from, g.from),
+                            to = Math.max(0, Math.min(tlGeo.days - 1, k + Math.round(dx / tlGeo.dw)));
+                          g.to = addDays(tlGeo.from, to);
+                          g.b.classList.add('drag');
+                          g.b.style.left = (to + .5) * tlGeo.dw + 'px';
+                          g.b.firstElementChild.textContent = partsOf(g.to).wd.slice(0, 3) + ', ' + tlDay(g.to);
+                        });
+                        const tlDrop = e => {
+                          const g = tlDrag;
+                          if (!g || e.pointerId !== g.id) return;
+                          tlDrag = null;
+                          const n = byId.get(g.b.dataset.id);
+                          if (e.type === 'pointerup' && n) {
+                            if (!g.moved) {
+                              openNoteModal(n);
+                              return;
+                            }
+                            if (g.to !== g.from) {
+                              tlMove(n, g.to);
+                              return;
+                            }
+                          }
+                          renderTl();
+                        };
+                        $('tlIn').addEventListener('pointerup', tlDrop);
+                        $('tlIn').addEventListener('pointercancel', tlDrop);
+                        $('tlClose').onclick = closeTl;
+                        $('tlNow').onclick = () => tlScroll(todayISO(), true);
+                        $('tlDoneB').onclick = () => {
+                          tlDoneOn = !tlDoneOn;
+                          renderTl();
+                          tlScroll(todayISO());
+                        };
+                        $('olTime').onclick = () => openTl(focusRootId);
+                        addEventListener('resize', () => renderTl());
+
+                        /* returns true when the timeline owns the key press */
+                        function tlKeys(e) {
+                          if (tlView.hidden) return false;
+                          if (qa) return false;
+                          const b = document.activeElement,
+                            n = b && b.classList.contains('tl-dot') ? byId.get(b.dataset.id) : null;
+                          if (e.key === 'Escape') {
+                            e.preventDefault();
+                            closeTl();
+                          } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+                            e.preventDefault();
+                            undo();
+                          } else if (n && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                            e.preventDefault();
+                            tlMove(n, addDays(n.startDate, e.key === 'ArrowLeft' ? -1 : 1));
+                          } else if (n && (e.key === 'Enter' || e.key === ' ')) {
+                            e.preventDefault();
+                            openNoteModal(n);
+                          } else if (e.key === 'Tab') cxTrap(e, tlView);
+                          return true;
                         }
 
                         function openYear() {
@@ -9821,7 +11098,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           if (li._prog) {
                             if (n.children.length) {
                               li._prog.hidden = false;
-                              li._prog.replaceChildren(buildSubtaskProgress(n));
+                              li._prog.replaceChildren(...(subtaskStats(n).total ? [buildSubtaskProgress(n)] : []));
                             } else {
                               li._prog.hidden = true;
                               li._prog.replaceChildren();
@@ -10365,6 +11642,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           renderCalBar();
                           first = false;
                           updateFocusBadge();
+                          renderTl();
                           schedule();
                         }
                         let lastWidth = window.innerWidth;
@@ -11106,7 +12384,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         }));
                         $('qaFab').onclick = openQuickAdd;
                         document.addEventListener('keydown', e => {
-                          if (e.key.toLowerCase() !== 'q' || e.metaKey || e.ctrlKey || e.altKey || qa || !noteModal.hidden || !yearView.hidden || !cxModal.hidden) return;
+                          if (e.key.toLowerCase() !== 'q' || e.metaKey || e.ctrlKey || e.altKey || qa || !noteModal.hidden || !tlView.hidden || !yearView.hidden || !cxModal.hidden) return;
                           if (e.target.closest && e.target.closest('input, textarea, select')) return;
                           e.preventDefault();
                           openQuickAdd();
@@ -11167,6 +12445,10 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                               return;
                             }
                             if (!noteModal.hidden) return;
+                            if (tlKeys(e)) {
+                              e.stopPropagation();
+                              return;
+                            }
                             if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
                             const k = e.key.toLowerCase();
                             /* a second Ctrl + F opens the browser's own search */
@@ -11730,7 +13012,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
           yearOld(k);
           slide(yrGrid, k * 44, 0);
         };
-        /* Phone: pull the pop-up down by its header to close it */
+        /* Phone: swipe the panel right by its header to close it */
         const closeNote = closeNoteModal;
         closeNoteModal = function(...a) {
           noteModal.firstElementChild.style.animation = '';
@@ -11745,7 +13027,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
           head.addEventListener('pointerdown', e => {
             if (isMobile() && e.pointerType !== 'mouse' && !e.target.closest('button')) p = {
               id: e.pointerId,
-              y: e.clientY,
+              x: e.clientX,
               at: e.timeStamp,
               d: 0,
               on: false
@@ -11753,7 +13035,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
           });
           head.addEventListener('pointermove', e => {
             if (!p || e.pointerId !== p.id) return;
-            p.d = Math.max(0, e.clientY - p.y);
+            p.d = Math.max(0, e.clientX - p.x);
             if (!p.on && p.d > 8) {
               p.on = true;
               try {
@@ -11762,7 +13044,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
               if (document.activeElement) document.activeElement.blur();
               sheet.style.animation = 'none';
             }
-            if (p.on) sheet.style.transform = `translateY(${p.d}px)`;
+            if (p.on) sheet.style.transform = `translateX(${p.d}px)`;
           });
           const end = e => {
             if (!p || e.pointerId !== p.id) return;
@@ -11776,9 +13058,9 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
             const go = e.type === 'pointerup' && (d > 130 || (d > 30 && d / (e.timeStamp - at) > .6));
             sheet.style.transform = '';
             const a = sheet.animate([{
-              transform: `translateY(${d}px)`
+              transform: `translateX(${d}px)`
             }, {
-              transform: go ? 'translateY(100%)' : 'none'
+              transform: go ? 'translateX(100%)' : 'none'
             }], {
               duration: go ? 220 : 380,
               easing: go ? 'ease-out' : SOFT,
