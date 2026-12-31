@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark light">
     <title>index</title>
-    <link rel="icon" type="image/svg+xml" href="https://101icons.com/cdn/lucide/columns-3.svg?color=%2316a34a">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cpath d='M9 3v18M15 3v18'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEVEzl1EzVxDyVtCyFpBw1hAwFdAv1dAvlY/vlZAvVY/vVY/vVU9tVI1lkYteDopaTQoZjMhSygdPiMVHxcSFBIRFBISExIRExIREhEREREQDhAPCQ4OCA0OBQwNBAwMAQrNUIhPAAACqElEQVR42u3bW3OqMBiFYQgQ2BRQIE05GPz//7IiqPFwI2Bmduddlx+DPpNJUy+yvPY/jAcaNGjQoEGDBg0aNGjQoEGDBg0aNGjQoEGDBg0aNGjQoEGD/kPoRqu1aRyjVdObYWVM3yqH6KYxfV3uVqasW9NqV2jddWUeCX9lRJSXba/coHVf514QJenaRIHIqkG5QOu+ykSaRBskTgNZHvTn0U1XZ0EabZQ0FNX76gXoXGxmjqIkzOqu+TBamdKbzQ8b9KJ43rvXrXQ/ltPML4z6MLrpc3FGyIfjY3ZJ4T2eEp6Q88P7eXgeywVL7b19csy4MCr2tzN3v/sKp7E9nZ8VEy/82tlvFNk0Tv3y3aV+F30oxb+JXR1v/xPNsZ0IcWCP52dVEE9L2t49q6dXFuyPN9Fq2Pnj9k1FcbR/RrT1Fd0//sTor+i6tefH8vwXnYi8/3GD9vf28ozn4AX9eILpww1tb97L3CV6N4AGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMG/YcuyBaD+tGX3F9F1ne5v4pszQdnV5HN9E2j4Ngfrhn07dK3NR7T3y5968EaD20eJGd0Yb5dXa/PyspKOaFlsK+esg/kqzcms4Pr9afM3yUDEdi5NCyCF3n5TJzXf/ykTxcZzvvja/quJLZzgcn4KfLaILKTxM4qI6dsWCgayznJ58s5Y3VLhslW5liKt3f0kpUej6owlVtVt3bDd+ug2qcOVeaHp3bTypyqU368YJ0XligPdZGdSpBr48uiNspVXVV3pi6LfGWKsjadclcMblRnTL8yp09YWGheWsFulPpZGb24g01DHzRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwYNGjRo0KBBgwa9TX4BdzRS+oGUR4cAAAAASUVORK5CYII=">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="index">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -4290,6 +4294,103 @@
         background: var(--active);
       }
 
+      #rcv {
+        position: fixed;
+        inset: 0;
+        z-index: 64;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+        background: var(--modal-bg);
+        animation: fadeIn .16s ease both;
+      }
+
+      #rcv[hidden] {
+        display: none;
+      }
+
+      .rcv-box {
+        display: flex;
+        flex-direction: column;
+        width: min(560px, 100%);
+        max-height: min(680px, 100%);
+        border-radius: 24px;
+        background: var(--pane-bg);
+        box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
+        overflow: hidden;
+      }
+
+      .rcv-hd {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 12px 6px 22px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      #rcvList {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0 8px 12px;
+      }
+
+      #rcvList .rm-t {
+        white-space: normal;
+      }
+
+      .rcv-r {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 8px 8px 8px 14px;
+        border-radius: 14px;
+      }
+
+      .rcv-r:hover {
+        background: var(--hover);
+      }
+
+      .rcv-t {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .rcv-t b,
+      .rcv-t small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .rcv-t b {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .rcv-t small {
+        font-size: 12px;
+        color: var(--sub);
+      }
+
+      .rcv-r .b {
+        flex: none;
+        width: auto;
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--hair);
+        border-radius: 12px;
+        background: transparent;
+        color: var(--ink);
+        font-size: 13px;
+        cursor: pointer;
+      }
+
       .rm-box svg {
         width: 22px;
         height: 22px;
@@ -5995,6 +6096,21 @@
             </svg>
             <span>Back up</span>
           </button>
+          <button class="b" id="recover" type="button" role="menuitem" title="Bring back removed tasks">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+              <polyline points="3 3 3 9 9 9"></polyline>
+              <polyline points="12 8 12 12 15 14"></polyline>
+            </svg>
+            <span>Recover</span>
+          </button>
+          <button class="b" id="install" type="button" role="menuitem" title="Install the app on this device" hidden>
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+              <path d="M12 7v7M9 11.5l3 3 3-3"></path>
+            </svg>
+            <span>Install app</span>
+          </button>
           <button class="b" id="theme" type="button" role="menuitem" title="Toggle light/dark theme">
             <svg viewBox="0 0 24 24">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -6327,6 +6443,19 @@
     <div id="rowMenu" hidden role="dialog" aria-modal="true" aria-label="Task actions">
       <div class="rm-box" id="rmBox"></div>
     </div>
+    <div id="rcv" hidden role="dialog" aria-modal="true" aria-label="Recover">
+      <div class="rcv-box">
+        <div class="rcv-hd">
+          <span>Recover</span>
+          <button class="peek-close" id="rcvClose" type="button" title="Close (Esc)" aria-label="Close">
+            <svg class="ic">
+              <use href="#i-x" />
+            </svg>
+          </button>
+        </div>
+        <div id="rcvList"></div>
+      </div>
+    </div>
     <div id="toast" hidden></div>
     <input type="file" id="file" accept=".json,application/json" style="display:none">
     <script>
@@ -6370,10 +6499,10 @@
           url: '/api/data',
           keyStore: 'index-sync-key',
           verStore: 'index-sync-ver',
-          dirtyStore: 'index-sync-dirty',
           stampStore: 'index-ts',
           delayMs: 600,
-          pollMs: 45000
+          pollMs: 45000,
+          timeoutMs: 20000
         },
         linkLabelMax: 34,
         deleteArmMs: 4000,
@@ -6387,7 +6516,7 @@
       const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isTouch = matchMedia('(hover: none)').matches;
       const isMobile = () => window.innerWidth <= 640;
-      const uid = () => Math.random().toString(36).slice(2, 9);
+      const uid = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => (b % 36).toString(36)).join('');
       /* ===== Time-of-day slots ===== */
       const TIME_SLOTS = [{
         id: 'morning',
@@ -6568,11 +6697,376 @@
       const S = {
         children: []
       };
-      try {
-        const saved = JSON.parse(localStorage.getItem(KEY));
-        if (saved) S.children = cleanList(saved.children);
-      } catch (e) {}
-      const save = () => ls.set(KEY, JSON.stringify(S));
+      /* ===== Safe storage =====
+         The task tree is kept in three places: localStorage (at once), IndexedDB (a second copy on this device)
+         and the cloud. Changes from another tab or device are merged task by task. They never replace the list. */
+      const sigOf = list => JSON.stringify(cleanList(list));
+      const isBlank = n => !n.text.trim() && !n.desc && !n.startDate && !n.timeSlot && !n.children.length;
+
+      /* A finished task cannot hold an open step: that step would be out of sight in every view */
+      function settleDone(list) {
+        for (const n of list) {
+          settleDone(n.children);
+          if (n.done && n.children.some(c => !c.done && !isBlank(c))) n.done = false;
+        }
+        return list;
+      }
+
+      function tidy(list) {
+        const out = cleanList(list),
+          seen = new Set();
+        (function walk(l) {
+          for (const n of l) {
+            const id = n.id;
+            for (let i = 2; seen.has(n.id); i++) n.id = id + '~' + i; /* the same id two times would hide one task */
+            seen.add(n.id);
+            walk(n.children);
+          }
+        })(out);
+        return settleDone(out);
+      }
+
+      function readTree(raw) {
+        try {
+          const o = JSON.parse(raw);
+          return o && Array.isArray(o.children) ? o.children : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      /* Three-way merge. base: the tree that both sides knew last, or null when that is not known.
+         A task is removed only when base had it, one side removed it, and the other side did not change it. */
+      const MERGE_PARTS = [
+        ['text'],
+        ['desc'],
+        ['done'],
+        ['startDate', 'repeat', 'every', 'repeatDone', 'repeatDay', 'repeatFrom'],
+        ['laterDay'],
+        ['timeSlot'],
+        ['images']
+      ];
+
+      function mergeThree(base, local, remote, localWins, protect = new Set()) {
+        const flat = list => {
+          const all = new Map(),
+            kids = new Map([
+              ['', []]
+            ]);
+          (function walk(l, p) {
+            for (const n of l) {
+              all.set(n.id, {
+                n,
+                p
+              });
+              kids.get(p).push(n.id);
+              kids.set(n.id, []);
+              walk(n.children, n.id);
+            }
+          })(list || [], '');
+          return {
+            all,
+            kids
+          };
+        };
+        const B = flat(base),
+          L = flat(local),
+          R = flat(remote);
+        const part = (x, keys) => JSON.stringify(keys.map(k => x.n[k] === undefined ? null : x.n[k]));
+        const touched = (x, b) => x.p !== b.p || MERGE_PARTS.some(k => k[0] !== 'laterDay' && part(x, k) !== part(b, k));
+        const keep = new Set(),
+          parent = new Map(),
+          lost = [];
+        for (const [id, l] of L.all) {
+          const b = B.all.get(id);
+          if (R.all.has(id) || !b || touched(l, b) || protect.has(id)) keep.add(id);
+        }
+        for (const [id, r] of R.all) {
+          const b = B.all.get(id);
+          if (!L.all.has(id) && (!b || touched(r, b))) keep.add(id);
+        }
+        /* Set iteration also visits the parents that are added here */
+        for (const id of keep) {
+          const l = L.all.get(id),
+            r = R.all.get(id),
+            b = B.all.get(id);
+          let p;
+          if (!l || !r) p = (l || r).p;
+          else if (l.p === r.p || (b && r.p === b.p)) p = l.p;
+          else if (b && l.p === b.p) p = r.p;
+          else p = localWins ? l.p : r.p;
+          parent.set(id, p);
+          if (p) keep.add(p);
+        }
+        /* two moves can put A under B and B under A: put one of them at the top level */
+        for (const id of keep) {
+          const seen = new Set();
+          for (let x = id; x; x = parent.get(x)) {
+            if (seen.has(x)) {
+              parent.set(x, '');
+              break;
+            }
+            seen.add(x);
+          }
+        }
+        const make = id => {
+          const l = L.all.get(id),
+            r = R.all.get(id),
+            b = B.all.get(id);
+          if (!l || !r) return {
+            ...(l || r).n,
+            children: []
+          };
+          const out = {
+              id,
+              children: []
+            },
+            other = {};
+          for (const keys of MERGE_PARTS) {
+            const a = part(l, keys),
+              c = part(r, keys);
+            let from = l;
+            if (a !== c) {
+              if (b && a === part(b, keys)) from = r;
+              else if (!b || c !== part(b, keys)) {
+                from = localWins ? l : r;
+                const k = keys[0],
+                  was = (from === l ? r : l).n[k];
+                if ((k === 'text' || k === 'desc') && was && was.trim() && !from.n[k].includes(was.trim())) other[k] = was;
+              }
+            }
+            for (const k of keys)
+              if (from.n[k] !== undefined) out[k] = from.n[k];
+          }
+          if (other.text || other.desc) lost.push({
+            name: out.text,
+            text: other.text || out.text,
+            desc: other.desc || ''
+          });
+          return out;
+        };
+        const groups = new Map();
+        for (const id of keep) {
+          const p = parent.get(id);
+          if (!groups.has(p)) groups.set(p, new Set());
+          groups.get(p).add(id);
+        }
+        const orderOf = p => {
+          const set = groups.get(p);
+          if (!set) return [];
+          const of = side => (side.kids.get(p) || []).filter(id => set.has(id));
+          const l = of(L),
+            r = of(R),
+            b = of(B);
+          const shared = new Set(b.filter(id => l.includes(id)));
+          const moved = base ? l.filter(id => shared.has(id)).join() !== b.filter(id => shared.has(id)).join() : localWins;
+          const out = moved ? [...l] : [...r],
+            second = moved ? r : l,
+            has = new Set(out);
+          second.forEach((id, i) => {
+            if (has.has(id)) return;
+            let at = -1;
+            for (let j = i - 1; j >= 0 && at < 0; j--) at = out.indexOf(second[j]);
+            if (at >= 0) out.splice(at + 1, 0, id);
+            else if (second.slice(i + 1).some(x => has.has(x))) out.unshift(id);
+            else out.push(id);
+            has.add(id);
+          });
+          for (const id of set)
+            if (!has.has(id)) out.push(id);
+          return out;
+        };
+        const build = p => orderOf(p).map(id => {
+          const n = make(id);
+          n.children = build(id);
+          return n;
+        });
+        return {
+          tree: settleDone(cleanList(build(''))),
+          lost
+        };
+      }
+
+      /* ----- The second copy on this device ----- */
+      const DB = (() => {
+        let p = null;
+        const open = () => p || (p = new Promise(res => {
+          try {
+            const r = indexedDB.open('index-safe', 1);
+            r.onupgradeneeded = () => {
+              r.result.createObjectStore('main');
+              r.result.createObjectStore('removed', {
+                keyPath: 'id'
+              });
+              r.result.createObjectStore('copies', {
+                keyPath: 'day'
+              });
+            };
+            r.onsuccess = () => {
+              r.result.onclose = () => {
+                p = null;
+              };
+              res(r.result);
+            };
+            r.onerror = () => res(null);
+          } catch (e) {
+            res(null);
+          }
+        }));
+        const run = async (store, mode, f) => {
+          const d = await open();
+          if (!d) return null;
+          return new Promise(res => {
+            try {
+              const t = d.transaction(store, mode),
+                q = f(t.objectStore(store));
+              t.oncomplete = () => res(q.result === undefined ? null : q.result);
+              t.onerror = t.onabort = () => res(null);
+            } catch (e) {
+              p = null; /* iPhone can close the database while the app sleeps: open it again next time */
+              res(null);
+            }
+          });
+        };
+        return {
+          get: (s, k) => run(s, 'readonly', o => o.get(k)),
+          all: s => run(s, 'readonly', o => o.getAll()),
+          put: (s, v, k) => run(s, 'readwrite', o => k === undefined ? o.put(v) : o.put(v, k)),
+          del: (s, k) => run(s, 'readwrite', o => o.delete(k))
+        };
+      })();
+      const SYNC_BASE = 'index-sync-base';
+      let savedRaw = ls.get(KEY); /* the text that this tab last read or wrote */
+      const firstTree = readTree(savedRaw);
+      if (!firstTree) {
+        /* no list, or a damaged one: this must never look like "the user deleted everything" */
+        if (savedRaw) ls.set('index-v1-damaged', savedRaw);
+        ls.set(SYNC_BASE, null);
+        savedRaw = null;
+      }
+      S.children = tidy(firstTree || []);
+      const startTree = cleanList(S.children);
+      let storeOk = true;
+
+      let mirrorOk = false; /* the second copy is read first, and only then written */
+      function mirror() {
+        if (!mirrorOk) return;
+        DB.put('main', {
+          children: cleanList(S.children),
+          at: Date.now(),
+          ahead: !storeOk,
+          /* localStorage is full: this copy is the newest */
+          cx: cxItems,
+          key: syncKey
+        }, 'now');
+      }
+
+      function keepRemoved(node, more) {
+        DB.put('removed', {
+          id: node.id,
+          at: Date.now(),
+          node,
+          ...more
+        });
+      }
+
+      /* Every task that leaves the list goes to Menu > Recover, whatever the cause */
+      function noteRemoved() {
+        const now = new Set();
+        (function walk(l) {
+          for (const n of l) {
+            now.add(n.id);
+            walk(n.children);
+          }
+        })(S.children);
+        const strip = n => ({
+          ...n,
+          children: n.children.filter(c => !now.has(c.id)).map(strip)
+        });
+        (function walk(l, up) {
+          for (const n of l) {
+            if (now.has(n.id)) {
+              walk(n.children, [...up, n]);
+              continue;
+            }
+            if (!isBlank(n)) keepRemoved(strip(n), {
+              parent: up.length ? up[up.length - 1].id : '',
+              path: up.map(a => a.text || 'Goal').join(' › ')
+            });
+            (function inner(list, path) {
+              /* a step that was moved out first is still in the list, and can have lost steps of its own */
+              for (const c of list) now.has(c.id) ? walk(c.children, [...path, c]) : inner(c.children, [...path, c]);
+            })(n.children, [...up, n]);
+          }
+        })(cleanList(readTree(savedRaw) || []), []);
+      }
+
+      /* Bring in a tree from another tab or from the cloud */
+      function takeIn(base, remote, localWins) {
+        if (editingNode) applyModal();
+        const local = cleanList(S.children),
+          a = document.activeElement,
+          protect = new Set([editingNode && editingNode.id, a && a._row ? a._row.dataset.id : null].filter(Boolean));
+        const m = mergeThree(base, local, remote, localWins, protect);
+        for (const x of m.lost) {
+          const id = 'v' + uid();
+          keepRemoved(clean({
+            id,
+            text: x.text,
+            desc: x.desc
+          }), {
+            why: 'Other version of "' + x.name + '"'
+          });
+        }
+        if (JSON.stringify(m.tree) === JSON.stringify(local)) return false;
+        /* undo steps keep only what you did: they must not remove what the other device added */
+        const rebase = raw => JSON.stringify(mergeThree(local, cleanList(JSON.parse(raw)), m.tree, true).tree);
+        undoStack.forEach(u => {
+          u.snapshot = rebase(u.snapshot);
+        });
+        if (nmSnapshot) nmSnapshot = rebase(nmSnapshot);
+        S.children = m.tree;
+        lastSig = outSig();
+        indexTree();
+        if (dragState) {
+          const n = byId.get(dragState.n.id);
+          dragState = n ? {
+            ...dragState,
+            n,
+            parent: parentOf.get(n.id)
+          } : null;
+        }
+        if (editingNode) refreshEditing();
+        render();
+        if (base && m.lost.length) toast('Two devices changed "' + m.lost[0].name + '". The other version is in Menu › Recover');
+        return true;
+      }
+
+      /* Another tab wrote the list after this tab read it: merge, or this tab would write over it */
+      function absorb() {
+        const raw = ls.get(KEY);
+        if (raw === savedRaw || raw === null) return false;
+        const theirs = readTree(raw);
+        if (!theirs) return false;
+        const base = readTree(savedRaw);
+        savedRaw = raw;
+        return takeIn(base && cleanList(base), tidy(theirs), true);
+      }
+
+      function save() {
+        absorb();
+        const raw = JSON.stringify(S);
+        if (raw === savedRaw) return;
+        noteRemoved();
+        try {
+          localStorage.setItem(KEY, raw);
+          savedRaw = raw;
+          storeOk = true;
+        } catch (e) {
+          storeOk = false;
+        }
+        mirror();
+      }
 
       function applyTheme(t) {
         const name = t === 'light' ? 'light' : 'dark';
@@ -6804,7 +7298,7 @@
       function undo() {
         const entry = undoStack.pop();
         if (!entry) return false;
-        S.children = JSON.parse(entry.snapshot);
+        S.children = cleanList(JSON.parse(entry.snapshot));
         olRows.forEach(row => {
           row._ed = false;
         });
@@ -8561,12 +9055,13 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         function closeNoteModal(keep) {
                           clearTimeout(nmTimer);
                           if (!keep && nmSnapshot && nmUndo) {
-                            S.children = JSON.parse(nmSnapshot);
+                            S.children = cleanList(JSON.parse(nmSnapshot));
                             undoStack.pop();
                           }
                           nmSnapshot = null;
                           if (editingNode && keep) {
                             applyModal();
+                            editingNode = byId.get(editingNode.id) || editingNode;
                             if (nmUndo) commitTokens(editingNode);
                             if (inAll() && !isTouch) olWant = {
                               id: editingNode.id
@@ -9509,11 +10004,14 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         function cxLoad() {
                           try {
                             const o = JSON.parse(ls.get(CX_KEY));
-                            return ((o && Array.isArray(o.items)) ? o.items : []).map(cxClean).filter(Boolean);
+                            cxDamaged = !!o && !Array.isArray(o.items);
+                            return (cxDamaged || !o ? [] : o.items).map(cxClean).filter(Boolean);
                           } catch (e) {
+                            cxDamaged = true; /* the cloud copy fills it again */
                             return [];
                           }
                         }
+                        let cxDamaged = false;
                         let cxItems = cxLoad();
                         const cxUndoStack = [];
                         let cxStoreOk = true;
@@ -9525,6 +10023,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                               items: cxItems
                             }));
                             cxStoreOk = true;
+                            cxDamaged = false;
                           } catch (e) {
                             cxStoreOk = false;
                           }
@@ -10713,7 +11212,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         const cxSig = list => JSON.stringify([...list].sort((a, b) => a.id < b.id ? -1 : 1));
 
                         function cxLoadBase() {
-                          if (ls.get(CX_KEY) === null) return [];
+                          if (ls.get(CX_KEY) === null || cxDamaged) return [];
                           try {
                             return JSON.parse(ls.get(CX_BASE)).map(cxClean).filter(Boolean);
                           } catch (e) {
@@ -11629,6 +12128,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         function render() {
                           indexTree();
                           pruneEmpty();
+                          settleDone(S.children); /* an open step also opens its parents, so it is never out of sight */
                           info = new WeakMap();
                           compute(S);
                           const all = inAll();
@@ -11757,12 +12257,12 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           fileIn.value = '';
                         };
 
-                        function download(json) {
+                        function download(json, day) {
                           const a = document.createElement('a');
                           a.href = URL.createObjectURL(new Blob([json], {
                             type: 'application/json'
                           }));
-                          a.download = 'index-backup-' + todayISO() + '.json';
+                          a.download = 'index-backup-' + (day || todayISO()) + '.json';
                           document.body.appendChild(a);
                           a.click();
                           a.remove();
@@ -11884,6 +12384,59 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           el.style.height = el.scrollHeight + 'px';
                         };
                         let qa = null;
+                        /* The text in the add box is saved as you type. If the phone closes the app, the idea is still added. */
+                        const DRAFT = 'index-draft';
+
+                        function draftNow() {
+                          if (!qa) return null;
+                          const text = (qa.pick ? qa.stash : qaInp.value).trim(),
+                            desc = qaDesc.value.trim();
+                          return text || desc ? {
+                            id: qa.did,
+                            text,
+                            desc,
+                            parent: qa.parent || '',
+                            date: qa.date,
+                            slot: qa.slot
+                          } : null;
+                        }
+
+                        function keepDraft() {
+                          if (!qa) return;
+                          const d = draftNow();
+                          ls.set(DRAFT, d && JSON.stringify(d));
+                        }
+
+                        function draftNode(d) {
+                          const n = clean({
+                            id: d.id,
+                            text: d.text || String(d.desc).split('\n')[0],
+                            desc: d.desc
+                          });
+                          commitTokens(n);
+                          if (!n.startDate && validISO(d.date)) n.startDate = d.date;
+                          if (!n.timeSlot && d.slot) n.timeSlot = d.slot;
+                          return n;
+                        }
+
+                        function restoreDraft() {
+                          let d = null;
+                          try {
+                            d = JSON.parse(ls.get(DRAFT));
+                          } catch (e) {}
+                          if (qa) return;
+                          if (d && d.id && (d.text || d.desc) && !byId.has(d.id)) {
+                            const n = draftNode(d),
+                              p = byId.get(d.parent) || S;
+                            pushUndo('add');
+                            p.children.push(n);
+                            if (p !== S) olOpen.add(p.id);
+                            render();
+                            save();
+                            toastUndo('Added your unfinished idea "' + n.text + '"');
+                          }
+                          ls.set(DRAFT, null);
+                        }
                         const qaRecent = () => {
                           try {
                             return (JSON.parse(ls.get(QA_RECENT)) || []).filter(id => byId.has(id));
@@ -11932,6 +12485,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           setMenuOpen(false);
                           const today = todayISO();
                           qa = {
+                            did: uid(),
                             pick: false,
                             moving: null,
                             parent: focusRootId && inAll() ? focusRootId : null,
@@ -11955,6 +12509,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           }
                           setMenuOpen(false);
                           qa = {
+                            did: uid(),
                             pick: true,
                             moving: n.id,
                             parent: null,
@@ -11984,6 +12539,14 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
 
                         function qaClose() {
                           qdClose();
+                          const d = draftNow();
+                          if (d) {
+                            keepRemoved(draftNode(d), {
+                              why: 'Not added'
+                            });
+                            toast('Not added. The text is in Menu › Recover');
+                          }
+                          ls.set(DRAFT, null);
                           qa = null;
                           qaEl.hidden = true;
                           qaInp.blur();
@@ -12100,6 +12663,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
 
                         function qaPaint() {
                           if (qa.parent && !byId.has(qa.parent)) qa.parent = null;
+                          keepDraft();
                           const slash = qaSlash(),
                             search = qa.pick || !!slash;
                           const moving = qa.moving && byId.get(qa.moving);
@@ -12274,18 +12838,20 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           } /* no title: use the first line */
                           const p = (qa.parent && byId.get(qa.parent)) || S;
                           const n = {
-                            id: uid(),
+                            id: qa.did,
                             text,
                             desc,
                             done: false,
                             children: []
                           };
+                          qa.did = uid();
                           commitTokens(n);
                           if (!n.startDate && qa.date) n.startDate = qa.date;
                           if (!n.timeSlot && qa.slot) n.timeSlot = qa.slot;
                           qdClose();
                           pushUndo('add');
                           olStruct = true;
+                          if (byId.has(n.id)) takeOut(parentOf.get(n.id), byId.get(n.id)); /* another tab already added this draft */
                           p.children.push(n);
                           if (p !== S) {
                             reopen(p);
@@ -12297,10 +12863,14 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           qa.panel = '';
                           qa.last = n.id;
                           qaRender();
+                          save(); /* on the device before the draft goes */
+                          afterSave();
+                          keepDraft();
                           return n;
                         }
 
                         function qaDone() {
+                          if (qa.pick && (!qa.moving || qa.last)) qaBack(); /* the search for a parent was open: the typed task still counts */
                           const n = qa.pick ? null : qaCommit();
                           qaClose();
                           if (n) toastUndo('Added "' + n.text + '"');
@@ -12346,6 +12916,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         /* The iPhone tick only closes the keyboard, so here it also saves the task */
                         qaDesc.addEventListener('input', () => {
                           lastType = Date.now();
+                          keepDraft();
                           qaGrow(qaDesc);
                           qaGo.disabled = !qaInp.value.trim() && !qaDesc.value.trim();
                         });
@@ -12567,26 +13138,86 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                               icon: ICON_WARN,
                               text: 'Could not reach the cloud',
                               tip: 'Could not reach the server. Click to try again'
+                            },
+                            full: {
+                              state: 'attn',
+                              icon: ICON_WARN,
+                              text: 'Storage is full',
+                              tip: 'This browser cannot store more. Use Menu, Back up'
                             }
                           };
                           let syncKey = ls.get(SY.keyStore) || '';
-                          let version = ls.get(SY.verStore) === null ? null : Number(ls.get(SY.verStore));
-                          let dirty = ls.get(SY.dirtyStore) === '1';
+                          let version = null;
                           let changedAt = Number(ls.get(SY.stampStore)) || 0;
                           let sstate = syncKey ? 'ok' : 'nokey';
-                          let syncing = false,
+                          let ready = false,
+                            dirty = false,
+                            syncing = false,
                             again = false,
-                            ft = null;
-                          let lastSig = JSON.stringify(S.children);
+                            againGet = false,
+                            ft = null,
+                            retryT = null;
+                          /* The tree as the cloud had it at the last sync. Comparing it with this device and the cloud
+                             shows which side added, changed or removed each task. */
+                          let baseTree = null,
+                            baseSig = '',
+                            baseInMemory = false;
+                          const SENT = 'index-sync-sent';
+                          /* Empty rows stay on this device until you type a name */
+                          const outgoing = () => (function drop(l) {
+                            return l.map(n => ({
+                              ...n,
+                              children: drop(n.children)
+                            })).filter(n => !isBlank(n));
+                          })(cleanList(S.children));
+                          const outSig = () => sigOf(outgoing());
+                          let lastSig = outSig();
 
-                          function setVersion(v) {
-                            version = v;
-                            ls.set(SY.verStore, v);
+                          function hashOf(s) {
+                            let a = 0xdeadbeef,
+                              b = 0x41c6ce57;
+                            for (let i = 0; i < s.length; i++) {
+                              const c = s.charCodeAt(i);
+                              a = Math.imul(a ^ c, 2654435761);
+                              b = Math.imul(b ^ c, 1597334677);
+                            }
+                            return s.length + '.' + (a >>> 0).toString(36) + (b >>> 0).toString(36);
                           }
 
-                          function setDirty(v) {
-                            dirty = v;
-                            ls.set(SY.dirtyStore, v ? '1' : '0');
+                          function loadBase() {
+                            const v = ls.get(SY.verStore);
+                            version = v === null ? null : Number(v);
+                            const raw = ls.get(SYNC_BASE);
+                            if (raw === null) {
+                              if (!baseInMemory) {
+                                baseTree = null;
+                                baseSig = '';
+                              }
+                              return;
+                            }
+                            if (raw === baseSig) return;
+                            try {
+                              baseTree = cleanList(JSON.parse(raw));
+                              baseSig = raw;
+                            } catch (e) {
+                              baseTree = null;
+                              baseSig = '';
+                            }
+                          }
+
+                          /* Call this only after save(). A base that is newer than the saved list would look like deleted tasks. */
+                          function setBase(list, v) {
+                            baseTree = list;
+                            baseSig = JSON.stringify(list);
+                            baseInMemory = !storeOk;
+                            if (storeOk) try {
+                              localStorage.setItem(SYNC_BASE, baseSig);
+                            } catch (e) {
+                              baseInMemory = true;
+                            }
+                            if (baseInMemory) ls.set(SYNC_BASE, null);
+                            version = v;
+                            ls.set(SY.verStore, v);
                           }
 
                           function stampChanged(t) {
@@ -12597,9 +13228,11 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           function userBusy() {
                             return !!(qa || !rowMenu.hidden || editingNode || olDrag || dragState) || Date.now() - lastType < 3000;
                           }
+                          /* Only a drag, or a key pressed just now, makes the merge wait for a moment */
+                          const inHand = () => !document.hidden && (!!(olDrag || dragState || tlDrag) || Date.now() - lastType < 1200);
 
                           function paintChip() {
-                            const key = sstate === 'ok' ? ((syncing || dirty || cxSyncing) ? 'saving' : cxFail ? 'error' : 'ok') : sstate;
+                            const key = !storeOk ? 'full' : sstate === 'ok' ? ((syncing || dirty || cxSyncing) ? 'saving' : cxFail ? 'error' : 'ok') : sstate;
                             const c = CHIP[key];
                             saveChip.hidden = false;
                             saveChip.dataset.state = c.state;
@@ -12624,157 +13257,356 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                             if (body !== undefined) {
                               opts.body = JSON.stringify(body);
                               opts.headers['Content-Type'] = 'application/json';
-                              if (document.hidden && opts.body.length < 60000) opts.keepalive = true;
+                              /* the browser limit for this is 64 KB, in bytes */
+                              if (document.hidden && new Blob([opts.body]).size < 60000) opts.keepalive = true;
                             }
-                            return fetch(url || SY.url, opts);
-                          }
-
-                          function adopt(list, markDirty) {
-                            S.children = list;
-                            lastSig = JSON.stringify(S.children);
-                            setDirty(markDirty);
-                            if (markDirty) stampChanged(Date.now());
-                            render();
-                          }
-
-                          function reconcile(srv) {
-                            const wasNew = version === null;
-                            const remote = cleanList(srv.data);
-                            const local = cleanList(S.children);
-                            setVersion(srv.version);
-                            if (JSON.stringify(remote) === JSON.stringify(local)) {
-                              setDirty(false);
-                              return;
-                            }
-                            if (!remote.length && local.length) {
-                              setDirty(true);
-                              return;
-                            }
-                            if (wasNew && local.length) {
-                              mergeTrees(remote, local);
-                              adopt(remote, true);
-                              toast('Combined goals from this device and the cloud');
-                              return;
-                            }
-                            if (dirty && changedAt > (srv.updatedAt || 0)) return;
-                            const hadUnsynced = dirty;
-                            if (local.length) pushUndo('sync');
-                            adopt(remote, false);
-                            if (hadUnsynced) toastUndo('Loaded newer changes from another device');
-                          }
-                          async function pull() {
-                            cxSync();
-                            if (!syncKey || syncing || userBusy()) return;
-                            let held = false;
-                            syncing = true;
-                            paintChip();
+                            /* a phone that sleeps can leave a request open for ever, and that would stop every later sync */
+                            const stop = new AbortController(),
+                              t = setTimeout(() => stop.abort(), SY.timeoutMs);
+                            opts.signal = stop.signal;
                             try {
-                              const res = await api('GET');
-                              if (!res.ok) sstate = failState(res);
-                              else {
-                                const srv = await res.json();
-                                sstate = 'ok';
-                                if (srv.version !== version) {
-                                  if (userBusy()) held = true;
-                                  else reconcile(srv);
-                                }
-                              }
-                            } catch (e) {
-                              sstate = failState();
+                              const res = await fetch(url || SY.url, opts);
+                              const text = await res.text();
+                              return {
+                                ok: res.ok,
+                                status: res.status,
+                                json: async () => JSON.parse(text)
+                              };
+                            } finally {
+                              clearTimeout(t);
                             }
-                            syncing = false;
-                            paintChip();
-                            if (sstate === 'ok' && dirty && !held) push();
                           }
-                          async function push() {
+
+                          const goodReply = srv => !!srv && srv.version !== undefined && (srv.data == null || Array.isArray(srv.data));
+
+                          function mergeCloud(srv) {
+                            save();
+                            loadBase();
+                            const got = cleanList(srv.data),
+                              remote = tidy(srv.data),
+                              had = S.children.length > 0;
+                            let base = baseTree;
+                            /* the cloud has exactly what this device sent, but the reply was lost */
+                            if (ls.get(SENT) === hashOf(JSON.stringify(got))) base = got;
+                            const at = Number(srv.updatedAt) || Date.parse(srv.updatedAt) || 0;
+                            const wiped = !remote.length && had && (!base || base.length > 3); /* an empty cloud never clears a device */
+                            if (!wiped) {
+                              const changed = takeIn(base, remote, changedAt >= at);
+                              if (changed && !base && had) toast('Combined the tasks of this device and the cloud');
+                            }
+                            save();
+                            setBase(wiped ? [] : remote, srv.version);
+                            ls.set(SENT, null);
+                          }
+
+                          function syncLater(ms) {
+                            clearTimeout(retryT);
+                            retryT = setTimeout(() => {
+                              if (!document.hidden) pull();
+                            }, ms);
+                          }
+
+                          function pull() {
+                            cxSync();
+                            return sync(true);
+                          }
+                          const push = () => sync(false);
+                          async function sync(get) {
                             clearTimeout(ft);
-                            if (!syncKey || !dirty) {
+                            if (!syncKey || !ready) {
                               paintChip();
                               return;
                             }
                             if (syncing) {
                               again = true;
-                              return;
-                            }
-                            if (version === null) {
-                              pull();
+                              againGet = againGet || get;
                               return;
                             }
                             syncing = true;
                             paintChip();
+                            const key = syncKey;
                             try {
-                              do {
-                                again = false;
-                                const sig = JSON.stringify(S.children);
-                                const res = await api('PUT', {
-                                  baseVersion: version,
-                                  data: S.children
-                                });
-                                if (res.status === 409) {
-                                  const srv = await res.json();
-                                  sstate = 'ok';
-                                  reconcile(srv);
-                                  if (dirty) again = true;
-                                } else if (!res.ok) {
-                                  sstate = failState(res);
+                              save();
+                              loadBase();
+                              let need = get || version === null || !baseTree;
+                              for (let i = 0;; i++) {
+                                if (i > 7) {
+                                  syncLater(4000);
                                   break;
-                                } else {
-                                  const r = await res.json();
-                                  sstate = 'ok';
-                                  setVersion(r.version);
-                                  if (JSON.stringify(S.children) === sig) setDirty(false);
-                                  else again = true;
                                 }
-                              } while (again);
+                                let srv = null;
+                                if (need) {
+                                  const res = await api('GET');
+                                  if (key !== syncKey) break;
+                                  if (!res.ok) {
+                                    sstate = failState(res);
+                                    break;
+                                  }
+                                  srv = await res.json();
+                                  if (!goodReply(srv)) throw new Error('sync reply');
+                                  need = false;
+                                } else {
+                                  save();
+                                  const data = outgoing(),
+                                    s = JSON.stringify(data);
+                                  if (s === baseSig) {
+                                    sstate = 'ok';
+                                    break;
+                                  }
+                                  ls.set(SENT, hashOf(s));
+                                  const res = await api('PUT', {
+                                    baseVersion: version,
+                                    data
+                                  });
+                                  if (key !== syncKey) break;
+                                  if (res.status === 409) {
+                                    srv = await res.json();
+                                    if (!goodReply(srv)) {
+                                      srv = null;
+                                      need = true;
+                                      continue;
+                                    }
+                                  } else if (!res.ok) {
+                                    sstate = failState(res);
+                                    break;
+                                  } else {
+                                    const r = await res.json();
+                                    setBase(data, r.version === undefined ? null : r.version);
+                                    need = version === null;
+                                    ls.set(SENT, null);
+                                    sstate = 'ok';
+                                    continue;
+                                  }
+                                }
+                                sstate = 'ok';
+                                if (inHand()) {
+                                  syncLater(1500);
+                                  break;
+                                }
+                                mergeCloud(srv);
+                              }
                             } catch (e) {
-                              sstate = failState();
+                              if (key === syncKey) sstate = failState();
                             }
                             syncing = false;
+                            dirty = outSig() !== baseSig;
                             paintChip();
+                            if (sstate === 'offline' || sstate === 'error') syncLater(10000);
+                            if (again) {
+                              const g = againGet;
+                              again = againGet = false;
+                              sync(g);
+                            }
                           }
 
                           function afterSave() {
-                            const sig = JSON.stringify(S.children);
-                            if (sig === lastSig) return;
-                            lastSig = sig;
-                            stampChanged(Date.now());
-                            setDirty(true);
+                            const sig = outSig();
+                            if (sig !== lastSig) {
+                              lastSig = sig;
+                              stampChanged(Date.now());
+                            }
+                            dirty = !!syncKey && sig !== baseSig;
                             paintChip();
+                            if (!dirty) return;
                             clearTimeout(ft);
                             ft = setTimeout(push, SY.delayMs);
                           }
                           addEventListener('storage', e => {
-                            if (e.key === SY.verStore) version = e.newValue === null ? null : Number(e.newValue);
-                            if (e.key === SY.dirtyStore) dirty = e.newValue === '1';
                             if (e.key === SY.stampStore) changedAt = Number(e.newValue) || 0;
-                            if (e.key !== KEY || !e.newValue) return;
-                            S.children = cleanList(JSON.parse(e.newValue).children);
-                            lastSig = JSON.stringify(S.children);
-                            undoStack.length = 0;
-                            render();
+                            if (e.key === SY.keyStore) {
+                              syncKey = e.newValue || '';
+                              sstate = syncKey ? 'ok' : 'nokey';
+                              baseInMemory = false;
+                            }
+                            if (e.key === SYNC_BASE || e.key === SY.keyStore) {
+                              loadBase();
+                              dirty = !!syncKey && outSig() !== baseSig;
+                              paintChip();
+                            }
+                            if (e.key === KEY) absorb();
                           });
 
                           function askKey() {
                             const k = prompt("Let's link this device! Paste your sync key and your tasks will follow you everywhere.", '');
                             if (k === null) return;
-                            if (k.trim() !== syncKey) ls.set(CX_BASE, null);
+                            if (k.trim() !== syncKey) {
+                              /* another cloud: forget what the old one had, so its tasks are added and not removed */
+                              ls.set(CX_BASE, null);
+                              ls.set(SYNC_BASE, null);
+                              ls.set(SY.verStore, null);
+                              ls.set(SENT, null);
+                              baseInMemory = false;
+                            }
                             syncKey = k.trim();
                             ls.set(SY.keyStore, syncKey || null);
+                            loadBase();
+                            mirror();
                             sstate = syncKey ? 'ok' : 'nokey';
                             paintChip();
                             if (syncKey) pull();
                           }
                           saveChip.onclick = () => {
-                            if (sstate === 'nokey' || sstate === 'auth') askKey();
-                            else if (sstate === 'offline' || sstate === 'error' || cxFail) pull();
+                            if (!storeOk) toast('This browser is out of space. Use Menu › Back up now');
+                            else if (sstate === 'nokey' || sstate === 'auth') askKey();
+                            else pull();
                           };
 
                           function flush() {
                             applyModal();
+                            keepDraft();
                             save();
                             afterSave();
                             if (dirty) push();
                             if (cxSig(cxItems) !== cxSig(cxLoadBase())) cxSync();
+                          }
+
+                          /* Show the merged task in the open side panel */
+                          function refreshEditing() {
+                            const n = byId.get(editingNode.id);
+                            if (!n) return;
+                            editingNode = n;
+                            if (noteModalTitle.value.trim() && noteModalTitle.value.trim() !== n.text) noteModalTitle.value = n.text;
+                            if (noteArea.value.trim() !== n.desc.trim()) {
+                              const on = document.activeElement === noteArea;
+                              noteArea.value = n.desc;
+                              if (on) mdFocusEnd();
+                            }
+                            startDateInput.value = n.startDate || '';
+                            nmRepeat = n.repeat || '';
+                            nmDone = !!n.repeatDone;
+                            recCount.value = String(n.every || 1);
+                            renderModalParentTrail(n);
+                            paintCheck();
+                            refreshModal();
+                          }
+                          /* ===== Daily copies and Recover ===== */
+                          async function keepCopy(tree) {
+                            const day = todayISO();
+                            if (!tree.length || await DB.get('copies', day)) return;
+                            await DB.put('copies', {
+                              day,
+                              children: tree,
+                              cx: cxItems
+                            });
+                            const all = (await DB.all('copies')) || [];
+                            for (const c of all.slice(0, -30)) DB.del('copies', c.day);
+                            const old = Date.now() - 180 * 86400000;
+                            for (const r of (await DB.all('removed')) || [])
+                              if (r.at < old) DB.del('removed', r.id);
+                          }
+                          const rcv = $('rcv');
+
+                          function closeRecover() {
+                            rcv.hidden = true;
+                          }
+
+                          function bringBack(r) {
+                            const have = l => l.filter(c => !byId.has(c.id)).map(c => ({
+                              ...c,
+                              children: have(c.children)
+                            }));
+                            const n = clean(r.node),
+                              up = (r.parent && byId.get(r.parent)) || S;
+                            if (!byId.has(n.id)) {
+                              n.children = have(n.children);
+                              pushUndo('bring back');
+                              up.children.push(n);
+                              render();
+                              save();
+                              if (!storeOk) return;
+                            }
+                            DB.del('removed', r.id);
+                            toast('"' + (n.text || 'Task') + '" is back' + (up === S ? ' at the top level' : ' under "' + up.text + '"'));
+                          }
+                          async function openRecover() {
+                            setMenuOpen(false);
+                            save();
+                            const gone = ((await DB.all('removed')) || []).filter(r => !byId.has(r.id)).sort((a, b) => b.at - a.at),
+                              copies = ((await DB.all('copies')) || []).reverse();
+                            const when = t => dateWords(toISO(new Date(t)));
+                            const line = (title, sub, label, f) => {
+                              const row = mk('div', 'rcv-r'),
+                                t = mk('div', 'rcv-t'),
+                                a = document.createElement('b'),
+                                s = document.createElement('small'),
+                                b = mkBtn('b', '');
+                              a.textContent = title;
+                              s.textContent = sub;
+                              b.textContent = label;
+                              b.setAttribute('aria-label', label + ': ' + title);
+                              b.onclick = () => f(row);
+                              t.append(a, s);
+                              row.append(t, b);
+                              return row;
+                            };
+                            const head = t => {
+                              const h = mk('div', 'rm-t');
+                              h.textContent = t;
+                              return h;
+                            };
+                            const out = [head(gone.length ? 'Removed tasks' : 'No removed tasks on this device')];
+                            for (const r of gone.slice(0, 200)) {
+                              const k = countAll(r.node);
+                              out.push(line(r.node.text || r.node.desc.split('\n')[0] || 'Task', [r.why || r.path || 'Top level', k ? k + (k === 1 ? ' step' : ' steps') : '', when(r.at)].filter(Boolean).join(' · '), 'Bring back', row => {
+                                bringBack(r);
+                                row.remove();
+                              }));
+                            }
+                            if (copies.length) {
+                              out.push(head('Daily copies. Download one, then use Import to add what is missing'));
+                              for (const c of copies) out.push(line(formatStartDate(c.day), countAll({
+                                children: c.children
+                              }) + ' tasks', 'Download', () => download(JSON.stringify({
+                                app: 'index',
+                                version: 1,
+                                savedAt: c.day,
+                                children: c.children
+                              }, null, 2), c.day)));
+                            }
+                            $('rcvList').replaceChildren(...out);
+                            rcv.hidden = false;
+                            $('rcvClose').focus({
+                              preventScroll: true
+                            });
+                          }
+                          $('recover').onclick = openRecover;
+                          $('rcvClose').onclick = closeRecover;
+                          rcv.onclick = e => {
+                            if (e.target === rcv) closeRecover();
+                          };
+                          addEventListener('keydown', e => {
+                            if (rcv.hidden) return;
+                            e.stopPropagation(); /* the list below does not get the key */
+                            if (e.key === 'Escape') {
+                              e.preventDefault();
+                              closeRecover();
+                            } else if (e.key === 'Tab') cxTrap(e, rcv);
+                          }, true);
+                          /* ===== First load: compare with the second copy, then sync ===== */
+                          async function wake() {
+                            const use = kept => {
+                              mirrorOk = true;
+                              if (!kept) return;
+                              if (!firstTree || kept.ahead) takeIn(startTree, tidy(kept.children), false);
+                              if (ls.get(CX_KEY) === null && Array.isArray(kept.cx) && kept.cx.length) {
+                                cxItems = kept.cx.map(cxClean).filter(Boolean);
+                                cxStore();
+                                cxRender();
+                              }
+                              if (!firstTree && !syncKey && kept.key) {
+                                syncKey = kept.key;
+                                ls.set(SY.keyStore, syncKey);
+                                sstate = 'ok';
+                              }
+                            };
+                            await Promise.race([DB.get('main', 'now').then(use), new Promise(r => setTimeout(r, 2500))]);
+                            await keepCopy(startTree.length ? startTree : cleanList(S.children));
+                            restoreDraft();
+                            ready = true;
+                            save();
+                            mirror();
+                            await pull();
+                            keepCopy(cleanList(S.children)); /* does nothing when today has a copy */
                           }
                           let shownDay = todayISO();
 
@@ -12786,6 +13618,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                               calWeek = mondayOf(today);
                             }
                             shownDay = today;
+                            keepCopy(cleanList(S.children));
                             render();
                             renderYear();
                           }
@@ -12800,12 +13633,25 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           addEventListener('pagehide', flush);
                           addEventListener('beforeunload', () => {
                             applyModal();
+                            keepDraft();
                             save();
                           });
                           addEventListener('online', () => pull());
                           addEventListener('pageshow', e => {
-                            if (e.persisted) pull();
+                            if (!e.persisted) return;
+                            absorb(); /* another tab can have changed the list while this page slept */
+                            pull();
                           });
+                          let focusedAt = 0;
+                          addEventListener('focus', () => {
+                            if (Date.now() - focusedAt < 5000) return;
+                            focusedAt = Date.now();
+                            pull();
+                          });
+                          /* a new press means that the last drag is over, also when the browser did not say so */
+                          addEventListener('pointerdown', () => {
+                            dragState = null;
+                          }, true);
                           setInterval(() => {
                             if (document.hidden) return;
                             refreshDay();
@@ -12831,8 +13677,59 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           if (linked && byId.has(linked[1])) {
                             setViewState('all');
                             focusOnTask(linked[1]);
-                            pull();
-                          } else pull();
+                          }
+                          wake();
+                          const APP_ICONS = {
+                            192: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEVEz11EzVxDzVxDyVtDyFpCyFpBxVlAwFdAwFZAv1dAvldAvlY/vlZAvVY/vVY0k0UpaTQiUCodPiMXKRsSFBISExIRExIREhEREREPCg4PCA0OCA0OBg0OBAwNBAwMAQqhHbUEAAAC40lEQVR42u3c23KrIACFYQ1V6o4bPGCQxpj3f8va1HhIvegQh8ye/a+LXsC08kVoe7OI2n88EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8KrbZIfZVAGta152fzUfnWtO8AGCN69u62iG16c72FBrQtJe60Cp5PiJTunLOhAUYZ7SMU3l8PrlMD4muOxMSYLpaxVJlcpdkKhfHsjfhAI2rVaLkjlFSlH7vwAdgW6Pedl2/lEeZVq4JBDC9jndev5R5okNtIevq+dWvks+7eiPTick3x5XfJop8XkAxvoBMinjOIRLjWrI03kh6nxXRYflt43j+pp0NdIj19zOHL7pY5j6eqmIj6j6rN8elfK89TkHks4OUHB9ZXS/9lO5aJcfbZyn0tesf0l21uG2xY1ItZy+9GQV/hz0UAtCcx3WqYZ1mGTcDnPkRNwPWs9dS3HakiguPvwXPAB4eOE18AX78b3NaAM7Nb34eAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgNsDT3MveF1BeWwNrysoy4k+dAXF1e9j2UqZq5ubwW5ZAnKPvWG3LAHNs91H3+ok9y+SRV5FxKluVa6awcX3+FDK2+oNj+vM0mI1XI7jw0SYGtZQZb03EbNUrKrB6dTw2yoOT5Ppavjw/dq++mU2TBVxOgTDQ/NVNXiu524Vh+f67bpPPE74HQGvJt/XL5Tdy6B/hhPVBqoiDsc4l/m+6888u6B+XUrTlWJfwVFFRW8CVtL7Mk1Uvt/Hn4rC2aCXAnSVFsljM9gv+dDeVWVvgwKGaw3aUmfiED8fMfRzTWdCX4zRtJ2ry2KHlLXtW/OCq0mMdT9awz65DHeT2NdcDmMbs0dOLdfzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4H8AfALeZ3/st+QZ0wAAAABJRU5ErkJggg==',
+                            512: 'data:image/png;base64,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'
+                          };
+                          /* ===== Installed app (PWA) =====
+                             sw.js, in the same folder as this page, opens the app without a connection. */
+                          (() => {
+                            const here = location.origin + location.pathname;
+                            const link = document.createElement('link');
+                            link.rel = 'manifest';
+                            link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
+                              name: 'index',
+                              short_name: 'index',
+                              id: here,
+                              start_url: here,
+                              scope: new URL('./', here).href,
+                              display: 'standalone',
+                              background_color: '#111111',
+                              theme_color: '#111111',
+                              icons: [192, 512].map(s => ({
+                                src: APP_ICONS[s],
+                                sizes: s + 'x' + s,
+                                type: 'image/png',
+                                purpose: 'any'
+                              })).concat({
+                                src: APP_ICONS[512],
+                                sizes: '512x512',
+                                type: 'image/png',
+                                purpose: 'maskable'
+                              })
+                            }));
+                            if (/^http/.test(location.protocol)) document.head.append(link);
+                            if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+                            /* ask the browser not to clear this storage when the device is short of space */
+                            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+                            let ask = null;
+                            addEventListener('beforeinstallprompt', e => {
+                              e.preventDefault();
+                              ask = e;
+                              $('install').hidden = false;
+                            });
+                            addEventListener('appinstalled', () => {
+                              $('install').hidden = true;
+                            });
+                            $('install').onclick = () => {
+                              setMenuOpen(false);
+                              if (ask) ask.prompt();
+                              ask = null;
+                              $('install').hidden = true;
+                            };
+                          })();
     </script>
     <script>
       /* ===== Motion ===== */
