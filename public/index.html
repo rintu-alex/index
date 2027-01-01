@@ -5954,6 +5954,627 @@
           transform: translateX(100%);
         }
       }
+
+      /* ===== Tags and Links ===== */
+      a.htag {
+        color: var(--slot-noon);
+        background: color-mix(in srgb, var(--slot-noon) 13%, transparent);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--slot-noon) 13%, transparent);
+        border-radius: 3px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      a.htag.name {
+        color: var(--slot-late);
+        background: color-mix(in srgb, var(--slot-late) 15%, transparent);
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--slot-late) 15%, transparent);
+      }
+
+      a.htag:hover {
+        text-decoration: underline;
+      }
+
+      a.htag:focus-visible {
+        outline: 2px solid var(--ring-fill);
+        outline-offset: 2px;
+      }
+
+      /* The outline name is a text field. This copy on top of it shows the tags while you do not type. */
+      .ol-tx {
+        grid-area: 1/1;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        pointer-events: none;
+      }
+
+      .ol-tx a {
+        pointer-events: auto;
+      }
+
+      .ol-tx:empty,
+      .ol-t:focus-within .ol-tx {
+        display: none;
+      }
+
+      .ol-t:has(.ol-tx:not(:empty)) textarea:not(:focus) {
+        color: transparent;
+      }
+
+      .ol-row.done .ol-tx {
+        color: var(--done-text);
+        text-decoration: line-through;
+      }
+
+      .ol-row.around .ol-t textarea,
+      .ol-row.around .ol-tx {
+        opacity: .6;
+      }
+
+      .qd {
+        z-index: 95;
+      }
+
+      .qd-item .lk-topic {
+        color: var(--slot-noon);
+      }
+
+      .qd-item .lk-name {
+        color: var(--slot-late);
+      }
+
+      .qd-item>span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .qd-item small {
+        white-space: nowrap;
+      }
+
+      .tag-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 0 6px 14px;
+      }
+
+      .tag-bar b {
+        font-size: calc(19px * var(--fs));
+        font-weight: 600;
+        color: var(--slot-noon);
+        overflow-wrap: anywhere;
+      }
+
+      .tag-bar b.name {
+        color: var(--slot-late);
+      }
+
+      .tag-bar span {
+        margin-right: auto;
+        font-size: calc(13.5px * var(--fs));
+        color: var(--sub);
+      }
+
+      .lk-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 38px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--active);
+        color: var(--ink);
+        font-size: calc(13px * var(--fs));
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .lk-btn:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .tag-bar[hidden],
+      #links[hidden],
+      #links [hidden] {
+        display: none !important;
+      }
+
+      #links {
+        --edge: #5a5a5a;
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+      }
+
+      html[data-theme="light"] #links {
+        --edge: #bdbdbd;
+      }
+
+      #lkStage {
+        position: relative;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      #lkSvg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      #lkSvg:active {
+        cursor: grabbing;
+      }
+
+      .lk-top {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        right: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: none;
+      }
+
+      .lk-top>* {
+        pointer-events: auto;
+      }
+
+      #lkFind {
+        width: 200px;
+        min-width: 0;
+        height: 40px;
+        padding: 0 16px;
+        border: 0;
+        outline: 0;
+        border-radius: 999px;
+        background: var(--sel);
+        font-size: calc(13.5px * var(--fs));
+      }
+
+      #lkFind:focus {
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 22%, transparent);
+      }
+
+      #lkFind::placeholder {
+        color: var(--sub);
+      }
+
+      .lk-seg,
+      .lk-zoom {
+        display: flex;
+        flex: none;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--sel);
+      }
+
+      .lk-zoom {
+        margin-left: auto;
+      }
+
+      .lk-seg button,
+      .lk-zoom button {
+        min-width: 36px;
+        min-height: 34px;
+        padding: 0 13px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--sub);
+        font-size: calc(13px * var(--fs));
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .lk-zoom button {
+        padding: 0;
+        font-size: 15px;
+      }
+
+      .lk-zoom button:hover,
+      .lk-seg button:hover {
+        color: var(--ink);
+      }
+
+      .lk-seg button.on {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .lk-key {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        font-size: calc(12.5px * var(--fs));
+        color: var(--sub);
+        pointer-events: none;
+      }
+
+      .lk-key span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .lk-key i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .lk-key .g {
+        width: 16px;
+        border: 1.5px solid var(--ink);
+        border-radius: 4px;
+      }
+
+      .lk-key .n {
+        background: var(--slot-late);
+      }
+
+      .lk-key .t {
+        background: var(--slot-noon);
+      }
+
+      .lk-key .s,
+      .lk-key .x {
+        width: 20px;
+        height: 0;
+        border-radius: 0;
+        border-top: 1.5px solid var(--sub);
+      }
+
+      .lk-key .x {
+        border-top-style: dashed;
+      }
+
+      #lkNone {
+        position: absolute;
+        inset: 70px 24px 24px;
+        display: grid;
+        place-content: center;
+        gap: 6px;
+        text-align: center;
+        color: var(--sub);
+        pointer-events: none;
+      }
+
+      #lkNone b {
+        color: var(--ink);
+        font-size: calc(18px * var(--fs));
+        font-weight: 600;
+      }
+
+      .lk-e {
+        stroke: var(--edge);
+        transition: opacity .2s;
+      }
+
+      .lk-e.x {
+        stroke: var(--dim);
+        stroke-dasharray: 4 5;
+      }
+
+      .lk-e.hi {
+        stroke: var(--ink);
+      }
+
+      .lk-e.new {
+        stroke: var(--ring-fill);
+        stroke-width: 2.5;
+        stroke-dasharray: 3 6;
+      }
+
+      .lk-e.off,
+      .lk-n.off {
+        opacity: .13;
+      }
+
+      .lk-n {
+        cursor: pointer;
+        outline: 0;
+        transition: opacity .2s;
+      }
+
+      .lk-n text {
+        font: 500 12.5px Inter, system-ui, sans-serif;
+        fill: var(--ink);
+        text-anchor: middle;
+        paint-order: stroke;
+        stroke: var(--bg);
+        stroke-width: 4px;
+        stroke-linejoin: round;
+      }
+
+      .lk-n.goal rect {
+        fill: var(--bg);
+        stroke: var(--ink);
+        stroke-width: 1.5;
+      }
+
+      .lk-n.goal text {
+        stroke: none;
+        font-weight: 600;
+      }
+
+      .lk-n.topic circle {
+        fill: var(--slot-noon);
+      }
+
+      .lk-n.name circle {
+        fill: var(--slot-late);
+      }
+
+      .lk-n text.c {
+        fill: var(--bg);
+        stroke: none;
+        font-weight: 600;
+        font-size: 11.5px;
+      }
+
+      .lk-n.task circle {
+        fill: var(--bg);
+        stroke: var(--sub);
+        stroke-width: 1.8;
+      }
+
+      .lk-n.task.due circle {
+        fill: var(--due-bg);
+        stroke: var(--due-bg);
+      }
+
+      .lk-n.task text {
+        font-size: 11px;
+        font-weight: 400;
+        fill: var(--sub);
+      }
+
+      .lk-n.sel circle,
+      .lk-n.sel rect,
+      .lk-n:focus-visible circle,
+      .lk-n:focus-visible rect {
+        stroke: var(--ring-fill);
+        stroke-width: 3;
+      }
+
+      #lkSide {
+        min-height: 0;
+        overflow-y: auto;
+        padding: 18px 18px 120px;
+        border-left: 1px solid var(--line);
+        background: var(--pane-bg);
+        scrollbar-width: thin;
+      }
+
+      #lkSide h2 {
+        font-size: calc(19px * var(--fs));
+        font-weight: 600;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+
+      #lkSide h3 {
+        margin: 22px 0 8px;
+        font-size: calc(13px * var(--fs));
+        font-weight: 600;
+        color: var(--sub);
+      }
+
+      .lk-meta {
+        margin: 3px 0 12px;
+        font-size: calc(13px * var(--fs));
+        color: var(--sub);
+      }
+
+      .lk-pat {
+        display: block;
+        width: 100%;
+        margin-bottom: 6px;
+        padding: 11px 12px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--hover);
+        font-size: calc(14.5px * var(--fs));
+        line-height: 1.45;
+        text-align: left;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+
+      .lk-pat:hover,
+      .lk-pat.on {
+        background: var(--active);
+      }
+
+      .lk-pat.on {
+        box-shadow: inset 0 0 0 1.5px var(--ring-fill);
+      }
+
+      .lk-pat.gap.on {
+        box-shadow: inset 0 0 0 1.5px var(--due-bg);
+      }
+
+      .lk-pat em {
+        font-style: normal;
+        font-weight: 500;
+        color: var(--slot-noon);
+      }
+
+      .lk-pat em.name {
+        color: var(--slot-late);
+      }
+
+      .lk-pat small {
+        display: block;
+        margin-top: 2px;
+        font-size: calc(13px * var(--fs));
+        color: var(--sub);
+      }
+
+      .lk-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .lk-chip {
+        min-height: 34px;
+        max-width: 100%;
+        padding: 4px 12px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--active);
+        color: var(--ink);
+        font-size: calc(13px * var(--fs));
+        font-weight: 500;
+        text-align: left;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+
+      .lk-chip.topic {
+        color: var(--slot-noon);
+      }
+
+      .lk-chip.name {
+        color: var(--slot-late);
+      }
+
+      .lk-chip:hover {
+        box-shadow: inset 0 0 0 1.5px var(--hair);
+      }
+
+      .lk-chip small {
+        margin-left: 5px;
+        color: var(--sub);
+      }
+
+      .lk-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 0 10px calc(var(--d, 0) * 16px + 2px);
+        border-bottom: 1px solid var(--line);
+        font-size: calc(14.5px * var(--fs));
+      }
+
+      .lk-row .dot {
+        width: 15px;
+        height: 15px;
+      }
+
+      .lk-row .lk-main {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+      }
+
+      .lk-path {
+        font-size: calc(12px * var(--fs));
+        color: var(--sub);
+      }
+
+      .lk-row .start-pill {
+        margin-top: 3px;
+      }
+
+      .lk-row .ol-zoom {
+        width: 32px;
+        height: 32px;
+        margin: -4px 0;
+      }
+
+      .lk-row .ol-zoom .ic {
+        width: 17px;
+        height: 17px;
+      }
+
+      @media (min-width: 641px) and (max-width: 860px) {
+        #links {
+          grid-template-columns: minmax(0, 1fr) 280px;
+        }
+
+        .tab {
+          padding: 0 11px;
+        }
+
+        .lk-key {
+          display: none;
+        }
+
+        #lkFind {
+          width: 120px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        #links {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: 52% minmax(0, 1fr);
+        }
+
+        #lkSide {
+          padding: 16px 14px 100px;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          border-radius: 16px 16px 0 0;
+        }
+
+        .lk-key,
+        .lk-zoom .z {
+          display: none;
+        }
+
+        .lk-top {
+          top: 10px;
+          left: 10px;
+          right: 10px;
+          gap: 6px;
+        }
+
+        #lkFind {
+          flex: 1;
+          width: auto;
+          height: 44px;
+          font-size: 16px;
+        }
+
+        .lk-seg button,
+        .lk-zoom button {
+          min-height: 38px;
+        }
+
+        .lk-btn {
+          min-height: 42px;
+        }
+
+        .lk-chip {
+          min-height: 40px;
+        }
+
+        .lk-row .ol-zoom {
+          width: 44px;
+          height: 44px;
+          margin: -10px 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -6053,6 +6674,15 @@
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
           <span>Calendar</span>
+        </button>
+        <button class="tab" id="tabLinks" type="button" title="Links: how your goals, tasks and #tags connect">
+          <svg viewBox="0 0 24 24">
+            <circle cx="5" cy="6" r="2.5"></circle>
+            <circle cx="19" cy="8" r="2.5"></circle>
+            <circle cx="11" cy="18.5" r="2.5"></circle>
+            <path d="M7.5 6.4l9 1.2M6 8.3l4 7.9M17.6 10l-5 6.5"></path>
+          </svg>
+          <span>Links</span>
         </button>
       </nav>
       <div class="tools">
@@ -6159,6 +6789,7 @@
           
           <div class="focus-desc" id="focusDesc" hidden></div>
         </div>
+        <div class="tag-bar" id="tagBar" hidden></div>
         <div class="ol-top">
           <button id="olExpand" type="button">
             <svg class="ic">
@@ -6181,6 +6812,47 @@
         <div id="olList"></div>
         <button class="ol-add" id="olAdd" type="button">+ Add</button>
       </div>
+    </div>
+    <!-- Links: goals, tasks and tags as a network -->
+    <div id="links" hidden>
+      <div id="lkStage">
+        <svg id="lkSvg" role="group" aria-label="Network of goals, tasks and tags">
+          <g id="lkCam">
+            <g id="lkE"></g>
+            <g id="lkN"></g>
+          </g>
+        </svg>
+        <div id="lkNone" hidden>
+          <b>No tags yet</b>
+          <span>Type # in the name or the notes of a task, such as #Anu or #pricing.</span>
+        </div>
+        <div class="lk-top">
+          <input id="lkFind" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Find a tag" aria-label="Find a tag or a goal">
+          <div class="lk-seg" id="lkLevel" role="group" aria-label="Detail to show">
+            <button type="button" data-l="tags">Tags</button>
+            <button type="button" data-l="tasks">Tasks</button>
+          </div>
+          <div class="lk-zoom">
+            <button class="z" id="lkOut" type="button" title="Zoom out" aria-label="Zoom out">
+              <svg class="ic"><use href="#i-minus" /></svg>
+            </button>
+            <button class="z" id="lkIn" type="button" title="Zoom in" aria-label="Zoom in">
+              <svg class="ic"><use href="#i-plus" /></svg>
+            </button>
+            <button id="lkFit" type="button" title="Fit to screen" aria-label="Fit to screen">
+              <svg class="ic"><use href="#i-expand" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="lk-key">
+          <span><i class="g"></i>Goal</span>
+          <span><i class="n"></i>Name</span>
+          <span><i class="t"></i>Topic</span>
+          <span><i class="s"></i>Hierarchy</span>
+          <span><i class="x"></i>Cross-connection</span>
+        </div>
+      </div>
+      <aside id="lkSide" aria-label="Patterns and details"></aside>
     </div>
     <div id="olBar" hidden></div>
     <!-- Timeline: a task outline against its dates -->
@@ -7270,10 +7942,115 @@
         return true;
       }
 
+      /* ===== Tags =====
+         A tag is a # and a word, anywhere in the name or the notes of a task. Nothing extra is stored.
+         A capital letter with small letters after it makes a name (#Anu). All others are topics (#pricing). */
+      const TAG_RE = /(^|[\s(,\u200b])#(?=[\p{N}_-]*\p{L})([\p{L}\p{N}_-]+)/gu;
+      const looksName = s => /^\p{Lu}.*\p{Ll}/u.test(s);
+      let tagCache = null; /* made again after each render */
+
+      function tagsOf(n) {
+        const out = new Map();
+        for (const m of ((n.text || '') + '\n' + (n.desc || '')).matchAll(TAG_RE)) {
+          const k = m[2].toLowerCase();
+          if (!out.has(k)) out.set(k, m[2]);
+        }
+        return out;
+      }
+
+      function allTags() {
+        if (tagCache) return tagCache;
+        const out = new Map();
+        (function walk(list) {
+          for (const n of list) {
+            for (const [k, label] of tagsOf(n)) {
+              let t = out.get(k);
+              if (!t) out.set(k, t = {
+                k,
+                label,
+                name: false,
+                open: 0,
+                total: 0,
+                votes: 0,
+                other: ''
+              });
+              t.votes += looksName(label) ? 1 : -1;
+              if (looksName(label) !== looksName(t.label)) t.other = label;
+              t.total++;
+              if (!n.done) t.open++;
+            }
+            walk(n.children);
+          }
+        })(S.children);
+        for (const t of out.values()) {
+          t.name = t.votes === 0 ? true : t.votes > 0;
+          if (t.other && looksName(t.label) !== t.name) t.label = t.other;
+        }
+        return tagCache = out;
+      }
+      const countText = k => k + (k === 1 ? ' task' : ' tasks');
+
+      /* Text with its tags as links */
+      function tagText(text) {
+        const f = document.createDocumentFragment();
+        let last = 0;
+        for (const m of String(text || '').matchAll(TAG_RE)) {
+          const at = m.index + m[1].length,
+            k = m[2].toLowerCase(),
+            t = allTags().get(k),
+            a = mk('a', 'htag' + ((t ? t.name : looksName(m[2])) ? ' name' : ''));
+          a.textContent = '#' + m[2];
+          a.tabIndex = 0;
+          a.draggable = false;
+          a.setAttribute('role', 'button');
+          a.title = 'Show all tasks with #' + m[2];
+          const go = e => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (linksMode) openLinks(k);
+            else filterTag(t ? t.label : m[2]);
+          };
+          a.addEventListener('mousedown', e => e.stopPropagation());
+          a.addEventListener('click', go);
+          a.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') go(e);
+          });
+          f.append(text.slice(last, at), a);
+          last = at + m[2].length + 1;
+        }
+        f.append(String(text || '').slice(last));
+        return f;
+      }
+      const hasTag = text => !!String(text || '').match(TAG_RE);
+
+      /* The tag that the search asks for, when it is one complete tag */
+      const queryTag = () => query[0] === '#' ? allTags().get(query.slice(1)) : undefined;
+
+      function selfMatches(n) {
+        const t = queryTag();
+        if (t) return tagsOf(n).has(t.k);
+        return ((n.text || '') + ' ' + (n.desc || '') + ' ' + (n.startDate || '') + ' ' + (n.timeSlot || '')).toLowerCase().includes(query);
+      }
+
+      function paintTagBar() {
+        const bar = $('tagBar'),
+          t = queryTag();
+        bar.hidden = !t;
+        if (!t) return;
+        const b = document.createElement('b'),
+          s = document.createElement('span'),
+          see = mkBtn('lk-btn', 'See in Links'),
+          clr = mkBtn('lk-btn', 'Clear');
+        b.className = t.name ? 'name' : '';
+        b.textContent = '#' + t.label;
+        s.textContent = countText(t.open);
+        see.onclick = () => openLinks(t.k);
+        clr.onclick = () => endSearch();
+        bar.replaceChildren(b, s, see, clr);
+      }
+
       function matchesQuery(n) {
-        if (!query) return true;
-        const hay = ((n.text || '') + ' ' + (n.desc || '') + ' ' + (n.startDate || '') + ' ' + (n.timeSlot || '')).toLowerCase();
-        return hay.includes(query) || n.children.some(matchesQuery);
+        return !query || selfMatches(n) || n.children.some(matchesQuery);
       }
 
       function clearDone(items) {
@@ -7310,21 +8087,26 @@
       const FKEY = 'index-focus';
       let focusMode = true;
       let calMode = false;
+      let linksMode = false;
+      let searchFrom = null; /* the place to go back to when a search ends */
       let calWeek = mondayOf(todayISO());
       let calDay = todayISO();
       let calNoDate = false;
       let calData = null;
       const focusBtn = $('focusBtn'),
         tabAll = $('tabAll'),
-        tabCal = $('tabCal');
+        tabCal = $('tabCal'),
+        tabLinks = $('tabLinks'),
+        linksHost = $('links');
       const calWide = () => window.innerWidth >= CAL_WIDE;
-      const inAll = () => !focusMode && !calMode;
+      const inAll = () => !focusMode && !calMode && !linksMode;
 
       function syncViewUI() {
         [
           [tabAll, inAll()],
           [focusBtn, focusMode],
-          [tabCal, calMode]
+          [tabCal, calMode],
+          [tabLinks, linksMode]
         ].forEach(([el, v]) => {
           el.classList.toggle('on', v);
           if (v) el.setAttribute('aria-current', 'page');
@@ -7333,21 +8115,29 @@
         document.body.classList.toggle('focus-on', focusMode);
       }
 
+      const viewName = () => linksMode ? 'links' : focusMode ? 'today' : calMode ? 'calendar' : 'all';
+
       function setViewState(v) {
         focusMode = v === 'today';
         calMode = v === 'calendar';
+        linksMode = v === 'links';
         ls.set(FKEY, focusMode ? '1' : '0');
         syncViewUI();
       }
 
       function setView(v) {
         setMenuOpen(false);
+        resetSearch(); /* a search belongs to All */
+        searchFrom = null;
+        if (document.activeElement === qInp) qInp.blur();
         setViewState(v);
         render();
       }
       tabAll.onclick = () => {
         if (inAll()) {
           focusRootId = null;
+          resetSearch();
+          searchFrom = null;
           olHost.scrollTo({
             top: 0,
             behavior: RM ? 'auto' : 'smooth'
@@ -7364,6 +8154,16 @@
         }
         setView('calendar');
       };
+
+      tabLinks.onclick = () => {
+        LK.reset();
+        setView('links');
+      };
+
+      function openLinks(k) {
+        if (!linksMode) setView('links');
+        LK.pick('#' + k);
+      }
 
       function updateFocusBadge() {
         const el = $('focusBadge');
@@ -7415,9 +8215,12 @@
 
       function focusOnTask(id) {
         if (id && !byId.has(id)) return;
+        const came = searchFrom && searchFrom.v !== 'all' ? searchFrom.v : null;
         if (id) resetSearch(); /* you found it: show the full list again */
+        searchFrom = null;
         if (!id) focusFrom = null;
-        else if (!inAll()) focusFrom = focusMode ? 'today' : 'calendar';
+        else if (!inAll()) focusFrom = viewName();
+        else if (came) focusFrom = came;
         else if (!focusRootId) focusFrom = null;
         focusRootId = id || null;
         setViewState('all');
@@ -7656,7 +8459,8 @@
         ta.rows = 1;
         ta.spellcheck = false;
         ta.setAttribute('aria-label', 'Task');
-        wrap.append(ta);
+        const tx = mk('div', 'ol-tx'); /* the same text, with its tags as links */
+        wrap.append(ta, tx);
         main.append(wrap, meta);
         const zoom = mkBtn('ol-zoom', ICON.edit, 'Open details');
         zoom.onclick = () => openDetails(row._n);
@@ -7667,6 +8471,7 @@
           _dot: dot,
           _wrap: wrap,
           _ta: ta,
+          _tx: tx,
           _meta: meta,
           _prog: prog,
           _ed: false
@@ -7703,6 +8508,7 @@
           if (ta.value.includes('\n')) ta.value = ta.value.replace(/\s*\n\s*/g, ' ');
           row._n.text = ta.value;
           wrap.dataset.v = ta.value;
+          paintTags(row, ta.value);
           schedule();
         };
         ta.addEventListener('input', () => {
@@ -7817,6 +8623,10 @@
         return row;
       }
 
+      function paintTags(row, text) {
+        row._tx.replaceChildren(...(hasTag(text) ? [tagText(text)] : []));
+      }
+
       function paintOutlineRow(row, e) {
         const n = e.n,
           r = info.get(n) || compute(n);
@@ -7832,6 +8642,8 @@
         row._dot.setAttribute('aria-pressed', String(r.done));
         if (row._ta.value !== n.text) row._ta.value = n.text;
         row._wrap.dataset.v = n.text;
+        paintTags(row, n.text);
+        row.classList.toggle('around', !!query && !selfMatches(n)); /* shown only because of a step below it */
         const due = isStartDueOrOverdue(n.startDate),
           isToday = n.startDate === todayISO(),
           rep = repeatLabel(n),
@@ -7881,7 +8693,7 @@
           const back = document.createElement('button');
           back.type = 'button';
           back.className = 'back';
-          back.textContent = '‹ ' + (focusFrom === 'today' ? 'Now' : 'Calendar');
+          back.textContent = '‹ ' + (focusFrom === 'today' ? 'Now' : focusFrom === 'links' ? 'Links' : 'Calendar');
           back.onclick = leaveFocus;
           focusCrumb.append(back);
         }
@@ -7921,7 +8733,7 @@
         
         
         
-        focusHeadTitle.textContent = root.text || 'Task';
+        focusHeadTitle.replaceChildren(tagText(root.text || 'Task'));
         const focusDate = $('focusDate');
 focusDate.hidden = !root.startDate;
 focusDate.textContent = root.startDate === todayISO() ? 'Today' : formatStartDate(root.startDate);
@@ -7963,6 +8775,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
       }
 
       function drawOutline() {
+        paintTagBar();
         paintFocusHeader();
         const root = focusRootId ? byId.get(focusRootId) : S;
         const act = document.activeElement,
@@ -9167,8 +9980,48 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           if (!qInp.value.trim()) findBox.classList.remove('open');
                         }
 
+                        /* A search always looks in All. It keeps the place where you were. */
+                        function searchAll() {
+                          const from = query && searchFrom ? searchFrom : viewName() !== 'all' || focusRootId ? {
+                            v: viewName(),
+                            root: focusRootId,
+                            back: focusFrom
+                          } : null;
+                          if (!inAll() || focusRootId) {
+                            focusRootId = focusFrom = null;
+                            setView('all');
+                          }
+                          searchFrom = from;
+                        }
+
+                        /* Clear the search and go back to where you were */
+                        function endSearch() {
+                          const from = searchFrom;
+                          searchFrom = null;
+                          resetSearch();
+                          qdClose();
+                          qInp.blur();
+                          if (!from) render();
+                          else {
+                            focusRootId = from.root && byId.has(from.root) ? from.root : null;
+                            focusFrom = from.back;
+                            setView(from.v);
+                          }
+                        }
+
+                        function filterTag(label) {
+                          searchAll();
+                          qInp.value = '#' + label;
+                          query = qInp.value.toLowerCase();
+                          qClear.hidden = false;
+                          findBtn.classList.add('on');
+                          olHost.scrollTop = 0;
+                          render();
+                        }
+
                         function focusSearch() {
                           setMenuOpen(false);
+                          if (!query) searchAll();
                           if (isMobile()) findBox.classList.add('open');
                           qInp.focus();
                           qInp.select();
@@ -9185,38 +10038,27 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           return had;
                         }
 
-                        function clearSearch() {
-                          const open = findBox.classList.contains('open');
-                          resetSearch();
-                          findBox.classList.toggle('open', open);
-                          render();
-                        }
                         findBtn.onclick = () => {
                           if (isMobile() && findBox.classList.contains('open') && !qInp.value.trim()) {
-                            closeMobileSearch();
-                            qInp.blur();
+                            endSearch();
                             return;
                           }
                           focusSearch();
                         };
-                        qClear.onclick = () => {
-                          clearSearch();
-                          if (isMobile()) closeMobileSearch();
-                          else qInp.focus();
-                        };
+                        qClear.onclick = () => endSearch();
                         qInp.oninput = () => {
                           query = qInp.value.trim().toLowerCase();
                           qClear.hidden = !qInp.value;
                           findBtn.classList.toggle('on', !!query);
                           render();
+                          if (!tagUpdate(qInp)) qdClose();
                         };
                         qInp.onkeydown = e => {
                           e.stopPropagation();
+                          if (!e.isComposing && qd && qd.inp === qInp && qdKey(e)) return;
                           if (e.key === 'Escape') {
                             e.preventDefault();
-                            clearSearch();
-                            closeMobileSearch();
-                            qInp.blur();
+                            endSearch();
                           } else if (e.key === 'Enter' && isMobile()) {
                             e.preventDefault();
                             qInp.blur();
@@ -9295,7 +10137,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                               re.lastIndex = m.index + 1;
                               continue;
                             }
-                            f.append(text.slice(last, m.index));
+                            f.append(edit ? text.slice(last, m.index) : tagText(text.slice(last, m.index)));
                             last = m.index + m[0].length;
                             let el;
                             if (code) {
@@ -9320,7 +10162,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                             }
                             f.append(el);
                           }
-                          f.append(text.slice(last));
+                          f.append(edit ? text.slice(last) : tagText(text.slice(last)));
                           return f;
                         }
                         const MD_LI = /^(\s*)(?:([-*+•])|(\d{1,3})[.)])(?:\s+(.*))?$/;
@@ -11617,7 +12459,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           li._dot.setAttribute('aria-pressed', String(r.done));
                           li._dot.setAttribute('aria-label', 'Mark “' + (n.text || 'goal') + (r.done ? '” incomplete' : '” complete'));
                           li._dot.title = r.done ? 'Mark incomplete' : (rep ? 'Done for now: moves to the next date' : 'Mark complete');
-                          if (li._t.textContent !== n.text) li._t.textContent = n.text;
+                          if (li._t.textContent !== n.text) li._t.replaceChildren(tagText(n.text));
                           if (li._d.dataset.raw !== dd) {
                             li._d.dataset.raw = dd;
                             li._d.replaceChildren(renderDescHTML(dd));
@@ -11773,6 +12615,17 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         function qdPick(item) {
                           if (!qd || !item) return;
                           const inp = qd.inp;
+                          if (item.k === 'tag') {
+                            tagInsert(inp, item.word);
+                            return;
+                          }
+                          if (item.k === 'do') {
+                            qdClose();
+                            inp.value = '';
+                            inp.blur();
+                            item.run();
+                            return;
+                          }
                           if (item.k === 'date') {
                             const di = qd.dateInp;
                             if (typeof di.showPicker === 'function') {
@@ -11822,7 +12675,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
 
                         function qdPlace() {
                           if (!qd) return;
-                          const r = qd.inp.getBoundingClientRect(),
+                          const r = qd.rect || qd.inp.getBoundingClientRect(),
                             el = qd.el;
                           const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
                           const h = el.offsetHeight,
@@ -11832,7 +12685,124 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           el.style.top = ((below + h > vh - 8 && r.top - h - 4 > 8) ? r.top - h - 4 : below) + 'px';
                         }
 
+                        /* ----- #tags while you type ----- */
+                        function qdShow(inp, items, rect) {
+                          if (!qd || qd.inp !== inp) {
+                            qdClose();
+                            const el = mk('div', 'qd');
+                            el.setAttribute('role', 'listbox');
+                            document.body.append(el);
+                            qd = {
+                              inp,
+                              el,
+                              picking: false,
+                              dateInp: null
+                            };
+                          }
+                          Object.assign(qd, {
+                            items,
+                            rect,
+                            idx: 0
+                          });
+                          qd.el.replaceChildren(...items.map((it, i) => {
+                            const b = mkBtn('qd-item', ''),
+                              lab = mk('span', it.cls || ''),
+                              sm = document.createElement('small');
+                            b.setAttribute('role', 'option');
+                            lab.textContent = it.label;
+                            sm.textContent = it.hint;
+                            b.append(lab, sm);
+                            ['pointerdown', 'mousedown'].forEach(ev => b.addEventListener(ev, e => e.preventDefault()));
+                            b.onclick = () => qdPick(it);
+                            b.onmouseenter = () => {
+                              if (qd) {
+                                qd.idx = i;
+                                qdPaint();
+                              }
+                            };
+                            return b;
+                          }));
+                          qdPaint();
+                          qdPlace();
+                        }
+                        const TAG_TYPING = /(?:^|[\s(,\u200b])#([\p{L}\p{N}_-]*)$/u;
+
+                        /* The unfinished tag before the cursor, in a field or in the notes */
+                        function tagToken(inp) {
+                          if (inp.isContentEditable) {
+                            const s = getSelection(),
+                              t = s.anchorNode;
+                            if (!s.rangeCount || !s.isCollapsed || !t || t.nodeType !== 3 || !inp.contains(t)) return null;
+                            const m = t.data.slice(0, s.anchorOffset).match(TAG_TYPING);
+                            if (!m) return null;
+                            const r = document.createRange();
+                            r.setStart(t, s.anchorOffset - m[1].length - 1);
+                            r.setEnd(t, s.anchorOffset);
+                            return {
+                              word: m[1],
+                              range: r
+                            };
+                          }
+                          const end = inp.selectionStart == null ? inp.value.length : inp.selectionStart,
+                            m = inp.value.slice(0, end).match(TAG_TYPING);
+                          return m && {
+                            word: m[1],
+                            start: end - m[1].length - 1,
+                            end
+                          };
+                        }
+
+                        function tagInsert(inp, label) {
+                          const t = tagToken(inp),
+                            tail = inp === qInp ? '' : ' ';
+                          qdClose();
+                          if (!t) return;
+                          if (t.range) {
+                            const s = getSelection();
+                            s.removeAllRanges();
+                            s.addRange(t.range);
+                            mdDo('insertText', '#' + label + ' ');
+                            return;
+                          }
+                          const word = '#' + label + tail;
+                          inp.value = inp.value.slice(0, t.start) + word + (tail ? inp.value.slice(t.end).replace(/^\s+/, '') : inp.value.slice(t.end));
+                          inp.focus();
+                          inp.setSelectionRange(t.start + word.length, t.start + word.length);
+                          inp.dispatchEvent(new Event('input', {
+                            bubbles: true
+                          }));
+                        }
+
+                        /* Returns true when the cursor is in a tag */
+                        function tagUpdate(inp) {
+                          const t = tagToken(inp);
+                          if (!t) return false;
+                          tagCache = null;
+                          const w = t.word.toLowerCase(),
+                            all = allTags(),
+                            typed = all.get(w),
+                            cur = inp._row ? inp._row._n : editingNode,
+                            own = typed && typed.total < 2 && cur && tagsOf(cur).has(w); /* only the word that you type now */
+                          let hits = [...all.values()].filter(x => x.k.includes(w));
+                          /* the word in the field counts as a tag already: do not offer it to itself */
+                          if (own) hits = hits.filter(x => x !== typed);
+                          hits.sort((a, b) => (b.k === w) - (a.k === w) || b.k.startsWith(w) - a.k.startsWith(w) || b.open - a.open || a.k.localeCompare(b.k));
+                          if (!hits.length || (hits.length === 1 && hits[0].k === w)) {
+                            qdClose();
+                            return true;
+                          }
+                          qdShow(inp, hits.slice(0, 6).map(x => ({
+                            k: 'tag',
+                            word: x.label,
+                            label: '#' + x.label,
+                            cls: x.name ? 'lk-name' : 'lk-topic',
+                            hint: x.open ? countText(x.open) : 'Completed'
+                          })), t.range && t.range.getBoundingClientRect());
+                          return true;
+                        }
+
                         function qdUpdate(inp) {
+                          if (tagUpdate(inp)) return;
                           const t = qdToken(inp),
                             f = t ? t.filter : null;
                           const show = t && (f === '' || 'today'.startsWith(f) || 'tomorrow'.startsWith(f)) && !(f && parseQuickDate(f));
@@ -11937,6 +12907,18 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         document.addEventListener('scroll', () => {
                           if (qd && !qd.picking) qdClose();
                         }, true);
+                        /* the same tag list in the notes, the task name and the quick-add notes */
+                        [noteArea, noteModalTitle, $('qaDesc')].forEach(el => {
+                          el.addEventListener('input', () => {
+                            if (!tagUpdate(el)) qdClose();
+                          });
+                        });
+                        [noteArea, noteModalTitle, $('qaDesc'), qInp].forEach(el => el.addEventListener('blur', () => setTimeout(() => {
+                          if (qd && qd.inp === el && document.activeElement !== el) qdClose();
+                        }, 0)));
+                        [noteModal, $('qa')].forEach(box => box.addEventListener('keydown', e => {
+                          if (!e.isComposing && qd && qd.inp === e.target && e.target !== $('qaInp') && !e.shiftKey && !e.metaKey && !e.ctrlKey && qdKey(e)) e.stopPropagation();
+                        }, true));
                         /* ===== Lists in Today and Calendar ===== */
                         function makeInput(c) {
                           const inp = document.createElement('input');
@@ -12126,6 +13108,7 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                         }
                         /* ===== Render ===== */
                         function render() {
+                          tagCache = null;
                           indexTree();
                           pruneEmpty();
                           settleDone(S.children); /* an open step also opens its parents, so it is never out of sight */
@@ -12133,8 +13116,13 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           compute(S);
                           const all = inAll();
                           olHost.hidden = !all;
-                          cols.hidden = all;
+                          cols.hidden = all || linksMode;
+                          linksHost.hidden = !linksMode;
                           if (all) drawOutline();
+                          else if (linksMode) {
+                            showBar(false);
+                            LK.draw();
+                          }
                           else {
                             showBar(false);
                             drawColumns();
@@ -13058,14 +14046,25 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                               return;
                             }
                             if (e.key === 'Escape') {
+                              if (linksMode) {
+                                LK.back();
+                                return;
+                              }
                               if (query) {
-                                clearSearch();
+                                endSearch();
                                 return;
                               }
                               if (focusRootId) {
                                 leaveFocus();
                                 return;
                               }
+                            }
+                            if (linksMode) {
+                              if (e.key === 'n') {
+                                e.preventDefault();
+                                openQuickAdd();
+                              }
+                              return;
                             }
                             if (calMode) {
                               if (e.key === 'ArrowLeft') {
@@ -13732,6 +14731,742 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
                           })();
     </script>
     <script>
+      /* ===== Links: goals, tasks and tags as a network ===== */
+      const LK = (() => {
+        const stage = $('lkStage'),
+          svg = $('lkSvg'),
+          cam = $('lkCam'),
+          gE = $('lkE'),
+          gN = $('lkN'),
+          side = $('lkSide'),
+          find = $('lkFind');
+        let level = 'tags', // 'tags' or 'tasks'
+          sel = null, // '#tag' or the id of a task
+          pat = null, // the pattern that is shown
+          M = null,
+          N = [],
+          E = [],
+          lit = null,
+          lastSig = '',
+          lastSize = '';
+        const pos = new Map();
+        const V = {
+          x: 0,
+          y: 0,
+          k: 1
+        };
+        const el = (tag, cls, text) => {
+          const e = mk(tag, cls || '');
+          if (text != null) e.textContent = text;
+          return e;
+        };
+        const S2 = (tag, at) => {
+          const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+          for (const k in at) e.setAttribute(k, at[k]);
+          return e;
+        };
+        const plain = s => (s || '').replace(/(^|[\s(,])#(?=\S)/g, '$1').trim() || 'Task';
+        const cut = (s, n) => s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+        const pair = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+        const late = n => !!n.startDate && n.startDate < todayISO();
+        const rootOf = n => ancestorsOf(n).pop() || n;
+
+        /* Which tags are in which tasks, and which tags meet.
+           Tags meet when they are in one task, or when one is in a task above the other. */
+        function read() {
+          const tags = new Map(),
+            meet = new Map(),
+            goalTag = new Map(),
+            bare = [],
+            all = allTags();
+          const join = (a, b) => {
+            if (a !== b) meet.set(pair(a, b), (meet.get(pair(a, b)) || 0) + 1);
+          };
+          (function walk(list, goal, above) {
+            for (const n of list) {
+              if (n.done || isBlank(n)) continue;
+              const own = [...tagsOf(n).keys()],
+                g = goal || n;
+              own.forEach((k, i) => {
+                let t = tags.get(k);
+                if (!t) tags.set(k, t = {
+                  k,
+                  label: all.get(k).label,
+                  name: all.get(k).name,
+                  tasks: [],
+                  goals: new Set()
+                });
+                t.tasks.push(n);
+                t.goals.add(g.id);
+                goalTag.set(g.id + '>' + k, (goalTag.get(g.id + '>' + k) || 0) + 1);
+                above.forEach(a => {
+                  if (!own.includes(a)) join(a, k);
+                });
+                own.slice(i + 1).forEach(b => join(k, b));
+              });
+              if (!own.length && !above.length && !n.children.some(c => !c.done && !isBlank(c))) bare.push(n);
+              walk(n.children, g, [...new Set([...above, ...own])]);
+            }
+          })(S.children, null, []);
+          M = {
+            tags,
+            meet,
+            goalTag,
+            bare
+          };
+        }
+
+        function build() {
+          const ids = new Map();
+          N = [];
+          E = [];
+          const add = o => {
+            if (ids.has(o.id)) return;
+            ids.set(o.id, o);
+            N.push(o);
+          };
+          const goal = g => {
+            const l = cut(plain(g.text), 24);
+            add({
+              id: g.id,
+              t: 'goal',
+              l,
+              w: l.length * 7.4 + 26,
+              h: 32
+            });
+          };
+          const edge = (a, b, w, x) => E.push({
+            a,
+            b,
+            w,
+            x
+          });
+          for (const t of M.tags.values()) {
+            t.goals.forEach(id => goal(byId.get(id)));
+            const r = 11 + Math.min(5, t.tasks.length - 1) * 2.6;
+            add({
+              id: '#' + t.k,
+              t: t.name ? 'name' : 'topic',
+              l: '#' + cut(t.label, 22),
+              r,
+              c: t.tasks.length,
+              w: Math.max(r * 2, Math.min(22, t.label.length) * 7.6 + 14) + 8,
+              h: r * 2 + 24
+            });
+          }
+          if (level === 'tags') {
+            M.goalTag.forEach((w, key) => {
+              const i = key.lastIndexOf('>');
+              edge(key.slice(0, i), '#' + key.slice(i + 1), w);
+            });
+            M.meet.forEach((w, key) => {
+              const [a, b] = key.split('|');
+              edge('#' + a, '#' + b, w, true);
+            });
+          } else {
+            const seen = new Set();
+            for (const t of M.tags.values())
+              for (const n of t.tasks) {
+                edge(n.id, '#' + t.k, 1, true);
+                for (const x of [n, ...ancestorsOf(n)]) {
+                  const p = parentOf.get(x.id);
+                  if (seen.has(x.id) || !p || p === S) continue;
+                  seen.add(x.id);
+                  const l = cut(plain(x.text), 25);
+                  add({
+                    id: x.id,
+                    t: 'task',
+                    l,
+                    r: 5.5,
+                    due: late(x),
+                    w: l.length * 5.9 + 10,
+                    h: 32
+                  });
+                  edge(p.id, x.id, 1);
+                }
+              }
+          }
+          E = E.filter(e => ids.has(e.a) && ids.has(e.b));
+          E.forEach(e => {
+            e.A = ids.get(e.a);
+            e.B = ids.get(e.b);
+          });
+          layout();
+        }
+
+        /* Move the circles until they have room. Circles that were there before start at their old place. */
+        function layout() {
+          const W = stage.clientWidth || 800,
+            H = Math.max(200, (stage.clientHeight || 600) - 90),
+            asp = Math.max(.6, Math.min(2, W / H)),
+            goals = N.filter(n => n.t === 'goal'),
+            R = (level === 'tags' ? 190 : 330) * Math.max(1, Math.sqrt(N.length / 30));
+          let fresh = 0;
+          for (const n of N) {
+            const p = pos.get(level + n.id);
+            if (p)[n.x, n.y] = p;
+            else {
+              n.fresh = true;
+              fresh++;
+            }
+          }
+          if (!fresh) return;
+          goals.forEach((n, i) => {
+            if (!n.fresh) return;
+            const a = -2.3 + i / goals.length * Math.PI * 2;
+            n.x = Math.cos(a) * R * asp;
+            n.y = Math.sin(a) * R;
+          });
+          for (let pass = 0; pass < 4; pass++) N.forEach((n, i) => {
+            if (!n.fresh || n.t === 'goal') return;
+            const near = E.filter(e => e.A === n || e.B === n).map(e => e.A === n ? e.B : e.A).filter(m => m.x != null),
+              c = near.length || 1;
+            n.x = near.reduce((s, m) => s + m.x, 0) / c * .85 + Math.cos(i * 2.4) * 30;
+            n.y = near.reduce((s, m) => s + m.y, 0) / c * .85 + Math.sin(i * 2.4) * 30;
+          });
+          const push = level === 'tags' ? 15000 : 6000,
+            len = level === 'tags' ? 105 : 78,
+            steps = Math.round(Math.max(90, Math.min(520, 9e6 / (N.length * N.length + 1))));
+          for (let s = 0; s < steps; s++) {
+            const a = 1 - s / steps;
+            for (const n of N) {
+              n.fx = -n.x * .012 / asp;
+              n.fy = -n.y * .012 * asp;
+            }
+            for (let i = 0; i < N.length; i++)
+              for (let j = i + 1; j < N.length; j++) {
+                const p = N[i],
+                  q = N[j],
+                  dx = p.x - q.x || .1,
+                  dy = p.y - q.y || .1,
+                  d2 = Math.max(400, dx * dx + dy * dy),
+                  f = push / d2 / Math.sqrt(d2) * (p.t === 'goal' && q.t === 'goal' ? 7 : 1);
+                p.fx += dx * f;
+                p.fy += dy * f;
+                q.fx -= dx * f;
+                q.fy -= dy * f;
+              }
+            for (const e of E) {
+              const dx = e.B.x - e.A.x,
+                dy = e.B.y - e.A.y,
+                d = Math.hypot(dx, dy) || 1,
+                f = (d - len) * (e.x ? .022 : .045) / d;
+              e.A.fx += dx * f;
+              e.A.fy += dy * f;
+              e.B.fx -= dx * f;
+              e.B.fy -= dy * f;
+            }
+            for (const n of N) {
+              n.x += Math.max(-14, Math.min(14, n.fx)) * a;
+              n.y += Math.max(-14, Math.min(14, n.fy)) * a;
+            }
+            if (s > steps * .3) apart();
+          }
+          for (let i = 0; i < 60; i++) apart();
+          keep();
+        }
+
+        function apart() {
+          for (let i = 0; i < N.length; i++)
+            for (let j = i + 1; j < N.length; j++) {
+              const p = N[i],
+                q = N[j],
+                ox = (p.w + q.w) / 2 + 10 - Math.abs(p.x - q.x),
+                oy = (p.h + q.h) / 2 + 8 - Math.abs(p.y - q.y);
+              if (ox <= 0 || oy <= 0) continue;
+              if (ox < oy) {
+                const s = (p.x < q.x ? -1 : 1) * ox / 2;
+                p.x += s;
+                q.x -= s;
+              } else {
+                const s = (p.y < q.y ? -1 : 1) * oy / 2;
+                p.y += s;
+                q.y -= s;
+              }
+            }
+        }
+        const keep = () => N.forEach(n => pos.set(level + n.id, [n.x, n.y]));
+        const look = () => cam.setAttribute('transform', `translate(${V.x} ${V.y}) scale(${V.k})`);
+
+        function fit() {
+          const phone = isMobile(),
+            F = phone && lit ? N.filter(n => lit.has(n.id)) : N;
+          if (!F.length) return;
+          const W = stage.clientWidth,
+            H = stage.clientHeight,
+            top = 66,
+            low = phone ? 14 : 42;
+          const x0 = Math.min(...F.map(n => n.x - n.w / 2)),
+            x1 = Math.max(...F.map(n => n.x + n.w / 2)),
+            y0 = Math.min(...F.map(n => n.y - n.h / 2)),
+            y1 = Math.max(...F.map(n => n.y + n.h / 2));
+          V.k = Math.min(1.3, Math.max(phone ? .74 : .45, Math.min((W - 28) / (x1 - x0), (H - top - low) / (y1 - y0))));
+          V.x = W / 2 - (x0 + x1) / 2 * V.k;
+          V.y = top + (H - top - low) / 2 - (y0 + y1) / 2 * V.k;
+          look();
+        }
+
+        function zoom(f, cx, cy) {
+          const r = svg.getBoundingClientRect(),
+            k = Math.max(.2, Math.min(3, V.k * f)),
+            x = (cx == null ? r.left + r.width / 2 : cx) - r.left,
+            y = (cy == null ? r.top + r.height / 2 : cy) - r.top;
+          V.x = x - (x - V.x) * k / V.k;
+          V.y = y - (y - V.y) * k / V.k;
+          V.k = k;
+          look();
+        }
+
+        function place() {
+          for (const n of N) n.el.setAttribute('transform', `translate(${n.x} ${n.y})`);
+          for (const e of E) {
+            e.el.setAttribute('x1', e.A.x);
+            e.el.setAttribute('y1', e.A.y);
+            e.el.setAttribute('x2', e.B.x);
+            e.el.setAttribute('y2', e.B.y);
+          }
+        }
+
+        function paint() {
+          gE.replaceChildren(...E.map(e => e.el = S2('line', {
+            class: 'lk-e' + (e.x ? ' x' : ''),
+            'stroke-width': 1 + Math.min(3, e.w) * .5
+          })));
+          gN.replaceChildren(...N.map(n => {
+            const g = S2('g', {
+              class: 'lk-n ' + n.t + (n.due ? ' due' : ''),
+              tabindex: 0,
+              role: 'button',
+              'aria-label': n.l
+            });
+            const text = (y, s, cls) => {
+              const t = S2('text', cls ? {
+                y,
+                class: cls
+              } : {
+                y
+              });
+              t.textContent = s;
+              return t;
+            };
+            if (n.t === 'goal') g.append(S2('rect', {
+              x: -n.w / 2,
+              y: -16,
+              width: n.w,
+              height: 32,
+              rx: 9
+            }), text(4.5, n.l));
+            else {
+              g.append(S2('circle', {
+                r: n.r
+              }));
+              if (n.c) g.append(text(4, n.c, 'c'));
+              g.append(text(n.r + 15, n.l));
+            }
+            g.addEventListener('keydown', e => {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault();
+              e.stopPropagation();
+              pick(n.id);
+            });
+            return n.el = g;
+          }));
+          place();
+          light();
+        }
+
+        /* Show the selected item and what it touches. The rest goes dark. */
+        function light() {
+          gE.querySelectorAll('.new').forEach(e => e.remove());
+          lit = null;
+          if (pat && pat.ids) lit = new Set(pat.ids);
+          else if (sel) {
+            lit = new Set([sel]);
+            for (const e of E) {
+              if (e.a === sel) lit.add(e.b);
+              if (e.b === sel) lit.add(e.a);
+            }
+            if (level === 'tasks') {
+              const n = byId.get(sel);
+              if (n)(function down(x) {
+                for (const c of x.children)
+                  if (!c.done) {
+                    lit.add(c.id);
+                    down(c);
+                  }
+              })(n);
+              for (const id of [...lit]) {
+                const x = byId.get(id);
+                if (!x) continue;
+                for (const k of tagsOf(x).keys()) lit.add('#' + k);
+                ancestorsOf(x).forEach(p => lit.add(p.id));
+              }
+            }
+          }
+          for (const n of N) {
+            n.el.classList.toggle('off', !!lit && !lit.has(n.id));
+            n.el.classList.toggle('sel', n.id === sel);
+          }
+          for (const e of E) {
+            const on = !!lit && lit.has(e.a) && lit.has(e.b) && (!!pat || level === 'tasks' || e.a === sel || e.b === sel);
+            e.el.classList.toggle('hi', on);
+            e.el.classList.toggle('off', !!lit && !on);
+          }
+          if (pat && pat.link) {
+            const [a, b] = pat.link.map(id => N.find(n => n.id === id));
+            if (a && b) gE.append(S2('line', {
+              class: 'lk-e new',
+              x1: a.x,
+              y1: a.y,
+              x2: b.x,
+              y2: b.y
+            }));
+          }
+        }
+
+        function show() {
+          light();
+          panel(true);
+          if (isMobile()) fit();
+        }
+
+        function pick(id) {
+          pat = null;
+          sel = id;
+          show();
+        }
+
+        function back() {
+          if (!sel && !pat) return false;
+          sel = pat = null;
+          show();
+          return true;
+        }
+
+        /* ----- What the tags tell you ----- */
+        function patterns() {
+          const tags = [...M.tags.values()],
+            names = tags.filter(t => t.name),
+            topics = tags.filter(t => !t.name),
+            near = (a, b) => M.meet.has(pair(a.k, b.k)),
+            title = id => plain(byId.get(id).text),
+            opp = [],
+            gap = [];
+          for (const t of topics) {
+            const p = names.filter(n => near(n, t));
+            p.forEach((a, i) => p.slice(i + 1).forEach(b => {
+              if (near(a, b) || opp.length > 2 || opp.some(o => o.key === pair(a.k, b.k))) return;
+              opp.push({
+                key: pair(a.k, b.k),
+                say: [a, ' and ', b, ' both link to ', t],
+                sub: 'No task connects them yet.',
+                ids: ['#' + a.k, '#' + b.k, '#' + t.k],
+                link: ['#' + a.k, '#' + b.k]
+              });
+            }));
+          }
+          tags.filter(t => t.goals.size > 1).sort((a, b) => b.goals.size - a.goals.size || b.tasks.length - a.tasks.length).slice(0, 4).forEach(t => opp.push({
+            key: 'goals' + t.k,
+            say: [t, ' connects ' + t.goals.size + ' goals'],
+            sub: [...t.goals].slice(0, 3).map(title).join(' + ') + (t.goals.size > 3 ? ' + ' + (t.goals.size - 3) + ' more' : ''),
+            ids: ['#' + t.k, ...t.goals]
+          }));
+          tags.map(t => [t, t.tasks.filter(late)]).filter(x => x[1].length).sort((a, b) => b[1].length - a[1].length).slice(0, 4).forEach(([t, l]) => gap.push({
+            key: 'late' + t.k,
+            say: [t, ' has overdue work'],
+            sub: plain(l[0].text) + (l.length > 1 ? ' + ' + (l.length - 1) + ' more' : ''),
+            ids: ['#' + t.k, ...t.goals],
+            list: l
+          }));
+          if (names.length) topics.filter(t => !names.some(n => near(n, t))).sort((a, b) => b.tasks.length - a.tasks.length).slice(0, 4).forEach(t => gap.push({
+            key: 'alone' + t.k,
+            say: [t, ' has no name'],
+            sub: countText(t.tasks.length) + ', and nobody is connected.',
+            ids: ['#' + t.k, ...t.goals]
+          }));
+          if (tags.length && M.bare.length) gap.push({
+            key: 'bare',
+            say: [countText(M.bare.length) + (M.bare.length === 1 ? ' has' : ' have') + ' no tag'],
+            sub: 'Press to see ' + (M.bare.length === 1 ? 'it.' : 'them.'),
+            list: M.bare
+          });
+          return {
+            opp,
+            gap
+          };
+        }
+
+        function rowFor(n, depth, path) {
+          const r = el('div', 'lk-row'),
+            main = el('div', 'lk-main'),
+            t = el('div'),
+            dot = mkBtn('dot', '', 'Mark complete'),
+            edit = mkBtn('ol-zoom', ICON.edit, 'Open details');
+          if (depth) r.style.setProperty('--d', Math.min(depth, 5));
+          if (path && ancestorsOf(n).length) main.append(el('div', 'lk-path', ancestorsOf(n).reverse().map(a => plain(a.text)).join(' › ')));
+          t.append(tagText(n.text || 'Task'));
+          main.append(t);
+          if (n.startDate) main.append(el('span', 'start-pill' + (isStartDueOrOverdue(n.startDate) ? ' due' : ''), n.startDate === todayISO() ? 'Today' : formatStartDate(n.startDate)));
+          if (n.desc) {
+            const d = el('div', 'd');
+            d.append(renderDescHTML(n.desc));
+            main.append(d);
+          }
+          const now = () => byId.get(n.id);
+          main.onclick = () => now() && focusOnTask(n.id);
+          edit.onclick = () => now() && openDetails(now());
+          dot.onclick = () => {
+            const x = now();
+            if (!x) return;
+            pushUndo('toggle');
+            const done = tick(x);
+            render();
+            if (done) toastUndo('Done: "' + (x.text || 'task') + '"');
+          };
+          r.append(dot, main, edit);
+          return r;
+        }
+
+        function panel(top) {
+          const y = top ? 0 : side.scrollTop,
+            out = [];
+          const head = (title, meta) => out.push(el('h2', '', title), el('div', 'lk-meta', meta));
+          const chip = (id, label, cls, n) => {
+            const b = mkBtn('lk-chip ' + cls, '');
+            b.textContent = label;
+            if (n > 1) b.append(el('small', '', n));
+            b.onclick = () => pick(id);
+            return b;
+          };
+          const chips = (title, list) => {
+            if (!list.length) return;
+            const box = el('div', 'lk-chips');
+            box.append(...list);
+            out.push(el('h3', '', title), box);
+          };
+          const tagChip = (t, n) => chip('#' + t.k, '#' + t.label, t.name ? 'name' : 'topic', n);
+          if (sel && sel[0] === '#' ? !M.tags.has(sel.slice(1)) : sel && (!byId.has(sel) || byId.get(sel).done)) {
+            sel = null;
+            light();
+          }
+          if (!sel) {
+            const p = patterns();
+            if (!M.tags.size) head('Patterns', 'Patterns appear here after you add tags to your tasks.');
+            else head('Patterns', 'Press a pattern to see it. Press a circle to open it.');
+            const was = pat;
+            if (pat) pat = [...p.opp, ...p.gap].find(x => x.key === was.key) || null;
+            if (was && !pat) light();
+            [
+              ['Opportunities', p.opp, ''],
+              ['Gaps', p.gap, ' gap']
+            ].forEach(([title, list, cls]) => {
+              if (!list.length) return;
+              out.push(el('h3', '', title));
+              for (const x of list) {
+                const on = !!pat && pat.key === x.key,
+                  b = mkBtn('lk-pat' + cls + (on ? ' on' : ''), '');
+                b.setAttribute('aria-pressed', String(on));
+                b.append(...x.say.map(s => s.k ? el('em', s.name ? 'name' : '', '#' + s.label) : s), el('small', '', x.sub));
+                b.onclick = () => {
+                  pat = on ? null : x;
+                  light();
+                  panel();
+                  if (isMobile()) fit();
+                };
+                out.push(b);
+                if (on && x.list) {
+                  out.push(...x.list.slice(0, 40).map(n => rowFor(n, 0, true)));
+                  if (x.list.length > 40) out.push(el('div', 'lk-meta', '+ ' + (x.list.length - 40) + ' more'));
+                }
+              }
+            });
+          } else {
+            const bk = mkBtn('lk-btn', '');
+            bk.textContent = '‹ Patterns';
+            bk.style.marginBottom = '14px';
+            bk.onclick = back;
+            out.push(bk);
+            if (sel[0] === '#') {
+              const t = M.tags.get(sel.slice(1)),
+                o = t.tasks.filter(late).length;
+              head('#' + t.label, (t.name ? 'Name' : 'Topic') + ', ' + countText(t.tasks.length) + (o ? ', ' + o + ' overdue' : ''));
+              const go = mkBtn('lk-btn', 'Show in All');
+              go.onclick = () => filterTag(t.label);
+              out.push(go);
+              const met = [...M.meet].map(([key, n]) => [key.split('|'), n]).filter(([p]) => p.includes(t.k)).map(([p, n]) => [M.tags.get(p[0] === t.k ? p[1] : p[0]), n]).sort((a, b) => b[1] - a[1]);
+              chips('Connected names', met.filter(x => x[0].name).map(x => tagChip(...x)));
+              chips('Connected topics', met.filter(x => !x[0].name).map(x => tagChip(...x)));
+              chips(t.goals.size === 1 ? 'Goal' : 'Goals', [...t.goals].map(id => chip(id, plain(byId.get(id).text), '')));
+              out.push(el('h3', '', 'Tasks'), ...t.tasks.map(n => rowFor(n, 0, true)));
+            } else {
+              const n = byId.get(sel),
+                up = ancestorsOf(n).reverse(),
+                rows = [],
+                tags = new Map(tagsOf(n));
+              (function walk(x, d) {
+                for (const c of x.children) {
+                  if (c.done || isBlank(c)) continue;
+                  rows.push([c, d]);
+                  for (const [k, l] of tagsOf(c)) tags.set(k, l);
+                  walk(c, d + 1);
+                }
+              })(n, 0);
+              head(plain(n.text), up.length ? up.map(a => plain(a.text)).join(' › ') : 'Goal, ' + countText(rows.length));
+              const go = mkBtn('lk-btn', 'Open in All');
+              go.onclick = () => focusOnTask(n.id);
+              out.push(go);
+              chips('Tags', [...tags.keys()].map(k => tagChip(M.tags.get(k))));
+              out.push(el('h3', '', rows.length ? 'Outline' : 'Task'), ...(rows.length ? rows.map(r => rowFor(r[0], r[1])) : [rowFor(n, 0)]));
+            }
+          }
+          side.replaceChildren(...out);
+          side.scrollTop = y;
+        }
+
+        /* Draw again only when something changed: sync also calls this */
+        function draw() {
+          const sig = todayISO() + level + JSON.stringify((function pack(l) {
+              return l.map(n => [n.id, n.text, n.desc, n.done ? 1 : 0, n.startDate || '', pack(n.children)]);
+            })(S.children)),
+            size = stage.clientWidth + 'x' + stage.clientHeight;
+          const moved = size !== lastSize;
+          if (sig === lastSig && !moved) return;
+          const first = !N.length || moved;
+          lastSig = sig;
+          lastSize = size;
+          read();
+          const none = !M.tags.size;
+          $('lkNone').hidden = !none;
+          find.disabled = none;
+          $('lkLevel').querySelectorAll('button').forEach(b => {
+            b.classList.toggle('on', b.dataset.l === level);
+            b.setAttribute('aria-pressed', String(b.dataset.l === level));
+          });
+          build();
+          paint();
+          panel();
+          if (first) fit();
+        }
+        $('lkLevel').onclick = e => {
+          const b = e.target.closest('button');
+          if (!b || b.dataset.l === level) return;
+          level = b.dataset.l;
+          if (sel && sel[0] !== '#' && parentOf.get(sel) !== S) sel = null;
+          draw();
+          fit();
+        };
+        $('lkOut').onclick = () => zoom(.8);
+        $('lkIn').onclick = () => zoom(1.25);
+        $('lkFit').onclick = fit;
+
+        /* ----- Find a tag or a goal ----- */
+        const suggest = () => {
+          const q = find.value.trim().toLowerCase(),
+            k = q.replace(/^#/, '');
+          const hits = [...M.tags.values()].filter(t => t.k.includes(k)).sort((a, b) => b.k.startsWith(k) - a.k.startsWith(k) || b.tasks.length - a.tasks.length).map(t => ({
+            k: 'do',
+            label: '#' + t.label,
+            cls: t.name ? 'lk-name' : 'lk-topic',
+            hint: countText(t.tasks.length),
+            run: () => pick('#' + t.k)
+          }));
+          if (k && q[0] !== '#') N.filter(n => n.t === 'goal' && n.l.toLowerCase().includes(k)).forEach(n => hits.push({
+            k: 'do',
+            label: n.l,
+            hint: 'Goal',
+            run: () => pick(n.id)
+          }));
+          if (hits.length) qdShow(find, hits.slice(0, 7));
+          else qdClose();
+        };
+        find.oninput = find.onfocus = suggest;
+        find.onblur = () => setTimeout(() => {
+          if (qd && qd.inp === find) qdClose();
+        }, 0);
+        find.onkeydown = e => {
+          e.stopPropagation();
+          if (e.isComposing || (qd && qd.inp === find && qdKey(e))) return;
+          if (e.key === 'Escape') {
+            find.value = '';
+            find.blur();
+          }
+        };
+
+        /* ----- Move and zoom ----- */
+        const down = new Map();
+        let held = null,
+          dist = 0,
+          gap = 0;
+        svg.addEventListener('pointerdown', e => {
+          if (e.button) return;
+          down.set(e.pointerId, [e.clientX, e.clientY]);
+          try {
+            svg.setPointerCapture(e.pointerId);
+          } catch (err) {}
+          if (down.size === 1) {
+            dist = 0;
+            const g = e.target.closest('.lk-n');
+            held = g ? N.find(n => n.el === g) : null;
+          }
+          gap = 0;
+        });
+        svg.addEventListener('pointermove', e => {
+          const o = down.get(e.pointerId);
+          if (!o) return;
+          const dx = e.clientX - o[0],
+            dy = e.clientY - o[1];
+          dist += Math.abs(dx) + Math.abs(dy);
+          down.set(e.pointerId, [e.clientX, e.clientY]);
+          if (down.size > 1) {
+            const [a, b] = [...down.values()],
+              d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+            if (gap) zoom(d / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+            gap = d;
+            dist = 99;
+            return;
+          }
+          if (dist < 6) return;
+          if (held) {
+            held.x += dx / V.k;
+            held.y += dy / V.k;
+            place();
+            if (pat) light();
+          } else {
+            V.x += dx;
+            V.y += dy;
+            look();
+          }
+        });
+        const lift = e => {
+          if (!down.delete(e.pointerId) || down.size) return;
+          if (dist >= 6) keep();
+          else if (e.type === 'pointerup') {
+            if (held) pick(held.id);
+            else back();
+          }
+          held = null;
+        };
+        svg.addEventListener('pointerup', lift);
+        svg.addEventListener('pointercancel', lift);
+        svg.addEventListener('wheel', e => {
+          e.preventDefault();
+          zoom(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), e.clientX, e.clientY);
+        }, {
+          passive: false
+        });
+        return {
+          draw,
+          back,
+          pick,
+          reset() {
+            sel = pat = null;
+            lastSize = '';
+            lastSig = '';
+          }
+        };
+      })();
+    </script>
+    <script>
       /* ===== Motion ===== */
       (() => {
         document.addEventListener('touchstart', () => {}, {
@@ -13889,14 +15624,14 @@ focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate));
           drawCols();
         };
         /* Change of view, week and year slide in the direction you move */
-        const place = () => inAll() ? 0 : focusMode ? 1 : 2;
+        const place = () => inAll() ? 0 : focusMode ? 1 : calMode ? 2 : 3;
         const viewOld = setView;
         setView = function(v) {
           const from = place();
           still = true;
           viewOld(v);
           const d = Math.sign(place() - from);
-          if (d) slide(inAll() ? olHost : cols, d * 36, 0);
+          if (d) slide(inAll() ? olHost : linksMode ? linksHost : cols, d * 36, 0);
         };
         const weekOld = calMove;
         calMove = function(k) {
