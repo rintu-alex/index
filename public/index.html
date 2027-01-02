@@ -9194,7 +9194,90 @@
       #fromDone {
         accent-color: var(--g);
       }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+         /* ===== Update: calm design ===== */
+      /* badges: normal weight */
+      .fbadge,
+      .start-pill,
+      .rec-chip,
+      .slot-pill-tag,
+      :is(li.row, .ol-row, .focus-head) .meta-pills :is(.start-pill, .rec-chip, .slot-pill-tag) {
+        font-weight: 400;
+      }
+
+      /* more space in each task */
+      :root { --card-y: 30px; }
+
+      @media (max-width: 640px) {
+        :root { --card-y: 16px; }
+      }
+
+      /* calendar: no month boxes, light weekends, less detail */
+      .yr-m { --panel: var(--bg); }
+      .yr-m:has(.yr-d.today) { box-shadow: none; }
+      .yr-d.we { background-color: color-mix(in srgb, var(--ink) 4%, var(--bg)); }
+      .yr-d.we.past { background-color: color-mix(in srgb, var(--ink) 2%, var(--bg)); }
+      .yr-d.we b { font-weight: 500; }
+      .yr-evs .cx-ev svg { display: none; }
+
+      @media (min-width: 641px) {
+        .yr-d small { display: none; }
+        .yr-evs { left: 28px; right: 4px; }
+        .yr-tools { background: none; }
+      }
+
+      @media (max-width: 640px) {
+        .yr-evs { right: 6px; }
+      }
+
+      /* pop-ups: a soft slide */
+      #del .rcv-box,
+      #subs .rcv-box,
+      #rcv .rcv-box,
+      #some .rcv-box,
+      #plan .pl-box {
+        animation: popUp .32s var(--ease-spring) both;
+      }
+
+      @keyframes popUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(.96);
+        }
+      }
     </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
