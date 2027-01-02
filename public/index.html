@@ -10843,8 +10843,17 @@
       function paintDelete() {
         const a = delAsk,
           last = a.step === 2;
+
+        
         $('delHi').textContent = last ? 'Are you sure?' : 'Delete ' + a.what + '?';
-        $('delTxt').textContent = last ? 'Last check before you delete ' + a.name + '.' : a.name.charAt(0).toUpperCase() + a.name.slice(1) + ' will be deleted.' + (a.more ? ' ' + a.more : '');
+if (last && !RM) $('del').querySelector('.rcv-box').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(0)' }], { duration: 320, easing: 'ease-out' });
+
+
+        
+$('delTxt').textContent = last ? 'Tap the red button to delete ' + a.name + '.' : 'You will delete ' + a.name + '.' + (a.more ? ' ' + a.more : '');     
+        
+        
+        
         $('delGo').textContent = last ? 'Yes, delete' : 'Delete';
         /* a double press must not answer both questions */
         $('delGo').disabled = true;
@@ -10894,7 +10903,18 @@
       /* The same question for one task, from the list and from Plan */
       function askDeleteTask(n, go) {
         const k = countAll(n);
-        askDelete(n.note ? 'this note' : 'this task', '“' + (bare(n.text) || 'Task') + '”', k ? (k === 1 ? 'The item below it goes too.' : 'The ' + k + ' items below it go too.') + ' Notes stay in the Notes tab.' : '', go);
+        askDelete(n.note ? 'this note' : 'this task', '“' + (bare(n.text) || 'Task') + '”', k ? 
+                  
+                  
+                  
+                  
+              (k === 1 ? 'You will also delete 1 item below it.' : 'You will also delete ' + k + ' items below it.') + ' Your notes stay in the Notes tab.' 
+                  
+                  
+                  
+                  
+                  
+                  : '', go);
       }
 
       function tick(n) {
@@ -14851,11 +14871,13 @@
                               n.textContent = String(d);
                               w.textContent = CX_DAYS[dowOf(iso)];
                               c.append(n, w);
-                              if (due.length) {
-                                const k = mk('span', 'yr-k' + (iso < today ? ' late' : ''));
-                                k.textContent = String(due.length);
-                                c.append(k);
-                              }
+
+
+                              
+                              /* The calendar does not show task count badges. */
+
+
+                              
                               body.append(c);
                             }
                             const segs = occ.filter(o => o.start <= end && o.end >= first).map(o => ({
@@ -15685,7 +15707,7 @@
                         $('cxDel').onclick = () => {
                           if (!cxEdit) return;
                           const it = cxItems.find(x => x.id === cxEdit.id) || cxEdit;
-                          askDelete('this entry', '“' + it.title + '”', it.repeat && it.repeat !== 'none' ? 'The full series goes.' : '', cxDrop);
+                          askDelete('this entry', '“' + it.title + '”', it.repeat && it.repeat !== 'none' ? 'The deletes all repeating tasks.' : '', cxDrop);
                         };
                         const cxDrop = () => {
                           if (!cxEdit) return;
