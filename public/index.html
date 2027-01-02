@@ -11023,7 +11023,12 @@ $('delTxt').textContent = last ? 'Tap the red button to delete ' + a.name + '.' 
           reopen(n);
           return false;
         }
-        if (openSubs(n).length) {
+
+        
+if (!n.repeat && openSubs(n).length) {
+
+
+          
           /* nothing changed, so the undo step of this press goes away */
           const u = undoStack[undoStack.length - 1];
           if (u && u.label === 'toggle' && u.snapshot === JSON.stringify(S.children)) undoStack.pop();
@@ -13538,7 +13543,13 @@ $('delTxt').textContent = last ? 'Tap the red button to delete ' + a.name + '.' 
                           $('noteCheck').title = on ? 'Mark incomplete' : 'Mark complete';
                         }
                         $('noteCheck').onclick = () => {
-                          if (editingNode && !nmTicked && !editingNode.done && openSubs(editingNode).length) {
+                          if (editingNode && !nmTicked && 
+                              
+                              
+                              !editingNode.done && !editingNode.repeat && openSubs(editingNode).length) {
+
+
+                            
                             const id = editingNode.id;
                             if (docked()) applyModal();
                             else closeNoteModal(true, true); /* saves the details, then shows the open subtasks */
