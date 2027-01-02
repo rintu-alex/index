@@ -9423,7 +9423,34 @@
         line-height: 1.5;
         color: var(--sub);
       }
+      /* ===== Notes: list rows (this cancels the full-page style) ===== */
+      #ntIn .ol-row.is-note {
+        min-height: 0;
+        margin: 0;
+        padding: 12px;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        background: transparent;
+      }
+
+      #ntIn .ol-row.is-note .nt-root { margin: 0 0 2px; }
+
+      #ntIn .ol-row.is-note .nt-t {
+        font-size: var(--card-t);
+        line-height: 22px;
+      }
+
+      #ntIn .ol-row.is-note .d {
+        margin-top: 4px;
+        font-size: var(--card-d);
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+      }
     </style>
+    
     
   </head>
   <body>
