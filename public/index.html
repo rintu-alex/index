@@ -9276,6 +9276,15 @@
         height: 2px;
         background: color-mix(in srgb, var(--ink) 55%, var(--bg));
       }
+
+
+
+
+      
+      /* ===== Soft typing feedback ===== */
+      .ol-row { transition: background-color .25s ease; }
+      .ol-row:focus-within { background-color: color-mix(in srgb, var(--ink) 5%, var(--bg)); }
+      .ol-t textarea { caret-color: var(--ring-fill); }
     </style>
 
 
@@ -11980,7 +11989,14 @@ if (!n.repeat && openSubs(n).length) {
           schedule();
         };
         ta.addEventListener('input', () => {
-          ta._typed();
+
+          
+ta._typed();
+if (!RM) ta.animate([{ boxShadow: '0 2px 0 var(--ring-fill)' }, { boxShadow: '0 2px 0 transparent' }], { duration: 500, easing: 'ease-out' });
+
+
+
+          
           qdUpdate(ta);
         });
         ta.addEventListener('focus', () => {
