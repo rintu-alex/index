@@ -9459,6 +9459,76 @@
         height: 18px;
         margin: 0 8px 0 0;
       }
+
+
+      /* ===== Compare and pick, in the Plan window ===== */
+      .pk-bar {
+        display: flex;
+        flex: none;
+        gap: 6px;
+      }
+
+      .pk-bar i {
+        flex: 1;
+        height: 5px;
+        border-radius: 3px;
+        background: var(--line);
+      }
+
+      .pk-bar i.on {
+        background: var(--ring-fill);
+      }
+
+      .pk-card {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+        min-height: 64px;
+        padding: 14px 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: none;
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .pk-card:hover,
+      .pk-card:focus-visible {
+        border-color: var(--ring-fill);
+        background: color-mix(in srgb, var(--ring-fill) 10%, transparent);
+      }
+
+      .pk-card b {
+        font-size: 16px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+
+      .pk-card small {
+        color: var(--sub);
+        font-size: 12px;
+      }
+
+      .pk-row {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+
+      .pk-more {
+        align-self: center;
+        flex: none;
+        min-height: 44px;
+        color: var(--sub);
+        font-size: 14px;
+      }
+
+      .pl-main > .pl-ok {
+        flex: none;
+      }
     </style>
     
     
@@ -19285,7 +19355,12 @@ qaEl.classList.toggle('qa-note', !!qa.note && !qa.pick);
                             paintPlan('next');
                           }
 
-                          function plBack() {
+            function plBack() {
+if (pkBack()) return;
+
+
+
+                            
                             if (PL.id && PL.stage !== 'what') {
                               PL.stage = 'what';
                               paintPlan('out');
@@ -19502,10 +19577,176 @@ qaEl.classList.toggle('qa-note', !!qa.note && !qa.pick);
                               if (!out.some(x => x.className === 'bonus')) out.push(ok);
                               main.replaceChildren(...out);
                             }
-                            main.classList.toggle('end', !n);
+
+                            
+                main.classList.toggle('end', !n);
+if (!n && !PL.one) pkPaint(main);
+
+
+                            
                             plEnter(move);
                           }
+
+/* ===== Compare and pick: choose PICK_LIMIT tasks for today ===== */
+                          const PICK_LIMIT = 3;
+                          const PICK_KEY = 'index-pick'; /* the day on which you picked */
+                          let PK = {};
+
+                          function pkPaint(main) {
+                            const today = todayISO();
+                            if (PK.key !== PL.seen) PK = {
+                              key: PL.seen,
+                              picks: [],
+                              queue: null,
+                              skip: ls.get(PICK_KEY) === today
+                            };
+                            if (PK.skip) return;
+                            const live = id => byId.has(id) && !isDone(byId.get(id));
+                            if (!PK.queue) {
+                              const ids = dayPlan().open.map(it => it.n.id);
+                              PK.compare = ids.length > PICK_LIMIT;
+                              PK.picks = PK.compare ? [] : ids;
+                              PK.queue = PK.compare ? ids.slice() : [];
+                              PK.fixed = PK.picks.length;
+                              PK.off = 0;
+                              PK.done = false;
+                            }
+                            PK.queue = PK.queue.filter(live);
+                            PK.picks = PK.picks.filter(live);
+                            const need = PICK_LIMIT - PK.picks.length;
+                            let list = [];
+                            if (!PK.done && need > 0) {
+                              if (PK.compare) list = PK.queue.slice(0, 3);
+                              else {
+                                const all = bonusTasks().map(it => it.n.id).filter(id => !PK.picks.includes(id));
+                                if (PK.off >= all.length) PK.off = 0;
+                                list = all.slice(PK.off, PK.off + 3);
+                                PK.more = all.length > 3;
+                              }
+                            }
+                            if (!PK.done && !list.length) pkFinish();
+
+                            const el = (cls, text) => {
+                              const e = mk('div', cls);
+                              e.textContent = text;
+                              return e;
+                            };
+                            const name = id => bare(byId.get(id).text) || 'Task';
+                            const button = (cls, text, f) => {
+                              const b = mkBtn(cls, '');
+                              b.textContent = text;
+                              b.onclick = f;
+                              return b;
+                            };
+                            const bar = el('pk-bar', '');
+                            for (let i = 0; i < PICK_LIMIT; i++) bar.append(mk('i', i < PK.picks.length ? 'on' : ''));
+                            const out = [bar];
+                            main.classList.remove('end');
+                            $('planBack').disabled = false;
+
+                            if (PK.done) {
+                              const k = PK.picks.length;
+                              $('planSub').textContent = 'Your day is planned';
+                              out.push(el('pl-t', !k ? 'All done' : k === 1 ? 'All done. This is your task.' : 'All done. These are your ' + k + '.'));
+                              out.push(...PK.picks.map(id => el('pk-row', name(id))));
+                              if (PK.moved.length) out.push(el('pl-m', (PK.moved.length === 1 ? '1 task moves' : PK.moved.length + ' tasks move') + ' to tomorrow: ' + PK.moved.join(', ')));
+                              out.push(button('b on pl-ok', 'Go to Today', () => closePlan(true)));
+                              if (PK.changed || PK.picks.length > PK.fixed) out.push(button('b pk-more', 'Change my picks', () => {
+                                pkReset();
+                                paintPlan('prev');
+                              }));
+                            } else {
+                              $('planSub').textContent = 'Pick ' + (PK.picks.length + 1) + ' of ' + PICK_LIMIT;
+                              out.push(el('pl-t', PK.compare ? 'Which one matters most today?' : need === 1 ? 'You have room for 1 more.' : 'You have room for ' + need + ' more.'));
+                              if (!PK.compare) out.push(el('pl-m', 'From Unscheduled and Someday'));
+                              out.push(...list.map(id => {
+                                const n = byId.get(id),
+                                  b = button('pk-card', '', () => {
+                                    PK.picks.push(id);
+                                    /* the tasks that you did not pick go to the back of the line */
+                                    PK.queue = PK.queue.filter(x => !list.includes(x)).concat(list.filter(x => x !== id));
+                                    if (PK.picks.length >= PICK_LIMIT) pkFinish();
+                                    paintPlan('next');
+                                  });
+                                const t = document.createElement('b'),
+                                  s = document.createElement('small');
+                                t.textContent = name(id);
+                                s.textContent = !n.startDate ? (isSomeday(n) ? 'Someday' : 'Unscheduled') : n.startDate < todayISO() ? 'Overdue' : 'Today';
+                                if (pathText(n)) s.textContent += ' · ' + pathText(n);
+                                b.append(t, s);
+                                return b;
+                              }));
+                              if (PK.compare ? PK.queue.length > 3 : PK.more) out.push(button('b pk-more', 'Show other tasks', () => {
+                                if (PK.compare) PK.queue.push(...PK.queue.splice(0, 3));
+                                else PK.off += 3;
+                                paintPlan('next');
+                              }));
+                              if (!PK.compare) out.push(button('b on pl-ok', PK.picks.length ? PK.picks.length + ' is enough' : 'Not today', () => {
+                                pkFinish();
+                                paintPlan('next');
+                              }));
+                            }
+                            main.replaceChildren(...out);
+                          }
+
+                          function pkFinish() {
+                            const today = todayISO(),
+                              keep = new Set(PK.picks),
+                              move = dayPlan().open.map(it => it.n).filter(n => !keep.has(n.id)),
+                              add = PK.picks.map(id => byId.get(id)).filter(n => n && !n.startDate);
+                            PK.moved = move.map(n => bare(n.text) || 'Task');
+                            PK.changed = !!(move.length || add.length);
+                            PK.done = true;
+                            ls.set(PICK_KEY, today);
+                            if (!PK.changed) return;
+                            pushUndo('plan');
+                            move.forEach(n => {
+                              setNodeDate(n, addDays(today, 1));
+                              delete n.timeSlot;
+                            });
+                            add.forEach(n => setNodeDate(n, today));
+                            const was = PL.hold;
+                            PL.hold = true;
+                            render();
+                            PL.hold = was;
+                            hideToastNow();
+                          }
+
+                          /* Start the pick again */
+                          function pkReset() {
+                            ls.set(PICK_KEY, '');
+                            if (PK.done && PK.changed) {
+                              PL.hold = true;
+                              undo();
+                              PL.hold = false;
+                              hideToastNow();
+                            }
+                            PK = {};
+                          }
+
+                          function pkBack() {
+                            if (PL.one || PL.id || PK.key !== PL.seen || PK.skip) return false;
+                            if (PK.done) {
+                              const again = PK.changed || PK.picks.length > PK.fixed;
+                              pkReset();
+                              if (again) paintPlan('prev');
+                              return again;
+                            }
+                            if (PK.picks.length <= PK.fixed) {
+                              PK = {};
+                              return false;
+                            }
+                            const id = PK.picks.pop();
+                            if (PK.compare) PK.queue.unshift(id);
+                            paintPlan('prev');
+                            return true;
+                          }
+      
                           $('planBtn').onclick = openPlan;
+
+
+
+                          
                           $('planClose').onclick = () => closePlan();
                           $('planBack').onclick = plBack;
                           $('planSkip').onclick = () => plAnswer(null);
