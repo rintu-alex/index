@@ -662,17 +662,6 @@
         overflow-wrap: anywhere;
       }
 
-      /* phone: a repeating task puts its date and repeat below the title */
-      @media (max-width: 640px) {
-        .focus-head:has(#focusRep:not([hidden])) .focus-head-title {
-          flex-basis: calc(100% - 28px);
-        }
-
-        .focus-head:has(#focusRep:not([hidden])) .focus-head-title+* {
-          margin-left: 28px;
-        }
-      }
-
       .focus-head-title.done {
         color: var(--done-text);
         text-decoration: line-through;
@@ -4628,28 +4617,6 @@
         white-space: nowrap;
       }
 
-      .rm-box button {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        width: 100%;
-        min-height: 56px;
-        padding: 0 14px;
-        border: 0;
-        border-radius: 16px;
-        background: transparent;
-        color: var(--ink);
-        font-size: 16px;
-        font-weight: 500;
-        text-align: left;
-        cursor: pointer;
-      }
-
-      .rm-box button:hover,
-      .rm-box button:active {
-        background: var(--active);
-      }
-
       #rcv {
         position: fixed;
         inset: 0;
@@ -4745,12 +4712,6 @@
         color: var(--ink);
         font-size: 13px;
         cursor: pointer;
-      }
-
-      .rm-box svg {
-        width: 22px;
-        height: 22px;
-        color: var(--ring-fill);
       }
 
       @media (max-width: 640px) {
@@ -6344,7 +6305,7 @@
       :has(> #noteModal.inline) .note-slot,
       :has(> #noteModal.inline) > .ol-main .ol-meta,
       :has(> #noteModal.inline) > .body > :is(.d, .meta-pills),
-      .focus-head:has(> #noteModal.inline) > :is(#focusDesc, #focusDate, #focusRep) {
+      .focus-head:has(> #noteModal.inline) > :is(#focusDesc, #focusPills) {
         display: none;
       }
 
@@ -8253,7 +8214,7 @@
         box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
       }
 
-      :is(.pill-b, .rm-c, .qa-c, .rm-acts button, .np-del):focus-visible {
+      :is(.pill-b, .qa-c, .np-del):focus-visible {
         outline: 2px solid var(--ring-fill);
         outline-offset: 2px;
       }
@@ -8299,176 +8260,13 @@
         letter-spacing: -.01em;
       }
 
-      .rm-s {
-        padding: 2px 4px 0;
-        color: var(--sub);
-        font-size: 13px;
-      }
-
-      .rm-g {
-        padding-top: 16px;
-      }
-
-      .rm-h {
-        padding: 0 4px 6px;
-        color: var(--sub);
-        font-size: 13px;
-      }
-
-      /* one card for each group, as in iOS settings */
-      .rm-b {
-        display: grid;
-        border-radius: 14px;
-        background: color-mix(in srgb, var(--ink) 7%, transparent);
-      }
-
-      .days .rm-b {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 3px;
-        padding: 3px;
-      }
-
-      .seg .rm-b {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 3px;
-        padding: 3px;
-      }
-
-      .rm-box .rm-c {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        width: auto;
-        min-width: 0;
-        min-height: 40px;
-        padding: 4px 2px;
-        border: 0;
-        border-radius: 11px;
-        background: transparent;
-        color: var(--ink);
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.25;
-        text-align: center;
-        cursor: pointer;
-        transition: background-color .16s var(--ease-spring);
-      }
-
-      .days .rm-c {
-        min-height: 50px;
-      }
-
-      .rm-box .rm-c[data-slot] {
-        gap: 4px;
-        min-height: 54px;
-      }
-
-      .rm-box .rm-c:hover {
-        background: color-mix(in srgb, var(--ink) 9%, transparent);
-      }
-
-      .rm-box .rm-c.on,
-      .rm-box .rm-c.on:hover {
-        background: var(--ring-fill);
-        color: #fff;
-        font-weight: 600;
-      }
-
-      .rm-box .rm-c:disabled,
-      .rm-box .rm-acts button:disabled,
       .qa-c:disabled {
         opacity: .35;
         cursor: default;
       }
-
-      .rm-box .rm-c:disabled:hover {
-        background: transparent;
-      }
-
-      .rm-c small {
-        color: var(--sub);
-        font-size: 12px;
-        font-weight: 400;
-        white-space: nowrap;
-      }
-
-      .rm-c.on small {
-        color: rgba(255, 255, 255, .88);
-      }
-
-      .rm-box .rm-c svg {
-        width: 18px;
-        height: 18px;
-        fill: none;
-        stroke: var(--sc);
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .rm-box .rm-c.on svg {
-        stroke: #fff;
-      }
-
-      .rm-c input {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        cursor: pointer;
-      }
-
-      .rm-c:focus-within {
-        outline: 2px solid var(--ring-fill);
-        outline-offset: 2px;
-      }
-
-      .rm-acts {
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(0, 1fr);
-        gap: 8px;
-        padding-top: 18px;
-      }
-
-      .rm-box .rm-acts button {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        min-height: 60px;
-        padding: 8px 2px;
-        border-radius: 14px;
-        background: color-mix(in srgb, var(--ink) 7%, transparent);
-        font-size: 12.5px;
-        font-weight: 500;
-        text-align: center;
-      }
-
-      .rm-box .rm-acts button:hover:not(:disabled) {
-        background: color-mix(in srgb, var(--ink) 13%, transparent);
-      }
-
-      .rm-box .rm-acts svg {
-        flex: none;
-        width: 20px;
-        height: 20px;
-      }
-
-      .rm-box .rm-acts .rm-del svg {
-        color: inherit;
-      }
-
-      .rm-box .rm-acts .rm-del,
       .np-acts .np-del {
         color: light-dark(#dc2626, #f87171);
       }
-
       .rm-box:focus {
         outline: none;
       }
@@ -8494,7 +8292,7 @@
       .qa-tiles {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 20px;
       }
 
       .qa-cs {
@@ -8503,9 +8301,11 @@
         gap: 6px;
       }
 
-      .qa-cs.end {
-        padding-top: 8px;
-        border-top: 1px solid var(--line);
+      .qa-h {
+        padding: 0 2px 7px;
+        color: var(--sub);
+        font-size: 12px;
+        font-weight: 500;
       }
 
       .qa-c {
@@ -8528,7 +8328,8 @@
         background: color-mix(in srgb, var(--ink) 13%, transparent);
       }
 
-      .qa-c.on {
+      .qa-c.on,
+      .qa-c.on:hover:not(:disabled) {
         background: color-mix(in srgb, var(--ring-fill) 22%, transparent);
         box-shadow: inset 0 0 0 1.5px var(--ring-fill);
       }
@@ -8551,32 +8352,15 @@
       }
 
       @media (max-width: 640px) {
-        .rm-box .rm-c {
-          min-height: 44px;
-        }
-
-        .rm-box .days .rm-c {
-          min-height: 54px;
-        }
-
         .qa-c {
           min-height: 42px;
-          padding: 0 11px;
-        }
-
-        .qa-cs.time {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-
-        .qa-cs.time .qa-c {
-          justify-content: center;
-          flex-direction: column;
-          gap: 2px;
-          min-height: 50px;
-          padding: 4px;
-          border-radius: 14px;
+          gap: 5px;
+          padding: 0 9px;
           font-size: 13px;
+        }
+
+        .qa-cs {
+          gap: 6px 5px;
         }
 
         #noteModal .np-acts {
@@ -8596,6 +8380,819 @@
         .ol-row>.ol-dots {
           margin-right: -4px;
         }
+      }
+
+      /* ===== One task card, the same in Today, Calendar, All, Notes and at the top of an open task =====
+         Left to right: checkbox, text, two buttons. Text: name, notes, then date, repeat, time of day and steps. */
+      :root {
+        --card-x: 18px; /* left margin; the drag handle sits in it */
+        --card-gap: 12px;
+        --card-dot: 18px;
+        --card-lh: 22px;
+        --card-d: calc(14.5px * var(--fs));
+        --card-p: calc(12px * var(--fs));
+        --card-b: 40px;
+        --card-ic: 19px;
+      }
+
+      :is(.ol-row, .focus-head, .col:not(.day) li.row, .yr-day li.row):is(.ol-row, .focus-head, .row) {
+        align-items: flex-start;
+        gap: 0 var(--card-gap);
+        padding: var(--card-y) 12px var(--card-y) calc(var(--card-x) + var(--d, 0) * var(--indent, 0px));
+      }
+
+      :is(.ol-row, .focus-head, .col:not(.day) li.row, .yr-day li.row):is(.ol-row, .focus-head, .row)>.dot {
+        width: var(--card-dot);
+        height: var(--card-dot);
+        margin: calc((var(--card-lh) - var(--card-dot)) / 2) 0 0;
+      }
+
+      #ntIn .ol-row {
+        padding-left: var(--card-x);
+      }
+
+      .ol-row .ol-main {
+        padding: 0;
+      }
+
+      :is(li.row .t, .ol-row .ol-t, .nt-t, .focus-head .focus-head-title) {
+        font-size: var(--card-t);
+        font-weight: 600;
+        line-height: var(--card-lh);
+        letter-spacing: normal;
+      }
+
+      :is(li.row, .ol-row).done :is(.t, .ol-t) {
+        font-weight: 400;
+      }
+
+      :is(li.row .d, .ol-row .d, .focus-head .focus-desc) {
+        max-width: 68ch;
+        margin-top: 3px;
+        padding: 0;
+        font-size: var(--card-d);
+        line-height: 1.45;
+      }
+
+      .focus-head .focus-desc {
+        color: color-mix(in srgb, var(--ink) 76%, var(--bg));
+      }
+
+      :is(li.row, .ol-row, .focus-head) .meta-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 6px;
+        margin-top: 6px;
+      }
+
+      :is(li.row, .ol-row, .focus-head) .meta-pills:not(:has(> :not([hidden], .steps:empty))) {
+        display: none;
+      }
+
+      :is(li.row, .ol-row, .focus-head) .meta-pills :is(.start-pill, .rec-chip, .slot-pill-tag) {
+        gap: 4px;
+        margin: 0;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: var(--card-p);
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      :is(li.row, .ol-row, .focus-head) .meta-pills :is(.ol-count, .ol-prog) {
+        font-size: var(--card-p);
+        line-height: 1.35;
+      }
+
+      .meta-pills .steps {
+        display: inline-flex;
+      }
+
+      .meta-pills .steps:empty {
+        display: none;
+      }
+
+      .meta-pills .ring-progress {
+        width: 14px;
+        height: 14px;
+        flex-basis: 14px;
+      }
+
+      /* the two buttons: one size, one colour, centred on the card */
+      :is(.ol-row>.ol-zoom, .focus-head>.ol-zoom, .col:not(.day) li.row>.ac, .yr-day li.row>.ac):is(.ol-zoom, .ac) {
+        flex: none;
+        align-self: center;
+        width: var(--card-b);
+        height: var(--card-b);
+        margin: -9px calc(0px - var(--card-gap)) -9px 0;
+        border-radius: 50%;
+        color: var(--sub);
+      }
+
+      :is(.ol-row>.ol-zoom, .focus-head>.ol-zoom, .col:not(.day) li.row>.ac, .yr-day li.row>.ac):is(.ol-zoom, .ac) .ic {
+        width: var(--card-ic);
+        height: var(--card-ic);
+      }
+
+      /* the drag handle is in the left margin, so it does not move the text */
+      .ol-row>.ol-grip {
+        position: absolute;
+        z-index: 1;
+        left: calc(var(--d, 0) * var(--indent, 0px));
+        top: calc(var(--card-y) - 5px);
+        width: calc(var(--card-x) - 2px);
+        height: calc(var(--card-lh) + 10px);
+        margin: 0;
+      }
+
+      .focus-head:not([hidden]) {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        border-bottom: 0;
+      }
+
+      .focus-head::after {
+        content: '';
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 1px;
+        background: var(--hair);
+      }
+
+      .focus-head>:is(.focus-head-title, .note-slot, .note-title, #focusDesc, #focusPills) {
+        grid-column: 2;
+      }
+
+      .focus-head>.ol-zoom {
+        grid-row: 1 / span 3;
+      }
+
+      .focus-head>#focusMore {
+        grid-column: 3;
+      }
+
+      .focus-head>#focusEdit {
+        grid-column: 4;
+      }
+
+      .focus-head>#noteModal.inline {
+        grid-column: 1 / -1;
+      }
+
+      :is(.focus-head, .ol-row, li.row)>#noteModal.inline {
+        --ni: calc(var(--card-dot) + var(--card-gap));
+      }
+
+      .focus-head:has(> #noteModal.inline) .note-title .modal-title {
+        font-size: var(--card-t);
+        line-height: var(--card-lh);
+      }
+
+      /* ===== Phone: smaller text and less empty space, so that more tasks show ===== */
+      @media (max-width: 640px) {
+        :root {
+          --fs: .84;
+          --card-t: 14px;
+          --card-y: 10px;
+          --card-lh: 19px;
+          --card-dot: 16px;
+          --card-gap: 10px;
+          --card-d: 12.5px;
+          --card-p: 10.5px;
+          --card-ic: 17px;
+        }
+
+        /* iPhone zooms the page when you type in text below 16 px, so only the field in use is larger */
+        .ol-t textarea {
+          font-size: inherit !important;
+        }
+
+        .ol-row .ol-t:focus-within {
+          font-size: 16px;
+        }
+
+        body {
+          padding-bottom: calc(51px + env(safe-area-inset-bottom));
+        }
+
+        header {
+          min-height: 0;
+          padding-top: calc(4px + env(safe-area-inset-top));
+          padding-bottom: 4px;
+        }
+
+        #planBtn {
+          min-height: 34px;
+          padding: 0 12px;
+        }
+
+        #planBtn svg {
+          width: 15px;
+          height: 15px;
+        }
+
+        .find-box.open {
+          top: calc(3px + env(safe-area-inset-top));
+        }
+
+        #tabs {
+          padding-top: 2px;
+          padding-bottom: calc(2px + env(safe-area-inset-bottom));
+        }
+
+        .tab {
+          min-height: 46px;
+          gap: 1px;
+          font-size: 10px;
+        }
+
+        .tab svg {
+          width: 48px;
+          height: 24px;
+          padding: 3px 14px;
+        }
+
+        .fbadge {
+          min-width: 15px;
+          height: 15px;
+          padding: 0 4px;
+          font-size: 9.5px;
+        }
+
+        #qaFab {
+          bottom: calc(65px + env(safe-area-inset-bottom));
+          width: 50px;
+          height: 50px;
+        }
+
+        #qaFab .ic {
+          width: 22px;
+          height: 22px;
+        }
+
+        #toast {
+          bottom: calc(62px + env(safe-area-inset-bottom));
+        }
+
+        #outline {
+          padding-top: 6px;
+        }
+
+        .col {
+          padding-top: 6px;
+        }
+
+        .focus-crumb {
+          margin-bottom: 0;
+          padding-block: 0;
+        }
+
+        .focus-crumb button {
+          min-height: 36px;
+        }
+
+        .focus-head {
+          margin-bottom: 0;
+        }
+
+        .ol-top {
+          margin-bottom: 0;
+        }
+
+        .ol-add {
+          min-height: 40px;
+        }
+
+        li.slot-hd {
+          margin-top: 16px;
+          padding-bottom: 5px;
+          font-size: 10.5px;
+        }
+
+        #cxStrip.now .yr-day-evs {
+          gap: 5px;
+          padding: 6px 12px;
+        }
+
+        #cxStrip.now .cx-ev {
+          min-height: 32px;
+        }
+
+        .yr-hd {
+          gap: 0 8px;
+          padding: 2px 8px;
+        }
+
+        .yr-tools .b {
+          min-height: 38px;
+        }
+
+        .yr-day {
+          padding-top: 6px;
+        }
+
+        .yr-day-evs {
+          gap: 5px;
+          margin-bottom: 4px;
+        }
+
+        .yr-day-evs .cx-ev {
+          min-height: 28px;
+        }
+
+        .yr-mb {
+          grid-auto-rows: 32px;
+        }
+
+        .yr-d.today b {
+          width: 24px;
+          height: 24px;
+        }
+
+        .yr-k {
+          font-size: 10px;
+        }
+
+        .nt-root button {
+          min-height: 28px;
+        }
+
+        .yr-day {
+          padding-inline: 6px;
+        }
+
+        .yr-day-evs {
+          padding-inline: 12px;
+        }
+
+        .ol-add {
+          margin-left: calc(var(--card-x) + var(--card-dot) + var(--card-gap) - 10px);
+        }
+
+        .pl-hd h2 {
+          font-size: 18px;
+        }
+
+        .pl-t {
+          font-size: 21px;
+        }
+      }
+
+      /* ===== Flat pop-ups: no shadows and no filled buttons. Only the selected choice has a colour ===== */
+      :is(.qa-box, .rm-box, .rcv-box) {
+        border: 1px solid var(--line);
+        box-shadow: none;
+      }
+
+      #rowMenu.pop .rm-box {
+        border-color: color-mix(in srgb, var(--ink) 22%, var(--bg));
+      }
+
+      .qa-tiles {
+        padding-inline: 20px;
+      }
+
+      .qa-g {
+        min-width: 0;
+      }
+
+      .qa-h {
+        padding: 0 0 4px;
+      }
+
+      .qa-cs {
+        gap: 2px 6px;
+        margin-inline: -8px;
+      }
+
+      .qa-cs.day {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .qa-c {
+        position: relative;
+        min-height: 36px;
+        padding: 0 8px;
+        border-radius: 8px;
+        background: transparent;
+      }
+
+      .qa-c:hover:not(:disabled) {
+        background: var(--active);
+      }
+
+      .qa-c.on,
+      .qa-c.on:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--ring-fill) 13%, transparent);
+        box-shadow: none;
+        color: light-dark(#0062cc, #6cb4ff);
+      }
+
+      .qa-c.on svg {
+        stroke: currentColor;
+      }
+
+      .qa-c.off {
+        opacity: .35;
+        cursor: default;
+      }
+
+      .qa-c input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: inherit;
+      }
+
+      .qa-c:focus-within {
+        outline: 2px solid var(--ring-fill);
+        outline-offset: 1px;
+      }
+
+      .qa-c:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      .rm-box {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .rm-hd {
+        flex: none;
+        padding: 16px 20px 12px;
+      }
+
+      .rm-box .rm-t {
+        padding: 0;
+        font-size: 15px;
+      }
+
+      .rm-sum {
+        color: var(--sub);
+        font-size: 13px;
+      }
+
+      .rm-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 4px 20px 16px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      .rm-ft {
+        flex: none;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 10px 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .rm-ft button {
+        min-width: 76px;
+        min-height: 38px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--sub);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .rm-ft button:hover {
+        color: var(--ink);
+      }
+
+      .rm-ft .rm-ok,
+      .rm-ft .rm-ok:hover {
+        background: light-dark(#006ee6, #0a78ef);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      :is(.rm-ft button, .rcv-all):focus-visible {
+        outline: 2px solid var(--ring-fill);
+        outline-offset: 2px;
+      }
+
+      .qa-c.rm-del {
+        color: light-dark(#dc2626, #f87171);
+      }
+
+      #qaGo,
+      #qaGo:hover {
+        border-radius: 10px;
+        background: light-dark(#006ee6, #0a78ef);
+        box-shadow: none;
+      }
+
+      /* Recover: clear the list */
+      .rcv-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .rcv-all {
+        flex: none;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 0;
+        background: transparent;
+        color: light-dark(#dc2626, #f87171);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      /* ===== Date in the details panel: one column, flat ===== */
+      #noteModal.side .hd-main {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      #noteModal.side #notePath:not([hidden]) {
+        display: contents;
+      }
+
+      #noteModal.side .nm-ti {
+        order: 1;
+      }
+
+      #noteModal.side .np-acts {
+        order: 2;
+        margin-block: 0;
+      }
+
+      #noteModal.side .note-ta {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      #noteModal .np-acts {
+        gap: 2px 6px;
+        margin-inline: -8px;
+      }
+
+      #noteModal .np-acts button {
+        flex: 0 1 auto;
+        padding-inline: 8px;
+        border-radius: 8px;
+        background: transparent;
+      }
+
+      #noteModal .np-acts button:hover {
+        background: var(--active);
+      }
+
+      #noteModal .sc-btn {
+        margin-left: -8px;
+        min-height: 36px;
+        padding: 4px 8px;
+        border-radius: 8px;
+        background: transparent;
+      }
+
+      #noteModal .sc-btn:hover {
+        background: var(--active);
+      }
+
+      #noteModal .sc-btn.set {
+        color: light-dark(#0062cc, #6cb4ff);
+      }
+
+      #noteModal .sc-btn.late {
+        color: light-dark(#b91c1c, #f98f8f);
+      }
+
+      #noteModal .sc-top {
+        padding: 0;
+      }
+
+      #noteModal .sc-panel {
+        margin: 0;
+        padding: 4px 0 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      #noteModal .sc-panel .nm-quick,
+      #noteModal .sc-panel .nm-quick:focus {
+        min-height: 38px;
+        padding-inline: 0;
+        border: 0;
+        border-bottom: 1px solid var(--hair);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      #noteModal .sc-panel .nm-quick:focus {
+        border-bottom-color: var(--ring-fill);
+      }
+
+      #noteModal .sc-cols {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        margin-top: 12px;
+      }
+
+      .sc-quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 6px;
+        margin-inline: -8px;
+      }
+
+      #noteModal .sc-q {
+        width: auto;
+        min-height: 36px;
+        gap: 6px;
+        padding: 0 8px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      #noteModal .sc-q svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor !important;
+      }
+
+      #noteModal .sc-q span {
+        flex: none;
+        white-space: nowrap;
+      }
+
+      #noteModal .sc-q small {
+        display: none;
+      }
+
+      #noteModal :is(.sc-q, .sc-o).on {
+        background: color-mix(in srgb, var(--ring-fill) 13%, transparent);
+        color: light-dark(#0062cc, #6cb4ff);
+        font-weight: 500;
+      }
+
+      .sc-cal {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .sc-hd b {
+        padding-left: 0;
+      }
+
+      #noteModal .sc-d {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+      }
+
+      #noteModal .sc-rep {
+        width: calc(100% + 16px);
+        margin: 10px -8px 0;
+        padding: 0 8px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      #noteModal .sc-o {
+        padding: 0 8px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      #scReps .sc-opts {
+        margin-inline: -8px;
+      }
+
+      @media (max-width: 640px) {
+        .qa-c {
+          min-height: 40px;
+          padding: 0 7px;
+        }
+
+        .qa-cs.time {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 2px;
+        }
+
+        .rm-ft button {
+          min-height: 42px;
+        }
+
+        .sc-cal {
+          max-width: none;
+        }
+
+        #noteModal .sc-d {
+          width: 38px;
+          height: 38px;
+        }
+
+        #noteModal .sc-q {
+          min-height: 40px;
+        }
+      }
+
+      /* ===== One colour for each section: heading, icons and the selected choice ===== */
+      .qa-g,
+      #noteModal .nm-side {
+        --g: light-dark(#0062cc, #6cb4ff); /* day */
+      }
+
+      .qa-g[aria-label="Time of day"] {
+        --g: light-dark(#b45309, #fbbf24);
+      }
+
+      .qa-g[aria-label="Repeat"],
+      #noteModal :is(.sc-rep, #scReps, .sc-r) {
+        --g: light-dark(#0f7a4d, #4ade9b);
+      }
+
+      .qa-g[aria-label="More"] {
+        --g: light-dark(#6d3fc8, #b79cff);
+      }
+
+      .qa-g+.qa-g {
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      :is(.qa-tiles, .rm-body) {
+        gap: 14px;
+      }
+
+      .qa-h {
+        color: var(--g);
+        font-weight: 600;
+      }
+
+      .qa-g .qa-c svg {
+        stroke: var(--g);
+      }
+
+      .qa-g .qa-c.on,
+      .qa-g .qa-c.on:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--g) 15%, transparent);
+        color: var(--g);
+        font-weight: 600;
+      }
+
+      .qa-g .qa-c.rm-del svg {
+        stroke: currentColor;
+      }
+
+      #noteModal :is(.sc-q svg, .sc-rep .ic) {
+        stroke: var(--g) !important;
+      }
+
+      #noteModal :is(.sc-hd b, .sc-r, .sc-rep.on) {
+        color: var(--g);
+      }
+
+      #noteModal :is(.sc-q, .sc-o).on {
+        background: color-mix(in srgb, var(--g) 15%, transparent);
+        color: var(--g);
+      }
+
+      #noteModal .sc-d.rep {
+        background: color-mix(in srgb, light-dark(#0f7a4d, #4ade9b) 20%, transparent);
+      }
+
+      #noteModal .sc-rep {
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        min-height: 46px;
+      }
+
+      #fromDone {
+        accent-color: var(--g);
       }
     </style>
   </head>
@@ -8806,13 +9403,6 @@
         <div class="focus-head" id="focusHead" hidden>
           <button class="dot" id="focusHeadDot" type="button" aria-label="Toggle focused task complete"></button>
           <div class="focus-head-title" id="focusHeadTitle"></div>
-          <span class="start-pill" id="focusDate" style="margin-top:0" hidden></span>
-          <span class="rec-chip" id="focusRep" hidden></span>
-          
-          
-          
-          
-          
           <button class="ol-zoom" id="focusMore" type="button" title="Date, time and more" aria-label="Date, time and more">
             <svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg>
           </button>
@@ -8822,6 +9412,7 @@
             </svg>
           </button>
           <div class="focus-desc" id="focusDesc" hidden></div>
+          <div class="meta-pills" id="focusPills"></div>
         </div>
         <div class="tag-bar" id="tagBar" hidden></div>
         <div class="ol-top">
@@ -11391,6 +11982,53 @@
         dot.setAttribute('aria-label', dot.title);
       }
 
+      /* The steps below a task: done and total. Nothing when there are none */
+      function stepsTag(n) {
+        if (subtaskStats(n).total) return buildSubtaskProgress(n);
+        if (!n.children.length) return null;
+        const c = mk('span', 'ol-count'),
+          notes = n.children.filter(x => x.note).length,
+          reps = n.children.length - notes;
+        c.textContent = [reps ? reps + ' repeating' : '', notes ? countNotes(notes) : ''].filter(Boolean).join(', ');
+        return c;
+      }
+
+      /* The line below each task, the same on every card: date, repeat, time of day, steps */
+      function cardPills(n) {
+        const pills = mk('div', 'meta-pills'),
+          done = isDone(n),
+          today = n.startDate === todayISO(),
+          due = !done && isStartDueOrOverdue(n.startDate),
+          rep = repeatLabel(n),
+          slot = !done && n.startDate ? slotMeta(n.timeSlot) : null,
+          steps = stepsTag(n);
+        if (n.startDate) {
+          const s = mk('span', 'start-pill' + (due && !today ? ' due' : due ? ' now' : ''));
+          pillMenu(s, () => byId.get(n.id));
+          s.textContent = today ? 'Today' : formatStartDate(n.startDate);
+          pills.append(s);
+        } else if (isSomeday(n)) {
+          const s = mk('span', 'start-pill');
+          s.textContent = 'Someday';
+          pills.append(s);
+        }
+        if (rep) {
+          const c = mk('span', 'rec-chip'),
+            t = document.createElement('span');
+          t.textContent = rep;
+          c.append(makeRepeatIcon(), t);
+          pills.append(c);
+        }
+        if (slot) {
+          const c = mk('span', 'slot-pill-tag');
+          c.dataset.slot = slot.id;
+          c.append(makeSlotIcon(slot.id), slot.label);
+          pills.append(c);
+        }
+        if (steps) pills.append(steps);
+        return pills;
+      }
+
       function paintOutlineRow(row, e) {
         const n = e.n,
           r = info.get(n) || compute(n);
@@ -11412,39 +12050,11 @@
             done: 0,
             total: 0
           };
-        const sig = [n.startDate, isSomeday(n), due, isToday, rep, n.desc, linkSig(n), sub.done, sub.total, n.children.length, n.children.filter(x => x.note).length, !!n.note].join('|');
+        const sig = [n.startDate, isSomeday(n), due, isToday, rep, n.desc, linkSig(n), sub.done, sub.total, n.children.length, n.children.filter(x => x.note).length, !!n.note, n.timeSlot, r.done].join('|');
         if (row._sig === sig) return;
         row._sig = sig;
         row._meta.replaceChildren();
-        /* how many subtasks are below; nothing when there are none */
-        row._prog.replaceChildren();
-        if (sub.total) row._prog.append(buildSubtaskProgress(n));
-        else if (n.children.length) {
-          const c = mk('span', 'ol-count'),
-            notes = n.children.filter(x => x.note).length,
-            reps = n.children.length - notes;
-          c.textContent = [reps ? reps + ' repeating' : '', notes ? countNotes(notes) : ''].filter(Boolean).join(', ');
-          c.title = c.textContent;
-          row._prog.append(c);
-        }
-        const pills = mk('div', 'meta-pills');
-        if (n.startDate) {
-          const s = mk('span', 'start-pill' + (due && !isToday ? ' due' : due ? ' now' : ''));
-          pillMenu(s, () => n && byId.get(n.id));
-          s.textContent = isToday ? 'Today' : formatStartDate(n.startDate);
-          pills.append(s);
-        } else if (isSomeday(n)) {
-          const s = mk('span', 'start-pill');
-          s.textContent = 'Someday';
-          pills.append(s);
-        }
-        if (rep) {
-          const c = mk('span', 'rec-chip'),
-            t = document.createElement('span');
-          t.textContent = rep;
-          c.append(makeRepeatIcon(), t);
-          pills.append(c);
-        }
+        const pills = cardPills(n);
         if (n.desc) {
           const d = mk('div', 'd');
           d.append(withOwner(n, () => renderDescHTML(n.desc)));
@@ -11512,20 +12122,7 @@
         
         
         focusHeadTitle.replaceChildren(withOwner(root, () => tagText(root.text || 'Task')));
-        const focusDate = $('focusDate');
-focusDate.hidden = !root.startDate;
-focusDate.textContent = root.startDate === todayISO() ? 'Today' : formatStartDate(root.startDate);
-focusDate.classList.toggle('due', !done && isStartDueOrOverdue(root.startDate) && root.startDate !== todayISO());
-focusDate.classList.toggle('now', !done && root.startDate === todayISO());
-        const focusRep = $('focusRep'),
-          repText = repeatLabel(root);
-        focusRep.hidden = !repText;
-        focusRep.title = repText ? 'This task repeats' : '';
-        focusRep.replaceChildren(...(repText ? [makeRepeatIcon(), repText] : []));
-        
-        
-        
-        
+        $('focusPills').replaceChildren(...cardPills(root).children);
         const focusDesc = $('focusDesc');
         focusDesc.hidden = !root.desc;
         focusDesc.classList.add('md');
@@ -15438,8 +16035,9 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                           pillMenu(li._start, () => li._it && !li._it.ghost ? li._it.n : null);
                           li._slotTag = mk('span', 'slot-pill-tag');
                           li._slotTag.hidden = true;
+                          li._steps = mk('span', 'steps');
                           const pillsRow = mk('div', 'meta-pills');
-                          pillsRow.append(li._start, li._rec, li._slotTag);
+                          pillsRow.append(li._start, li._rec, li._slotTag, li._steps);
                           li._ctx = mk('div', 'ctx');
                           li._ctx.hidden = true;
                           const body = mk('div', 'body');
@@ -15589,14 +16187,16 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                           const dueBy = focusMode && !r.done && it.from && it.from !== n ? it.from.startDate : ''; /* the parent's deadline */
                           const shown = [
                             focusMode && it.close && !r.done ? 'All steps done: close it or add a step' : '',
-                            dueBy ? (dueBy === today ? 'Due today' : 'Due ' + formatStartDate(dueBy)) : hideDate ? '' : n.startDate === today ? 'Today' : formatStartDate(n.startDate),
+                            dueBy ? (dueBy === today ? 'Due today' : 'Due ' + formatStartDate(dueBy)) : hideDate ? (!it.ghost && !n.startDate && isSomeday(n) ? 'Someday' : '') : n.startDate === today ? 'Today' : formatStartDate(n.startDate),
                             focusMode && it.behind ? it.behind + ' more after this' : ''
                           ].filter(Boolean).join(' · ');
                           li._start.hidden = !shown;
                           li._start.textContent = shown;
                           li._start.classList.toggle('due', !!shown && !r.done && isStartDueOrOverdue(dueBy || n.startDate) && (dueBy || n.startDate) !== today);
                           li._start.classList.toggle('now', !!shown && !r.done && (dueBy || n.startDate) === today);
-                          const slot = !focusMode && !r.done && n.startDate ? slotMeta(n.timeSlot) : null; /* Today has headers for this */
+                          const slot = !r.done && n.startDate ? slotMeta(n.timeSlot) : null,
+                            steps = it.ghost ? null : stepsTag(n);
+                          li._steps.replaceChildren(...(steps ? [steps] : []));
                           li._slotTag.hidden = !slot;
                           li._zz.hidden = !!it.ghost;
                           if (slot) {
@@ -15612,7 +16212,7 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                             li._d.dataset.raw = raw;
                             li._d.replaceChildren(withOwner(n, () => renderDescHTML(dd)));
                           }
-                          li.classList.toggle('solo', !dd.trim() && !shown && !rep);
+                          li.classList.toggle('solo', !dd.trim() && !shown && !rep && !steps);
                         }
 
                         function makeDayHeader(it) {
@@ -16673,6 +17273,7 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                           qaLast = $('qaLast');
                         const CAL_ICON = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>';
                         const QA_ICON = {
+                          someday: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg>',
                           note: NOTE_ICON,
                           under: '<svg viewBox="0 0 24 24"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>',
                           date: CAL_ICON + '</svg>',
@@ -17067,30 +17668,36 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                               qa.someday = false;
                               if (qa.date !== today) qa.slot = '';
                             };
-                          const rowOf = (cls, list) => {
-                            const d = mk('div', 'qa-cs ' + cls);
+                          const rowOf = (name, cls, list) => {
+                            const d = mk('div', 'qa-cs ' + cls),
+                              g = mk('div', 'qa-g'),
+                              h = mk('div', 'qa-h');
+                            h.textContent = name;
+                            g.setAttribute('role', 'group');
+                            g.setAttribute('aria-label', name);
                             d.append(...list);
-                            return d;
+                            g.append(h, d);
+                            return g;
                           };
                           const odd = !!qa.date && ![today, d1, mon].includes(qa.date);
-                          const when = [rowOf('', [
+                          const when = [rowOf('Day', 'day', [
                               qc('Today', QA_ICON.today, qa.date === today, day(today)),
                               qc('Tomorrow', QA_ICON.tomorrow, qa.date === d1, day(d1)),
                               qc('Next week', QA_ICON.week, qa.date === mon, day(mon)),
-                              qc('Someday', '', !!qa.someday, () => {
+                              qc('Someday', QA_ICON.someday, !!qa.someday, () => {
                                 qa.someday = !qa.someday;
                                 qa.date = qa.slot = '';
                               }),
                               as('date', odd ? qdHint(qa.date) : 'Other date', odd)
                             ]),
-                            rowOf('time', TIME_SLOTS.map(x => qc(x.label, '<svg viewBox="0 0 24 24">' + x.svg + '</svg>', qa.slot === x.id, () => {
+                            rowOf('Time of day', 'time', TIME_SLOTS.map(x => qc(x.label, '<svg viewBox="0 0 24 24">' + x.svg + '</svg>', qa.slot === x.id, () => {
                               qa.slot = qa.slot === x.id ? '' : x.id;
                               if (qa.slot && !qa.date) qa.date = today;
                               qa.someday = false;
                             }, x.id)))
                           ];
                           if (qa.note) when.forEach(x => x.querySelectorAll('button').forEach(b => b.disabled = true)); /* a note has no date */
-                          qaTiles.replaceChildren(...when, rowOf('end', [as('under', qa.parent ? bare(byId.get(qa.parent).text) : 'Under a task', !!qa.parent), as('note', 'Note', !!qa.note)]));
+                          qaTiles.replaceChildren(...when, rowOf('More', 'end', [as('under', qa.parent ? bare(byId.get(qa.parent).text) : 'Under a task', !!qa.parent), as('note', 'Note', !!qa.note)]));
                           if (qa.last) {
                             const n = byId.get(qa.last),
                               s = document.createElement('span');
@@ -17363,11 +17970,11 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                           }
                           askDeleteTask(n, () => {
                             const now = byId.get(n.id);
-                            if (now) dropTask(now);
+                            if (now) eraseTask(now);
                           });
                         }
 
-                        function dropTask(n) {
+                        function eraseTask(n) {
                           const k = n.children.filter(c => !c.note && !isBlank(c)).length;
                           pushUndo('delete');
                           takeOut(parentOf.get(n.id) || S, n);
@@ -17376,152 +17983,204 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                           toastUndo('Deleted "' + (n.text || 'task') + '"' + (k ? ' and ' + k + (k === 1 ? ' subtask' : ' subtasks') : '') + (notesKept ? '. Kept ' + countNotes(notesKept) + ' in Notes' : ''));
                         }
 
-                        function quickDay(n, iso, some) {
-                          pushUndo('move');
-                          setNodeDate(n, iso);
-                          if (iso !== todayISO()) delete n.timeSlot;
-                          if (some) n.someday = true;
-                          else delete n.someday;
-                          render();
-                          toastUndo(some ? 'Moved to Someday' : iso ? 'Moved to ' + dateWords(iso) : 'Date removed');
-                        }
-
-                        function quickSlot(n, id) {
-                          const off = n.timeSlot === id && n.startDate >= todayISO();
-                          pushUndo('time');
-                          if (!n.startDate || n.startDate < todayISO()) setNodeDate(n, todayISO());
-                          if (off) delete n.timeSlot;
-                          else n.timeSlot = id;
-                          render();
-                          toastUndo(off ? 'Time of day removed' : dateWords(n.startDate) + ', ' + slotMeta(id).label);
-                        }
-
-                        function quickRepeat(n, f) {
-                          pushUndo('repeat');
-                          ['repeat', 'every', 'repeatDone', 'repeatDay', 'repeatFrom'].forEach(k => delete n[k]);
-                          if (f) {
-                            if (!n.startDate) setNodeDate(n, todayISO());
-                            n.repeat = f;
-                            n.every = 1;
-                            n.done = false;
-                            if (f !== 'weekdays') n.repeatDone = true;
+                        /* Put the choices of the menu on the task, as one step for Undo */
+                        function applyChoices(n, d) {
+                          const date = n.startDate || '',
+                            same = d.date === date && d.some === isSomeday(n) && d.slot === (n.timeSlot || '') && d.rep === null && d.note === !!n.note;
+                          if (same) return;
+                          pushUndo('change');
+                          if (d.note !== !!n.note) {
+                            if (d.note) {
+                              n.note = true;
+                              stripNote(n);
+                            } else delete n.note;
+                          }
+                          if (!d.note) {
+                            if (d.date !== date) setNodeDate(n, d.date);
+                            if (d.some && !d.date) n.someday = true;
+                            else delete n.someday;
+                            if (d.slot) n.timeSlot = d.slot;
+                            else delete n.timeSlot;
+                            if (d.rep !== null) {
+                              ['repeat', 'every', 'repeatDone', 'repeatDay', 'repeatFrom'].forEach(k => delete n[k]);
+                              if (d.rep) {
+                                n.repeat = d.rep;
+                                n.every = 1;
+                                n.done = false;
+                                n.repeatDone = true;
+                              }
+                            }
                           }
                           render();
-                          toastUndo(f ? 'Repeats: ' + repeatLabel(n) : 'Does not repeat');
+                          toastUndo('Saved');
                         }
 
-                        /* One menu for a task, from its three dots or its date. Each button does its work at once. */
+                        const REPEAT_NAMES = {
+                          daily: 'Daily',
+                          weekly: 'Weekly',
+                          monthly: 'Monthly'
+                        };
+                        const REP_ICON = {
+                          '': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>',
+                          daily: CAL_ICON + '<path d="M12 14v4"/></svg>',
+                          weekly: CAL_ICON + '<path d="M7.5 16h9"/></svg>',
+                          monthly: CAL_ICON + '<path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>'
+                        };
+
+                        /* One menu for a task, from its three dots or its date. Nothing changes until OK. */
                         function openRowMenu(id, from) {
                           const n = byId.get(id);
                           if (!n) return;
                           const today = todayISO(),
                             box = $('rmBox'),
-                            t = mk('div', 'rm-t');
+                            t = mk('div', 'rm-t'),
+                            sum = mk('div', 'rm-sum');
+                          const d = {
+                            date: n.startDate || '',
+                            some: isSomeday(n),
+                            slot: n.timeSlot || '',
+                            rep: null,
+                            /* null: the repeat stays as it is */
+                            note: !!n.note
+                          };
                           t.textContent = bare(n.text) || 'Task';
-                          const press = f => () => {
-                            closeRowMenu();
+                          const repeats = () => d.rep === null ? !!n.repeat : !!d.rep;
+                          const repOn = f => d.rep === null ? (n.repeat || '') === f && (!f || (n.every || 1) === 1) : d.rep === f;
+                          const done = f => () => {
                             const now = byId.get(id);
+                            closeRowMenu();
                             if (now) f(now);
                           };
-                          const chip = (label, hint, on, f, off, slot) => {
-                            const b = mkBtn('rm-c' + (on ? ' on' : ''), ''),
-                              a = document.createElement('span');
-                            if (slot) {
-                              b.dataset.slot = slot;
-                              b.append(makeSlotIcon(slot));
+                          const chips = []; /* [button, is it on, is it off] */
+                          const paint = () => {
+                            const when = d.date ? (daysTo(d.date) > -2 && daysTo(d.date) < 7 ? dateWords(d.date) + ', ' + formatStartDate(d.date) : formatStartDate(d.date)) : d.some ? 'Someday' : 'No date';
+                            sum.textContent = d.note ? 'Note' : [when, d.slot && slotMeta(d.slot).label, d.rep === null ? repeatLabel(n) : d.rep && REPEAT_NAMES[d.rep]].filter(Boolean).join(' · ');
+                            for (const [b, on, off] of chips) {
+                              const x = !!on(),
+                                no = !!(off && off());
+                              b.classList.toggle('on', x && !no);
+                              b.classList.toggle('off', no);
+                              if (b.tagName === 'BUTTON') {
+                                b.setAttribute('aria-pressed', String(x));
+                                b.disabled = no;
+                              } else b.querySelector('input').disabled = no;
                             }
+                          };
+                          const chip = (label, icon, on, f, off, slot) => {
+                            const b = mkBtn('qa-c', icon),
+                              a = document.createElement('span');
+                            if (slot) b.dataset.slot = slot;
                             a.textContent = label;
                             b.append(a);
-                            if (hint) {
-                              const h = document.createElement('small');
-                              h.textContent = hint;
-                              b.append(h);
-                            }
-                            b.setAttribute('aria-pressed', String(!!on));
-                            b.disabled = !!off;
-                            if (off) b.title = 'A repeating task needs a date';
-                            b.onclick = press(f);
+                            b.onclick = () => {
+                              f();
+                              paint();
+                            };
+                            chips.push([b, on, off]);
                             return b;
                           };
                           const group = (label, cls, list) => {
-                            const g = mk('div', 'rm-g ' + cls),
-                              h = mk('div', 'rm-h');
+                            const g = mk('div', 'qa-g'),
+                              h = mk('div', 'qa-h'),
+                              body = mk('div', 'qa-cs ' + cls);
                             g.setAttribute('role', 'group');
                             g.setAttribute('aria-label', label);
                             h.textContent = label;
-                            const body = mk('div', 'rm-b');
                             body.append(...list);
                             g.append(h, body);
                             return g;
                           };
-                          const sum = mk('div', 'rm-s');
-                          sum.textContent = n.note ? 'Note' : [n.startDate ? dateWords(n.startDate) : isSomeday(n) ? 'Someday' : 'No date', n.timeSlot && slotMeta(n.timeSlot).label, repeatLabel(n)].filter(Boolean).join(' · ');
-                          const parts = [t, sum];
-                          if (!n.note) {
-                            const wd = iso => qdHint(iso),
-                              d1 = addDays(today, 1),
-                              next = addDays(mondayOf(today), 7),
-                              mon = next === d1 ? addDays(today, 7) : next, /* each button is a different day */
-                              far = addDays(today, 2) === mon ? 3 : 2,
-                              d2 = addDays(today, far),
-                              other = mkBtn('rm-c', '<span>Other date</span>'),
-                              di = document.createElement('input');
-                            di.type = 'date';
-                            di.value = n.startDate || '';
-                            di.setAttribute('aria-label', 'Select a date');
-                            di.onclick = e => {
-                              e.stopPropagation();
-                              try {
-                                di.showPicker();
-                              } catch (x) {}
-                            };
-                            const take = () => {
-                              const iso = validISO(di.value);
-                              if (iso && iso !== n.startDate) press(x => quickDay(x, iso))();
-                            };
-                            if (isTouch) di.onblur = take; /* iPhone sends a change for each tap in its calendar */
-                            else di.onchange = take;
-                            const hold = mk('label', 'rm-c');
-                            hold.append(...other.childNodes, di);
-                            const odd = !!n.startDate && ![today, d1, d2, mon].includes(n.startDate),
-                              oh = document.createElement('small');
-                            oh.textContent = odd ? qdHint(n.startDate) : 'Select';
-                            hold.classList.toggle('on', odd);
-                            hold.insertBefore(oh, di);
-                            parts.push(group('Day', 'days', [
-                                chip('Today', wd(today), n.startDate === today, x => quickDay(x, today)),
-                                chip('Tomorrow', wd(d1), n.startDate === d1, x => quickDay(x, d1)),
-                                ...[
-                                  ['In ' + far + ' days', d2],
-                                  [mon === next ? 'Next week' : 'In a week', mon]
-                                ].sort((x, y) => x[1].localeCompare(y[1])).map(([l, iso]) => chip(l, wd(iso), n.startDate === iso, x => quickDay(x, iso))),
-                                chip('Someday', 'No date', isSomeday(n), x => quickDay(x, '', true), !!n.repeat),
-                                hold
-                              ]),
-                              group('Time of day', 'seg', TIME_SLOTS.map(x => chip(x.label, '', n.timeSlot === x.id, y => quickSlot(y, x.id), false, x.id))),
-                              group('Repeat', 'seg', [
-                                ['', 'Never'],
-                                ['daily', 'Daily'],
-                                ['weekly', 'Weekly'],
-                                ['monthly', 'Monthly']
-                              ].map(([f, l]) => chip(l, '', (n.repeat || '') === f, x => quickRepeat(x, f)))));
-                          }
-                          const act = (label, title, icon, f, cls, off) => {
-                            const b = mkBtn(cls || '', icon, title),
+                          const day = (iso, some) => () => {
+                            d.date = iso;
+                            d.some = !!some;
+                            if (iso !== today) d.slot = '';
+                          };
+                          const isNote = () => d.note,
+                            needsDate = () => d.note || repeats();
+                          const d1 = addDays(today, 1),
+                            next = addDays(mondayOf(today), 7),
+                            mon = next === d1 ? addDays(today, 7) : next, /* each button is a different day */
+                            far = addDays(today, 2) === mon ? 3 : 2,
+                            d2 = addDays(today, far),
+                            hold = mk('label', 'qa-c'),
+                            di = document.createElement('input');
+                          hold.innerHTML = QA_ICON.date + '<span>Other date</span>';
+                          di.type = 'date';
+                          di.value = d.date;
+                          di.setAttribute('aria-label', 'Select a date');
+                          di.onclick = e => {
+                            e.stopPropagation();
+                            try {
+                              di.showPicker();
+                            } catch (x) {}
+                          };
+                          di.onchange = () => {
+                            const iso = validISO(di.value);
+                            if (!iso) return;
+                            day(iso)();
+                            paint();
+                          };
+                          hold.append(di);
+                          chips.push([hold, () => !!d.date && ![today, d1, d2, mon].includes(d.date), isNote]);
+                          const at = iso => () => d.date === iso;
+                          const act = (label, title, icon, f, cls) => {
+                            const b = mkBtn('qa-c ' + (cls || ''), icon, title),
                               a = document.createElement('span');
                             a.textContent = label;
                             b.append(a);
-                            b.disabled = !!off;
-                            b.onclick = press(f);
+                            b.onclick = done(f);
                             return b;
                           };
-                          const acts = mk('div', 'rm-acts');
-                          acts.append(act('Move', 'Move under another task', MOVE_ICON, openMove),
-                            act(n.note ? 'To task' : 'Note', n.note ? 'Change to a task' : 'Mark as note', NOTE_ICON, toggleNote));
-                          if (!n.note) acts.append(act('No date', n.repeat ? 'A repeating task needs a date' : 'Remove the date', NODATE_ICON, x => quickDay(x, ''), '', !n.startDate || !!n.repeat));
-                          acts.append(act('Delete', 'Delete', '<svg class="ic"><use href="#i-trash"/></svg>', deleteTask, 'rm-del'));
-                          parts.push(acts);
-                          box.replaceChildren(...parts);
+                          const body = mk('div', 'rm-body'),
+                            ft = mk('div', 'rm-ft'),
+                            no = mkBtn('rm-no', ''),
+                            ok = mkBtn('rm-ok', '');
+                          body.append(
+                            group('Day', 'day', [
+                              chip('Today', QA_ICON.today, at(today), day(today), isNote),
+                              chip('Tomorrow', QA_ICON.tomorrow, at(d1), day(d1), isNote),
+                              ...[
+                                ['In ' + far + ' days', d2, QA_ICON.pick],
+                                [mon === next ? 'Next week' : 'In a week', mon, QA_ICON.week]
+                              ].sort((x, y) => x[1].localeCompare(y[1])).map(([l, iso, icon]) => chip(l, icon, at(iso), day(iso), isNote)),
+                              chip('Someday', QA_ICON.someday, () => d.some && !d.date, day('', true), needsDate),
+                              hold,
+                              chip('No date', NODATE_ICON, () => !d.date && !d.some && !d.note, day(''), needsDate)
+                            ]),
+                            group('Time of day', 'time', TIME_SLOTS.map(x => chip(x.label, '<svg viewBox="0 0 24 24">' + x.svg + '</svg>', () => d.slot === x.id, () => {
+                              d.slot = d.slot === x.id ? '' : x.id;
+                              if (d.slot && (!d.date || d.date < today)) d.date = today;
+                              if (d.slot) d.some = false;
+                            }, isNote, x.id))),
+                            group('Repeat', 'time', [
+                              ['', 'Never'],
+                              ['daily', 'Daily'],
+                              ['weekly', 'Weekly'],
+                              ['monthly', 'Monthly']
+                            ].map(([f, l]) => chip(l, REP_ICON[f], () => !d.note && repOn(f), () => {
+                              d.rep = f;
+                              if (f && !d.date) d.date = today;
+                              if (f) d.some = false;
+                            }, isNote))),
+                            group('More', 'end', [
+                              act('Move', 'Move under another task', MOVE_ICON, x => {
+                                applyChoices(x, d);
+                                openMove(x);
+                              }),
+                              chip('Note', NOTE_ICON, isNote, () => {
+                                d.note = !d.note;
+                              }),
+                              act('Delete', 'Delete', '<svg class="ic"><use href="#i-trash"/></svg>', deleteTask, 'rm-del')
+                            ]));
+                          no.textContent = 'Cancel';
+                          ok.textContent = 'OK';
+                          no.onclick = closeRowMenu;
+                          ok.onclick = done(x => applyChoices(x, d));
+                          ft.append(no, ok);
+                          const hd = mk('div', 'rm-hd');
+                          hd.append(t, sum);
+                          box.replaceChildren(hd, body, ft);
+                          paint();
                           rowBack = from || null;
                           rowMenu.hidden = false;
                           box.style.left = box.style.top = '';
@@ -17558,7 +18217,6 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                           });
                         }
                         $('focusMore').onclick = e => openRowMenu(focusRootId, e.currentTarget);
-                        pillMenu($('focusDate'), () => byId.get(focusRootId));
                           rowMenu.onclick = e => {
                             if (e.target === rowMenu) closeRowMenu();
                           };
@@ -18095,9 +18753,20 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                             });
                             const all = (await DB.all('copies')) || [];
                             for (const c of all.slice(0, -30)) DB.del('copies', c.day);
-                            const old = Date.now() - 180 * 86400000;
+                            pruneRemoved();
+                          }
+                          const KEEP_DAYS = 30; /* a removed task stays in Recover this long */
+                          async function pruneRemoved() {
+                            const old = Date.now() - KEEP_DAYS * 86400000;
                             for (const r of (await DB.all('removed')) || [])
-                              if (r.at < old) DB.del('removed', r.id);
+                              if (r.at < old) await DB.del('removed', r.id);
+                          }
+
+                          function clearRemoved(list) {
+                            askDelete('all removed tasks', list.length === 1 ? '1 removed task' : list.length + ' removed tasks', 'You cannot bring them back. The daily copies stay.', async () => {
+                              for (const r of list) await DB.del('removed', r.id);
+                              openRecover();
+                            });
                           }
                           const rcv = $('rcv');
 
@@ -18126,6 +18795,7 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                           async function openRecover() {
                             setMenuOpen(false);
                             save();
+                            await pruneRemoved();
                             const gone = ((await DB.all('removed')) || []).filter(r => !byId.has(r.id)).sort((a, b) => b.at - a.at),
                               copies = ((await DB.all('copies')) || []).reverse();
                             const when = t => dateWords(toISO(new Date(t)));
@@ -18149,7 +18819,15 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                               h.textContent = t;
                               return h;
                             };
-                            const out = [head(gone.length ? 'Removed tasks' : 'No removed tasks on this device')];
+                            const top = mk('div', 'rcv-top');
+                            top.append(head(gone.length ? 'Removed tasks. Each one stays for ' + KEEP_DAYS + ' days' : 'No removed tasks on this device'));
+                            if (gone.length) {
+                              const all = mkBtn('rcv-all', '', 'Delete all removed tasks');
+                              all.textContent = 'Clear all';
+                              all.onclick = () => clearRemoved(gone);
+                              top.append(all);
+                            }
+                            const out = [top];
                             for (const r of gone.slice(0, 200)) {
                               const k = countAll(r.node);
                               out.push(line(bare(r.node.text || r.node.desc.split('\n')[0]) || 'Task', [r.why || r.path || 'Top level', k ? k + (k === 1 ? ' step' : ' steps') : '', when(r.at)].filter(Boolean).join(' · '), 'Bring back', row => {
@@ -18180,7 +18858,7 @@ focusDate.classList.toggle('now', !done && root.startDate === todayISO());
                             if (e.target === rcv) closeRecover();
                           };
                           addEventListener('keydown', e => {
-                            if (rcv.hidden) return;
+                            if (rcv.hidden || !$('del').hidden) return;
                             e.stopPropagation(); /* the list below does not get the key */
                             if (e.key === 'Escape') {
                               e.preventDefault();
