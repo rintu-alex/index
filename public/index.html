@@ -9289,7 +9289,10 @@
 
 
       
-      /* ===== Notes: one page for each note ===== */
+#ntIn .d ol { list-style: decimal; padding-left: 22px; }
+
+
+      
       #ntIn .ol-row.is-note {
         display: block;
         box-sizing: border-box;
@@ -9399,6 +9402,26 @@
 
       #qa.qa-note .qa-g:has(.qa-c:disabled):not(:has(.qa-c:not(:disabled))) {
         display: none;
+      }
+      /* ===== Notes: a compact list ===== */
+      #ntIn .ol-row.is-note {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      #ntIn .nt-root {
+        margin: 0 0 2px;
+        font-size: calc(12px * var(--fs));
+      }
+      /* ===== Notes: 3 lines of text in the list ===== */
+      #ntIn .ol-row.is-note .d {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+        margin-top: 4px;
+        line-height: 1.5;
+        color: var(--sub);
       }
     </style>
     
@@ -11525,7 +11548,11 @@ if (!n.repeat && openSubs(n).length) {
         
         main.prepend(root); /* the breadcrumbs go on top */
         const page = main.querySelector('.d'); /* show the full note */
-        if (page) page.replaceChildren(withOwner(n, () => mdBlocks(n.desc, false)));
+
+        
+if (page) page.textContent = bare(n.desc).split('\n').map(l => l.replace(/^\s*(?:#{1,3}|>|[-*+•])\s+/, '').trim()).filter(l => l && !/^-{3,}$/.test(l)).join(' ').replace(/\*\*|`/g, '');
+
+        
         row.tabIndex = 0;
         row.onkeydown = e => {
           if (e.key === 'Enter' && e.target === row) openDetails(n);
