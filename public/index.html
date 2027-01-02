@@ -9259,6 +9259,23 @@
           transform: translateY(28px) scale(.96);
         }
       }
+
+          /* ===== The open task looks like a section header ===== */
+      .focus-head:not([hidden]) {
+        --card-lh: 32px;
+        margin-bottom: 12px;
+      }
+
+      #focusHead #focusHeadTitle {
+        font-size: calc(var(--card-t) * 1.6);
+        font-weight: 800;
+        letter-spacing: -.02em;
+      }
+
+      .focus-head::after {
+        height: 2px;
+        background: color-mix(in srgb, var(--ink) 55%, var(--bg));
+      }
     </style>
 
 
