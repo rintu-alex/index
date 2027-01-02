@@ -9449,6 +9449,16 @@
         -webkit-line-clamp: 3;
         overflow: hidden;
       }
+
+      
+      /* ===== Notes: icon next to the title ===== */
+      #ntIn .nt-t > .dot.nt {
+        display: inline-flex;
+        vertical-align: -3px;
+        width: 18px;
+        height: 18px;
+        margin: 0 8px 0 0;
+      }
     </style>
     
     
@@ -11588,7 +11598,10 @@ if (page) page.textContent = bare(n.desc).split('\n').map(l => l.replace(/^\s*(?
           if (e.target.closest('button, a') || (docked() && editingNode && editingNode.id === n.id)) return;
           openDetails(n);
         };
-        row.append(dot, main);
+
+        
+row.append(dot, main);
+t.prepend(dot); /* the icon goes next to the title */
 
 
 
